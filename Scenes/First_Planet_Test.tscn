@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b8q8kr7c66yk3"]
 
 [ext_resource type="Texture2D" uid="uid://bfvxpti61j1qq" path="res://Assets/Spritesheets/2138621838.png" id="1_v05p0"]
+[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="2_5648m"]
+[ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="2_cu1oj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cu1oj"]
 atlas = ExtResource("1_v05p0")
@@ -854,9 +856,10 @@ animations = [{
 radius = 60.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_do7bq"]
-radius = 110.00455
+radius = 127.3185
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_a4yar"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5648m"]
+size = Vector2(12, 10)
 
 [node name="Planet" type="Node2D" unique_id=913066857]
 
@@ -872,18 +875,27 @@ frame_progress = 0.9096898
 shape = SubResource("CircleShape2D_8a5io")
 
 [node name="Camera2D" type="Camera2D" parent="StaticBody2D" unique_id=1359363038]
+zoom = Vector2(2.305, 2.305)
 
 [node name="Gravity?" type="Area2D" parent="StaticBody2D" unique_id=1068118810]
+disable_mode = 2
 gravity_space_override = 3
 gravity_point = true
+gravity = 0.0
+script = ExtResource("2_5648m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/Gravity?" unique_id=1137389807]
 shape = SubResource("CircleShape2D_do7bq")
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1733816719]
-position = Vector2(16, -91)
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1733816719]
+position = Vector2(47.53288, -102.30274)
+mass = 28.704
+gravity_scale = 0.0
+linear_velocity = Vector2(30, 24.919)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1496059202]
-shape = SubResource("CircleShape2D_a4yar")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=1496059202]
+shape = SubResource("RectangleShape2D_5648m")
 
-[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=768302573]
+[node name="Sprite2D" type="Sprite2D" parent="Spacecraft" unique_id=768302573]
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("2_cu1oj")
