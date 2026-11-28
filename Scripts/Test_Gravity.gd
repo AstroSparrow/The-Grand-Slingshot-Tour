@@ -12,4 +12,9 @@ func _physics_process(delta: float) -> void:
 			var F = direction.normalized() * a * body.mass #Unit Vector pointing towards Planet * GM*m/r^2
 
 			body.apply_central_force(F)
-			print("Orbital Velocity = ", sqrt((gravitational_parameter)/direction.length()))
+			#print("Testing...")
+			Global.game_data["Radius"] = direction.length()
+			Global.game_data["PlanetUnitVector"] = direction.normalized()
+			#print("Gravity Says Radius = ", direction.length())
+			#print("Gravity Says Gravity = ", Global.game_data["GravityParam"])
+			#print("Gravity Says: ", sqrt(Global.game_data["GravityParam"]/direction.length()))
