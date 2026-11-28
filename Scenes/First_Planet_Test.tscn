@@ -854,7 +854,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8a5io"]
-radius = 60.0
+radius = 61.03278
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_do7bq"]
 radius = 127.3185
@@ -888,11 +888,15 @@ script = ExtResource("2_5648m")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/Gravity?" unique_id=1137389807]
 shape = SubResource("CircleShape2D_do7bq")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1733816719]
-position = Vector2(0, -104)
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1733816719 node_paths=PackedStringArray("planet")]
+position = Vector2(-60, -86)
+disable_mode = 2
 mass = 28.704
 gravity_scale = 0.0
+linear_damp_mode = 1
+angular_damp_mode = 1
 script = ExtResource("3_xay4x")
+planet = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=1496059202]
 shape = SubResource("RectangleShape2D_5648m")
