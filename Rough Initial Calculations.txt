@@ -1,0 +1,21 @@
+Vrel(initial) = -Vrel(Final)
+Planet's Initial Velocity = -10
+Craft's Initial Velocity = 200
+
+Assuming Planet's Velocity won't really change much
+
+Vrel Initial = VCraft (Craft going in +x) - (-VPlanet) (Planet going in -x)
+Vrel Final = -VCraft (Craft going in -x) - (-VPlanet) (Planet is still going in -X)
+
+Vrel Initial = 200 + 10 = 210
+Vrel (final) == VCraft - 10 = 200 + 10
+=== Vrel (final) == VCraft = 220?
+-VCraft = -220
+VCraft (final) = 220?
+
+(Hmmmm, It should be somewhere between 200 and 220. 220 is the ideal scenario)
+
+[Let's continue this tomorrow]
+For tomorrow:
+	Figure out why the answers dont match
+	Start building the Solar System

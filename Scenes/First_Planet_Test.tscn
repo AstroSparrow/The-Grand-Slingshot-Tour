@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://b8q8kr7c66yk3"]
 
+[ext_resource type="Script" uid="uid://dx0te8dye4vh7" path="res://Scripts/PlanetVelocity.gd" id="1_bhglk"]
 [ext_resource type="Texture2D" uid="uid://bfvxpti61j1qq" path="res://Assets/Spritesheets/2138621838.png" id="1_v05p0"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="2_5648m"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="2_cu1oj"]
-[ext_resource type="Script" uid="uid://di87ss37o106s" path="res://Scripts/Spacecraft_Orbit.gd" id="3_xay4x"]
+[ext_resource type="Script" uid="uid://c6icypifyedos" path="res://Scripts/TempVelocityScript.gd" id="3_xay4x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cu1oj"]
 atlas = ExtResource("1_v05p0")
@@ -857,46 +858,54 @@ animations = [{
 radius = 61.03278
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_do7bq"]
-radius = 127.3185
+radius = 162.68799
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5648m"]
 size = Vector2(12, 10)
 
 [node name="Planet" type="Node2D" unique_id=913066857]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=831894900]
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=151005170]
+mass = 6000000.0
+gravity_scale = 0.0
+linear_velocity = Vector2(-10, 0)
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_bhglk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=1164464165]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RigidBody2D" unique_id=1164464165]
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_do7bq")
 autoplay = "default"
 frame_progress = 0.9096898
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1686844991]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1686844991]
 shape = SubResource("CircleShape2D_8a5io")
+disabled = true
 
-[node name="Camera2D" type="Camera2D" parent="StaticBody2D" unique_id=1359363038]
-zoom = Vector2(2.305, 2.305)
+[node name="Camera2D" type="Camera2D" parent="RigidBody2D" unique_id=1359363038]
+zoom = Vector2(0.725, 0.725)
 
-[node name="Gravity?" type="Area2D" parent="StaticBody2D" unique_id=1068118810]
+[node name="Gravity?" type="Area2D" parent="RigidBody2D" unique_id=1068118810]
 disable_mode = 2
 gravity_space_override = 3
 gravity_point = true
 gravity = 0.0
 script = ExtResource("2_5648m")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/Gravity?" unique_id=1137389807]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/Gravity?" unique_id=1137389807]
+scale = Vector2(1.008138, 1.0190971)
 shape = SubResource("CircleShape2D_do7bq")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1733816719 node_paths=PackedStringArray("planet")]
-position = Vector2(-60, -86)
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1733816719]
+position = Vector2(-409, -27)
 disable_mode = 2
-mass = 28.704
+mass = 60.0
 gravity_scale = 0.0
+linear_velocity = Vector2(200, 0)
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("3_xay4x")
-planet = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=1496059202]
 shape = SubResource("RectangleShape2D_5648m")
