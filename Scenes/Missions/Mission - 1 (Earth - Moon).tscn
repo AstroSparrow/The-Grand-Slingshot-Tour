@@ -1,498 +1,497 @@
 [gd_scene format=3 uid="uid://bfu7qec6smlre"]
 
-[ext_resource type="Texture2D" path="res://Assets/Spritesheets/2138621838.png" id="1_pxde8"]
-[ext_resource type="Script" uid="uid://bcarysij17h4a" path="res://Scripts/Mission-Specific Scripts/MoonRails.gd" id="2_a5d4c"]
+[ext_resource type="Texture2D" uid="uid://ciseqhda8h8v3" path="res://Assets/Spritesheets/Earth.png" id="1_a5d4c"]
+[ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Blue_Nebula_02-1024x1024.png" id="1_l1r18"]
+[ext_resource type="Script" uid="uid://bcarysij17h4a" path="res://Scripts/Mission-1/MoonRails.gd" id="2_a5d4c"]
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="3_l1r18"]
+[ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/MoonOrbitalLines.gd" id="5_edqk5"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wof06"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(0, 0, 600, 600)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a5d4c"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(600, 0, 600, 600)
+[sub_resource type="CircleShape2D" id="CircleShape2D_do7bq"]
+radius = 3884.0574
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1200, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(0, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_edqk5"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1800, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(600, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fabb3"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(2400, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1200, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3xdbq"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3000, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1800, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8m3jt"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3600, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(2400, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ojno"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4200, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3000, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4wb3e"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4800, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3600, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fmf71"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(5400, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4200, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b5lwq"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6000, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4800, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_auoye"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6600, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(5400, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ybd6h"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7200, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6000, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hk78n"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7800, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6600, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sdomm"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(8400, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7200, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k3day"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9000, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7800, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rw50r"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9600, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(8400, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ovkv0"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10200, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9000, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ra35"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10800, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9600, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vnmmk"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(11400, 0, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10200, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yufq1"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(0, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10800, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e3312"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(600, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(11400, 0, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_713q0"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1200, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(0, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g6oum"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1800, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(600, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_al47c"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(2400, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1200, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_17htg"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3000, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1800, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cyuhx"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3600, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(2400, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rakcv"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4200, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3000, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_my753"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4800, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3600, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ipv75"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(5400, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4200, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xlsgn"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6000, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4800, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b7mw3"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6600, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(5400, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j4jl2"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7200, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6000, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_351qt"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7800, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6600, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1iu2m"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(8400, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7200, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_isohe"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9000, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7800, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sw8cd"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9600, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(8400, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_557ho"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10200, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9000, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3lu4s"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10800, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9600, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7c8wi"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(11400, 600, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10200, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3w5cr"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(0, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10800, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_csu02"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(600, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(11400, 600, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b1j77"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1200, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(0, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_75puk"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1800, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(600, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r6qo0"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(2400, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1200, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bn8yv"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3000, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1800, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1t43e"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3600, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(2400, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qoi4c"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4200, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3000, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4fj8p"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4800, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3600, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q6cxx"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(5400, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4200, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m5y2d"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6000, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4800, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_spb60"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6600, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(5400, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mrmcw"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7200, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6000, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kocwn"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7800, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6600, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b7tq6"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(8400, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7200, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dqp7r"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9000, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7800, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kdm1k"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9600, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(8400, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_12ctb"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10200, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9000, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_71nab"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10800, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9600, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jpw1u"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(11400, 1200, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10200, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_42p5h"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(0, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10800, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kwl43"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(600, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(11400, 1200, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7kntc"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1200, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(0, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pmfnt"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1800, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(600, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kqx5h"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(2400, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1200, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0cfij"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3000, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1800, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_afmsf"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3600, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(2400, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_33vvo"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4200, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3000, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7dp5"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4800, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3600, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2cyq7"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(5400, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4200, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uy3hk"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6000, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4800, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vocs8"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6600, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(5400, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fhg0d"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7200, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6000, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6qq4l"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7800, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6600, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xgg30"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(8400, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7200, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uw4ps"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9000, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7800, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6que8"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9600, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(8400, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eh04y"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10200, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9000, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w2e0y"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10800, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9600, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5mr1e"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(11400, 1800, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10200, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7nvs0"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(0, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10800, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_67mm5"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(600, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(11400, 1800, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jvagj"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1200, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(0, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b7022"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1800, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(600, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4c567"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(2400, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1200, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pianm"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3000, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1800, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t8b4s"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3600, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(2400, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nw55e"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4200, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3000, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mr3mu"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4800, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3600, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1usag"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(5400, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4200, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_krwgr"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6000, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4800, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6uf65"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6600, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(5400, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dou14"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7200, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6000, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vrpe5"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7800, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6600, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_afxg8"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(8400, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7200, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1q0mf"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9000, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7800, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jysxk"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9600, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(8400, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c2bxu"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10200, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9000, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hibse"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10800, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9600, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vb238"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(11400, 2400, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10200, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pds5d"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(0, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10800, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_croxb"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(600, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(11400, 2400, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w5vod"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1200, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(0, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dbcf8"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(1800, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(600, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7xpa3"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(2400, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1200, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w8dxk"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3000, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(1800, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n1rtw"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(3600, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(2400, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uv1ws"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4200, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3000, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gl0jh"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(4800, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(3600, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qph0p"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(5400, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4200, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_olvuc"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6000, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(4800, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ronk"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(6600, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(5400, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wd63q"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7200, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6000, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8gfgi"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(7800, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(6600, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v01ga"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(8400, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7200, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fonce"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9000, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(7800, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0quyt"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(9600, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(8400, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rmdx7"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10200, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9000, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b2kc8"]
-atlas = ExtResource("1_pxde8")
-region = Rect2(10800, 3000, 600, 600)
+atlas = ExtResource("1_a5d4c")
+region = Rect2(9600, 3000, 600, 600)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ymx74"]
-atlas = ExtResource("1_pxde8")
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10200, 3000, 600, 600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1wkp"]
+atlas = ExtResource("1_a5d4c")
+region = Rect2(10800, 3000, 600, 600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5pfa"]
+atlas = ExtResource("1_a5d4c")
 region = Rect2(11400, 3000, 600, 600)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_8a5io"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_x1bbb"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wof06")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a5d4c")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l1r18")
 }, {
@@ -846,14 +845,17 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ymx74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1wkp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5pfa")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 10.0
 }]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_do7bq"]
-radius = 42.201897
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mkfft"]
 atlas = ExtResource("3_l1r18")
@@ -2263,26 +2265,48 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8a5io"]
+radius = 466.66675
+
 [node name="Mission1(earthMoon)" type="Node2D" unique_id=1023475789]
 
-[node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005]
+[node name="Skybox" type="Sprite2D" parent="." unique_id=361259139]
+modulate = Color(1, 1, 1, 0.7019608)
+position = Vector2(-13.0000305, 19.000011)
+scale = Vector2(1.9316407, 1.1406249)
+texture = ExtResource("1_l1r18")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=1707982805]
-scale = Vector2(0.14, 0.14)
-sprite_frames = SubResource("SpriteFrames_8a5io")
-autoplay = "default"
+[node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005]
+scale = Vector2(0.12, 0.12)
 
 [node name="Camera2D" type="Camera2D" parent="Earth" unique_id=1392466062]
+zoom = Vector2(0.975, 0.975)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=1207754264]
 shape = SubResource("CircleShape2D_do7bq")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=755996469]
-position = Vector2(195, 249)
-scale = Vector2(0.06, 0.06)
-script = ExtResource("2_a5d4c")
-OrbitRadius = 3000.0
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=72213]
+sprite_frames = SubResource("SpriteFrames_x1bbb")
+autoplay = "default"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=1236491370]
+[node name="Moon" type="Node2D" parent="Earth" unique_id=755996469 node_paths=PackedStringArray("MoonArea")]
+position = Vector2(1600, 1391.6667)
+scale = Vector2(0.49999997, 0.49999997)
+script = ExtResource("2_a5d4c")
+MoonArea = NodePath("MoonScene Switch Area")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth/Moon" unique_id=1236491370]
 sprite_frames = SubResource("SpriteFrames_do7bq")
 autoplay = "default"
+
+[node name="Line2D" type="Line2D" parent="Earth/Moon/AnimatedSprite2D" unique_id=1165905719]
+top_level = true
+width = 20.0
+default_color = Color(0.6627451, 1, 1, 1)
+script = ExtResource("5_edqk5")
+
+[node name="MoonScene Switch Area" type="Area2D" parent="Earth/Moon" unique_id=610961393]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Moon/MoonScene Switch Area" unique_id=144311465]
+shape = SubResource("CircleShape2D_8a5io")
+debug_color = Color(0.51348454, 0.5771992, 3.85046e-07, 0.41960785)
