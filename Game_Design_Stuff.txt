@@ -1,0 +1,24 @@
+So, The Game is about you the Player working as an Operator at the Mission Control of the UESC (United Earth Space Council) (Also Known as the Best Space Agency on this Universe's Earth)
+
+The UESC is just starting to Expand out into the Solar System. And you are tasked with Providing/Delivering Critical Components for multpiple Expansion Projects as you Build up your Reputation, And then you Eventually Start getting assigned to Projects that are more than Just Deliveries across the Solar System
+
+The main game loop Idea i have currently is that you are in Direct Control of the Spacecraft, They have to Manage it's Trajectory, Fuel Constraints, And Reaching the Designated Location (Later down the game, The Player will also have the ability to Plan ahead (To Help in Gravitational Assists))
+
+The Plan Currently is to create a 6 Mission Game (Should take about 20-30 Mins to Play the game?):
+	
+	1. In the 1st Mission, The Player is tasked with Delivering a set of Components to a UESC Colony on the Moon (In this Mission, The Player will learn basic controls of the game. Camera Controls, Spacecraft Movement, etc etc)
+	2. In the 2nd Mission, The Player is tasked with Delivering some pretty important Cargo to the UESC Mars Colony (This time the Fuel Constraints will be much Tighter. The Mission will still be doable Directly but the player will be cutting it too close)
+	3. In the 3rd Mission, The Player is Tasked with firstly Landing on the Moon, They then Pick up some Life-Critical Cargo for the Mars Colony and they launch from the Moon (With the Amount of Fuel they had left when Arriving to the Moon) and head to Mars. This time this Mission will be made Impossible, The Fuel Constraints will not be enough to reach Mars and Slow Down, And the mission will fail
+	(The 3rd Mission is supposed to be failed, After this mission, The Main mission Control will devise plans on how to reach Farther places without adding more Fuel Mass, And they will have Discovered Gravitational Slingshots as the Solution!)
+	4. In the 4th Mission, The Player is tasked with Going to Venus Orbit, But with Fuel Constraints small enough to not make it there Directly, But the Player can take some help with some Gravitational Slingshots to reach there (This one is supposed to introduce the Players to the Mechanics of Slingshots)
+	5. In the 5th Mission, The Player is tasked with going to Saturn's Moon, Following in the Previous Mission's Steps, Direct Transfer is not possible. So, The Player has to chain Multiple Slingshots to reach Saturn
+	6. The Last Mission is a Special Mission, Cause it will be a Tribute to Voyager 1's Actual Flight Trajectory (To Celebrate the 1 Light Day Milestone yk!). The Player will be tasked with Launching a Probe to Beyond the Solar System, Taking Multiple Slingshots from the Planets to Perform a "Grand Tour of the Planets" and Reach the Destination
+	
+And that's the game's core Idea for now... (Ofcourse subject to change cause a lot of the Game is still left to build)
+
+The game is supposed to be a Short Story based experience about a Young Space Agency learning while doing (Hack Club's Motto ofcourse!)
+I will also Design some Hand Drawn Animations that In-Game the mission control will show the Player to teach them Mission-Critical Concepts before the mission
+
+The now planned Game's Architecture will only allow 1 Gravitational Body to be in a single Scene. When the Mission starts, the Spacecraft will spawn in a Low Earth Orbit in the beginning of the Mission. If say we want to go to the Moon, We move out orbit towards the Moon, And an Area2d Detects
+that we are trying to go to the Moon, The Scene will then switch with the Spacecraft spawing in the related loaction in a Moon scene retaining it's Velocity but the Earth will be removed from this Moon Scene
+The same will happen to all Planets, Moons, etc!

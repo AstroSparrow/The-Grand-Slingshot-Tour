@@ -1,6 +1,6 @@
 extends Node
 
-var game_data: Dictionary = {"GravityParam": 2000000.0}
+var game_data: Dictionary = {"GravityParam": 200000000.0}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

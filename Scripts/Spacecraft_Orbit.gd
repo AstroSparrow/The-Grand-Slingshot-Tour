@@ -23,11 +23,12 @@ func _physics_process(delta: float) -> void:
 		linear_velocity = InitialVel
 		'print("Initial Velocity Vector = ", linear_velocity)
 		print("InitialVelocity Magnitude = ", InitialVel.length())'
-		print("Distance = ", Radius)
+		#print("Distance = ", Radius)
 		'i = i + 1
 		if (i == 200):'
 		PhysicsWorks = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	print(Global.game_data["Radius"])
+	#print(Global.game_data["Radius"])
+	pass

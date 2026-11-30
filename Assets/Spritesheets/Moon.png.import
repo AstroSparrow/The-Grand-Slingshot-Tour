@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfvxpti61j1qq"
-path="res://.godot/imported/2138621838.png-fba8019cac089e5933aa5de3504428f0.ctex"
+uid="uid://bi756eq14qf7w"
+path="res://.godot/imported/Moon.png-15ac69d54dd0d3e3135857d24c96e021.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spritesheets/2138621838.png"
-dest_files=["res://.godot/imported/2138621838.png-fba8019cac089e5933aa5de3504428f0.ctex"]
+source_file="res://Assets/Spritesheets/Moon.png"
+dest_files=["res://.godot/imported/Moon.png-15ac69d54dd0d3e3135857d24c96e021.ctex"]
 
 [params]
 
