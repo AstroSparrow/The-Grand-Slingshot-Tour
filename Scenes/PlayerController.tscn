@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://clm0mgt63yc4y"]
+
+[ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Blue_Nebula_02-1024x1024.png" id="1_eplni"]
+[ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="2_crrsd"]
+[ext_resource type="Script" uid="uid://dqb6nvah4bidy" path="res://Scripts/SpaceCraft.gd" id="2_rrwoe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_do7bq"]
+size = Vector2(34, 34)
+
+[node name="PlayerController" type="Node2D" unique_id=225932849]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=962472874]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=625369579]
+position = Vector2(-4.500038, 0)
+scale = Vector2(1.3955079, 1)
+texture = ExtResource("1_eplni")
+
+[node name="SpaceCraft" type="RigidBody2D" parent="." unique_id=53702987]
+mass = 80.0
+gravity_scale = 0.0
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("2_rrwoe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpaceCraft" unique_id=45486318]
+shape = SubResource("RectangleShape2D_do7bq")
+
+[node name="Sprite2D" type="Sprite2D" parent="SpaceCraft" unique_id=1851369284]
+scale = Vector2(0.2890625, 0.2890625)
+texture = ExtResource("2_crrsd")

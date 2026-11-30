@@ -8,4 +8,4 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	Global.game_data["PlanetAbsoluteVelocity"] = linear_velocity.length()
-	print("Planet Absolute Velocity = " ,linear_velocity.length())
+	#print("Planet Absolute Velocity = " ,linear_velocity.length())
