@@ -858,7 +858,7 @@ animations = [{
 radius = 61.03278
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_do7bq"]
-radius = 162.68799
+radius = 249.46838
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5648m"]
 size = Vector2(12, 10)
@@ -898,7 +898,7 @@ scale = Vector2(1.008138, 1.0190971)
 shape = SubResource("CircleShape2D_do7bq")
 
 [node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1733816719]
-position = Vector2(-414, -97)
+position = Vector2(-360, -100)
 disable_mode = 2
 mass = 60.0
 gravity_scale = 0.0

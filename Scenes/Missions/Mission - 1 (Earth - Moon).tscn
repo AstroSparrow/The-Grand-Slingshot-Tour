@@ -2265,6 +2265,14 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="Curve" id="Curve_fabb3"]
+_data = [Vector2(0, 0.17977536), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fabb3"]
+offsets = PackedFloat32Array(0, 0.99415207)
+colors = PackedColorArray(2.30065e-05, 0.8636952, 0.38275415, 0.3137255, 1, 0.44246882, 0.45828766, 1)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_8a5io"]
 radius = 466.66675
 
@@ -2296,13 +2304,15 @@ script = ExtResource("2_a5d4c")
 MoonArea = NodePath("MoonScene Switch Area")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth/Moon" unique_id=1236491370]
+z_index = 1
 sprite_frames = SubResource("SpriteFrames_do7bq")
 autoplay = "default"
 
 [node name="Line2D" type="Line2D" parent="Earth/Moon/AnimatedSprite2D" unique_id=1165905719]
 top_level = true
-width = 20.0
-default_color = Color(0.6627451, 1, 1, 1)
+width = 6.0
+width_curve = SubResource("Curve_fabb3")
+gradient = SubResource("Gradient_fabb3")
 script = ExtResource("5_edqk5")
 
 [node name="MoonScene Switch Area" type="Area2D" parent="Earth/Moon" unique_id=610961393]
