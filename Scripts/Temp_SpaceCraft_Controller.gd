@@ -57,4 +57,4 @@ func _process(delta: float) -> void:
 
 
 func _on_moon_scene_switch_area_body_entered(body: Node2D) -> void:
-	print("Spacecraft Entered the Moon's SOI!")
+	get_tree().change_scene_to_file("res://Scenes/Missions/Transition Scene.tscn")

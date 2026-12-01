@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://bcarysij17h4a" path="res://Scripts/Mission-1/MoonRails.gd" id="2_a5d4c"]
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="3_l1r18"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_edqk5"]
-[ext_resource type="Script" uid="uid://b2xp828e2bru5" path="res://Scripts/Mission-1/Earth-Moon_SceneSwitch.gd" id="6_3xdbq"]
 [ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Temp_SpaceCraft_Controller.gd" id="7_8m3jt"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="7_8ojno"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="8_8ojno"]
@@ -2350,7 +2349,6 @@ gradient = SubResource("Gradient_fabb3")
 script = ExtResource("5_edqk5")
 
 [node name="MoonScene Switch Area" type="Area2D" parent="Earth/Moon" unique_id=610961393]
-script = ExtResource("6_3xdbq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Moon/MoonScene Switch Area" unique_id=144311465]
 shape = SubResource("CircleShape2D_8a5io")
@@ -2411,4 +2409,5 @@ PredictionSteps = 400.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")
 
+[connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
