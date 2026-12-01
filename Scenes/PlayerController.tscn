@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Temp_SpaceCraft_Controller.gd" id="1_eplni"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="2_crrsd"]
-[ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/MoonOrbitalLines.gd" id="3_crrsd"]
+[ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="3_crrsd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_do7bq"]
 size = Vector2(127, 127)

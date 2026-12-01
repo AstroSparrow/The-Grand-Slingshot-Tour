@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var OrbitRadius: float = 2000.0
+@export var OrbitRadius: float = 2600.0
 @export var GravityParam: float = Global.game_data["GravityParam"]
 @export var MoonArea: Area2D
 

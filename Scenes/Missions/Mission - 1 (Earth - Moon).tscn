@@ -4,11 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Blue_Nebula_02-1024x1024.png" id="1_l1r18"]
 [ext_resource type="Script" uid="uid://bcarysij17h4a" path="res://Scripts/Mission-1/MoonRails.gd" id="2_a5d4c"]
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="3_l1r18"]
-[ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/MoonOrbitalLines.gd" id="5_edqk5"]
+[ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_edqk5"]
 [ext_resource type="Script" uid="uid://b2xp828e2bru5" path="res://Scripts/Mission-1/Earth-Moon_SceneSwitch.gd" id="6_3xdbq"]
 [ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Temp_SpaceCraft_Controller.gd" id="7_8m3jt"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="7_8ojno"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="8_8ojno"]
+[ext_resource type="Script" uid="uid://dxbee8wstfg3p" path="res://Scripts/ProjectedPath.gd" id="10_4wb3e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("1_a5d4c")
@@ -2294,12 +2295,19 @@ radius = 6851.141
 radius = 307.31815
 
 [sub_resource type="Curve" id="Curve_4wb3e"]
-_data = [Vector2(0, 0.17977536), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.4044944), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_fmf71"]
 offsets = PackedFloat32Array(0, 0.99415207)
-colors = PackedColorArray(2.30065e-05, 0.8636952, 0.38275415, 0.3137255, 1, 0.44246882, 0.45828766, 1)
+colors = PackedColorArray(0, 0.8627451, 0.38431373, 0.2, 1, 0.44246882, 0.45828766, 1)
+
+[sub_resource type="Curve" id="Curve_fmf71"]
+_data = [Vector2(0, 0.46067423), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_8ojno"]
+colors = PackedColorArray(0, 0.79607844, 0.9137255, 0.78431374, 1, 1, 1, 0.16078432)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_do7bq"]
 size = Vector2(16, 16)
@@ -2316,7 +2324,8 @@ texture = ExtResource("1_l1r18")
 scale = Vector2(0.12, 0.12)
 
 [node name="Camera2D" type="Camera2D" parent="Earth" unique_id=1392466062]
-zoom = Vector2(0.815, 0.815)
+top_level = true
+zoom = Vector2(0.68, 0.68)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=72213]
 sprite_frames = SubResource("SpriteFrames_x1bbb")
@@ -2364,29 +2373,42 @@ shape = SubResource("CircleShape2D_do7bq")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=1333333258]
 shape = SubResource("CircleShape2D_usggw")
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1505250025]
-position = Vector2(-160, 90)
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025]
+position = Vector2(-60, 32)
 mass = 60.0
 gravity_scale = 0.0
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("7_8m3jt")
 
-[node name="Spacecraft Skin" type="Sprite2D" parent="RigidBody2D" unique_id=1482497616]
+[node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
+z_index = 1
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("8_8ojno")
 
-[node name="Line2D" type="Line2D" parent="RigidBody2D/Spacecraft Skin" unique_id=121891113]
-z_index = 1
+[node name="OrbitalTrail" type="Line2D" parent="Spacecraft/Spacecraft Skin" unique_id=121891113]
+top_level = true
 scale = Vector2(0.23, 0.23)
-width = 6.0
+points = PackedVector2Array(-260.86957, 139.13043)
+width = 12.065
 width_curve = SubResource("Curve_4wb3e")
 gradient = SubResource("Gradient_fmf71")
 joint_mode = 2
 antialiased = true
 script = ExtResource("5_edqk5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=2088684953]
+[node name="ProjectedPath" type="Line2D" parent="Spacecraft/Spacecraft Skin" unique_id=1999128583 node_paths=PackedStringArray("BodyToBeProjected", "GravityMainSource")]
+width = 20.0
+width_curve = SubResource("Curve_fmf71")
+gradient = SubResource("Gradient_8ojno")
+joint_mode = 2
+antialiased = true
+script = ExtResource("10_4wb3e")
+BodyToBeProjected = NodePath("../..")
+GravityMainSource = NodePath("../../../Earth/Gravity")
+PredictionSteps = 400.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")
 
-[connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="RigidBody2D" method="_on_moon_scene_switch_area_body_entered"]
+[connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]

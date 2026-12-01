@@ -1,8 +1,8 @@
 extends RigidBody2D
 var OrbitalVelocity = 0
 var PhysicsWorks = true
-@export var ThrustForce: float = 4000.0
-@export var RotationForce: float = 42000.0
+@export var ThrustForce: float = 400.0
+@export var RotationForce: float = 10000.0
 @export var MainHomingPosition: Vector2 = Vector2(200, 200)
 
 
