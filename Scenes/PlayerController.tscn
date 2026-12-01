@@ -1,31 +1,40 @@
 [gd_scene format=3 uid="uid://clm0mgt63yc4y"]
 
-[ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Blue_Nebula_02-1024x1024.png" id="1_eplni"]
+[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Temp_SpaceCraft_Controller.gd" id="1_eplni"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="2_crrsd"]
-[ext_resource type="Script" uid="uid://dqb6nvah4bidy" path="res://Scripts/SpaceCraft.gd" id="2_rrwoe"]
+[ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/MoonOrbitalLines.gd" id="3_crrsd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_do7bq"]
-size = Vector2(34, 34)
+size = Vector2(127, 127)
 
-[node name="PlayerController" type="Node2D" unique_id=225932849]
+[sub_resource type="Curve" id="Curve_rrwoe"]
+_data = [Vector2(0, 0.17977536), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=962472874]
+[sub_resource type="Gradient" id="Gradient_a8u7r"]
+offsets = PackedFloat32Array(0, 0.99415207)
+colors = PackedColorArray(2.30065e-05, 0.8636952, 0.38275415, 0.3137255, 1, 0.44246882, 0.45828766, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=625369579]
-position = Vector2(-4.500038, 0)
-scale = Vector2(1.3955079, 1)
-texture = ExtResource("1_eplni")
-
-[node name="SpaceCraft" type="RigidBody2D" parent="." unique_id=53702987]
-mass = 80.0
+[node name="SpaceCraft" type="RigidBody2D" unique_id=53702987]
+mass = 60.0
 gravity_scale = 0.0
 linear_damp_mode = 1
 angular_damp_mode = 1
-script = ExtResource("2_rrwoe")
+script = ExtResource("1_eplni")
+ThrustForce = 20000.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpaceCraft" unique_id=45486318]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=45486318]
+scale = Vector2(0.23, 0.23)
 shape = SubResource("RectangleShape2D_do7bq")
 
-[node name="Sprite2D" type="Sprite2D" parent="SpaceCraft" unique_id=1851369284]
-scale = Vector2(0.2890625, 0.2890625)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1851369284]
+scale = Vector2(0.23, 0.23)
 texture = ExtResource("2_crrsd")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=296710055]
+top_level = true
+scale = Vector2(0.23, 0.23)
+width = 6.0
+width_curve = SubResource("Curve_rrwoe")
+gradient = SubResource("Gradient_a8u7r")
+script = ExtResource("3_crrsd")

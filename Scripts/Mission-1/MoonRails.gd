@@ -11,7 +11,7 @@ func _ready() -> void:
 	Global.game_data["Mission-1_MoonOrbitRadius"] = OrbitRadius
 	OrbitSpeed = sqrt(
 		GravityParam / pow(OrbitRadius, 3)
-	)
+	) * 10
 
 func _physics_process(delta: float) -> void:
 

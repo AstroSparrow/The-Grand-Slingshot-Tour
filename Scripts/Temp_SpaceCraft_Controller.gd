@@ -3,6 +3,8 @@ var OrbitalVelocity = 0
 var PhysicsWorks = true
 @export var ThrustForce: float = 4000.0
 @export var RotationForce: float = 42000.0
+@export var MainHomingPosition: Vector2 = Vector2(200, 200)
+
 
 func _physics_process(delta: float) -> void:
 	if (Global.game_data.has("Radius") == true and PhysicsWorks == true):
@@ -24,9 +26,25 @@ func _physics_process(delta: float) -> void:
 		var ReverseThrust = Vector2.DOWN.rotated(global_rotation)
 		apply_central_force(ReverseThrust * ThrustForce)
 		
-	print("Spacecraft Absolue Velocity = ", linear_velocity)
-	if (Global.game_data.has("Radius")):
-		print("Distance from Planet = ", Global.game_data["Radius"])
+	if (Input.is_action_pressed("StopRotation")):
+		var RotationStopTorqueDirection = -sign(angular_velocity)
+		apply_torque(RotationStopTorqueDirection * RotationForce)
+		
+	if (Input.is_action_pressed("StopMovement")):
+		var AbsoluteVelocityBreakingForceDirection = -sign(linear_velocity)
+		apply_central_force(AbsoluteVelocityBreakingForceDirection * ThrustForce)
+		
+	if (Input.is_action_pressed("GoHomeNOW!")):
+		var DirectionsToHome: Vector2 = (MainHomingPosition - global_position).normalized()
+		var DistanceToHome: float = global_position.distance_to(MainHomingPosition)
+		print(DistanceToHome)
+		
+		var GoHomeForce = DirectionsToHome * ThrustForce
+		apply_central_force(GoHomeForce)
+			
+	#print("Spacecraft Absolue Velocity = ", linear_velocity)
+	#if (Global.game_data.has("Radius")):
+		#print("Distance from Planet = ", Global.game_data["Radius"])
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,3 +54,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_moon_scene_switch_area_body_entered(body: Node2D) -> void:
+	print("Spacecraft Entered the Moon's SOI!")
