@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="2_5648m"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="2_cu1oj"]
 [ext_resource type="Script" uid="uid://c6icypifyedos" path="res://Scripts/TempVelocityScript.gd" id="3_xay4x"]
+[ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="7_gm53u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cu1oj"]
 atlas = ExtResource("1_v05p0")
@@ -865,10 +866,20 @@ size = Vector2(12, 10)
 
 [node name="Planet" type="Node2D" unique_id=913066857]
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1359363038]
+zoom = Vector2(0.725, 0.725)
+limit_left = -10000
+limit_top = -10000
+limit_right = 10000
+limit_bottom = 10000
+limit_smoothed = true
+position_smoothing_speed = 20.0
+editor_draw_limits = true
+script = ExtResource("7_gm53u")
+
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=151005170]
 mass = 6000000.0
 gravity_scale = 0.0
-linear_velocity = Vector2(-10, 0)
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_bhglk")
@@ -882,9 +893,6 @@ frame_progress = 0.9096898
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1686844991]
 shape = SubResource("CircleShape2D_8a5io")
 disabled = true
-
-[node name="Camera2D" type="Camera2D" parent="RigidBody2D" unique_id=1359363038]
-zoom = Vector2(0.725, 0.725)
 
 [node name="Gravity?" type="Area2D" parent="RigidBody2D" unique_id=1068118810]
 disable_mode = 2

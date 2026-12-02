@@ -9,6 +9,8 @@ var GravityParam = Global.game_data["GravityParam"]
 
 func _physics_process(delta: float) -> void:
 	clear_points()
+	var DistanceFromPlanet: float = Global.game_data["Radius"]
+	PredictionSteps = DistanceFromPlanet * 0.1
 	var SimPosition = BodyToBeProjected.global_position
 	var SimVelocity = BodyToBeProjected.linear_velocity
 

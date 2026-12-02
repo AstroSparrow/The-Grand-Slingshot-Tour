@@ -1,0 +1,51 @@
+extends Camera2D
+
+@export var MinCameraZoom: float = 0.2
+@export var MaxCameraZoom: float = 8.0
+@export var CameraZoomStep: float = 0.4
+@export var ZoomSpeed: float = 0.02
+@export var CameraPanSpeed: float = 200.0
+var ZoomX: float = zoom.x
+var ZoomY: float = zoom.y
+var PosX: float = global_position.x
+var PosY: float = global_position.y
+#@export var MaxCamPanPosX: float = 400
+#@export var MaxCamPanNegX: float = -400
+#@export var MaxCamPanPosY: float = 400
+#@export var MaxCamPanNegY: float = -400
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if (Input.is_action_pressed("CameraZoomIn") and zoom.length() < MaxCameraZoom):
+		ZoomX = ZoomX + (CameraZoomStep * ZoomSpeed)
+		ZoomY = ZoomY + (CameraZoomStep * ZoomSpeed)
+		zoom = Vector2(ZoomX, ZoomY)
+		
+	if (Input.is_action_pressed("CameraZoomOut") and zoom.length() > MinCameraZoom):
+		ZoomX = ZoomX - (CameraZoomStep * ZoomSpeed)
+		ZoomY = ZoomY - (CameraZoomStep * ZoomSpeed)
+		zoom = Vector2(ZoomX, ZoomY)
+		
+	if (Input.is_action_pressed("CameraMoveUp")):
+		PosY = PosY - CameraPanSpeed * delta
+		position.y = PosY/zoom.y
+	
+	if (Input.is_action_pressed("CameraMoveDown")):
+		PosY = PosY + CameraPanSpeed * delta
+		position.y = PosY/zoom.y
+		
+	if (Input.is_action_pressed("CameraMoveLeft")):
+		PosX = PosX - CameraPanSpeed * delta
+		position.x = PosX/zoom.x
+		
+	if (Input.is_action_pressed("CameraMoveRight")):
+		PosX = PosX + CameraPanSpeed * delta
+		position.x = PosX/zoom.x
+		
+	#var PanDirection = Input.get_vector("CameraMoveLeft", "CameraMoveRight", "CameraMoveUp", "CameraMoveDown")
+	#position += (PanDirection * delta * CameraPanSpeed)/zoom
