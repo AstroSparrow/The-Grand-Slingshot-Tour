@@ -8,6 +8,7 @@
 8. Add some Music/Quality of Life stuff (Later down the Road)
 9. Add the Final Voyager Tribute Mission/Stuff (Must do, As that is literally what the game is supposed to be Building Towards)
 10. Make the UI cooperate with the Camera and the game as a whole [x]
-11. Add a Spacecraft Arrow, Which is a UI element which can be Toggled to show in which Direction the Spacecraft is rn accoring to the Camera
-12. Add a Button to Pan the Camera to the Spacecraft
+11. Add a Spacecraft Arrow, Which is a UI element which can be Toggled to show in which Direction the Spacecraft is rn accoring to the Camera [Later]
+12. Add a Button to Pan the Camera to the Spacecraft [x]
+13. Add some Mission Fail/Out of Bounds Logic [x]
 13. [Think of more things to Add to the Game]

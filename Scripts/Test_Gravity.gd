@@ -2,7 +2,6 @@ extends Area2D
 
 func _physics_process(delta: float) -> void:
 	for body in get_overlapping_bodies():
-
 		if (body is RigidBody2D):
 			var direction = global_position - body.global_position
 			var r2 = max(direction.length_squared(), 100)

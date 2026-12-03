@@ -22,3 +22,8 @@ I will also Design some Hand Drawn Animations that In-Game the mission control w
 The now planned Game's Architecture will only allow 1 Gravitational Body to be in a single Scene. When the Mission starts, the Spacecraft will spawn in a Low Earth Orbit in the beginning of the Mission. If say we want to go to the Moon, We move out orbit towards the Moon, And an Area2d Detects
 that we are trying to go to the Moon, The Scene will then switch with the Spacecraft spawing in the related loaction in a Moon scene retaining it's Velocity but the Earth will be removed from this Moon Scene
 The same will happen to all Planets, Moons, etc!
+
+-----------
+Ok.... So how should we build the planner?
+Holding Space for 4 Seconds will open the Planner, Which would be a Duplicate Scene of whichever scene is the current one, But where the Player could try out Different paths?
+Or perhaps the Planner can also output stuff to the main scene?

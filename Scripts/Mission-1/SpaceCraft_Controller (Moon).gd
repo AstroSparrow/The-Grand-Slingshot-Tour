@@ -24,6 +24,7 @@ func _enter_tree() -> void:
 	global_rotation = SpacecraftEnterOrientation
 
 func _physics_process(delta: float) -> void:
+	'''
 	if (Global.game_data.has("Radius") == true and PhysicsWorks == true):
 		var Radius = Global.game_data["Radius"]
 		var OrbitalVelocity = sqrt(Global.game_data["GravityParam"]/Radius)
@@ -31,7 +32,7 @@ func _physics_process(delta: float) -> void:
 		var InitialVel = Vector2(PlanetUnitVectorPerpendicular * OrbitalVelocity)
 		linear_velocity = InitialVel
 		PhysicsWorks = false
-		
+	'''	
 	var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
 	apply_torque(TurningInput * RotationForce)
 	

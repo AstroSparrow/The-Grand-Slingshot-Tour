@@ -15,6 +15,9 @@
 [ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="11_b5lwq"]
 [ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="12_hk78n"]
 [ext_resource type="Script" uid="uid://cpgdsqlo4q0ni" path="res://Scripts/FuelWarningText.gd" id="14_ybd6h"]
+[ext_resource type="Texture2D" uid="uid://pj1ni5evg2q4" path="res://Assets/Images/Arrow.png" id="16_sdomm"]
+[ext_resource type="Script" uid="uid://da2j7xs7jqsag" path="res://Scripts/SpacecraftArrow.gd" id="17_k3day"]
+[ext_resource type="Script" uid="uid://b67wyp0v46cjq" path="res://Scenes/Missions/PlannerSwitch.gd" id="18_rw50r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("1_a5d4c")
@@ -2325,12 +2328,18 @@ size = Vector2(16, 16)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk78n"]
 bg_color = Color(6.6420434e-06, 0.83974683, 0.59185463, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do7bq"]
+bg_color = Color(0.56319684, 0.5550559, 0.99999756, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8a5io"]
+size = Vector2(19436, 19563)
+
 [node name="Mission1(earthMoon)" type="Node2D" unique_id=1023475789]
 script = ExtResource("1_auoye")
 
 [node name="Skybox" type="Sprite2D" parent="." unique_id=361259139]
 modulate = Color(1, 1, 1, 0.7019608)
-position = Vector2(52.000732, 107.50122)
+position = Vector2(7.6293945e-06, -0.9999924)
 scale = Vector2(20.853518, 20.547852)
 texture = ExtResource("1_l1r18")
 
@@ -2503,5 +2512,32 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="Spacecraft Arrow" type="Sprite2D" parent="HUD" unique_id=1577495461]
+visible = false
+position = Vector2(3528.5713, 1828.5714)
+scale = Vector2(0.225, 0.225)
+texture = ExtResource("16_sdomm")
+script = ExtResource("17_k3day")
+
+[node name="PlannerHoldTimer" type="ProgressBar" parent="HUD" unique_id=620250598]
+offset_left = 917.8571
+offset_top = 457.14285
+offset_right = 3092.8572
+offset_bottom = 617.8571
+theme_override_styles/fill = SubResource("StyleBoxFlat_do7bq")
+max_value = 4.0
+rounded = true
+fill_mode = 3
+show_percentage = false
+script = ExtResource("18_rw50r")
+
+[node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerBounds" unique_id=2059997645]
+visible = false
+position = Vector2(-30, 3.5)
+shape = SubResource("RectangleShape2D_8a5io")
+
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
+[connection signal="body_exited" from="PlayerBounds" to="Spacecraft" method="_on_player_bounds_body_exited"]
