@@ -12,7 +12,7 @@ func _physics_process(delta: float) -> void:
 	clear_points()
 	if (Global.game_data.has("Radius") == true):
 		DistanceFromPlanet = Global.game_data["Radius"]
-	PredictionSteps = DistanceFromPlanet * 0.6
+	PredictionSteps = min(DistanceFromPlanet * 0.6, 400.0)
 	var SimPosition = BodyToBeProjected.global_position
 	var SimVelocity = BodyToBeProjected.linear_velocity
 

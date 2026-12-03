@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ciseqhda8h8v3" path="res://Assets/Spritesheets/Earth.png" id="2_onwmd"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="3_d6x8j"]
-[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Temp_SpaceCraft_Controller.gd" id="3_k1o3f"]
+[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Mission-1/SpaceCraft_Controller (Earth).gd" id="3_k1o3f"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="5_2ny4s"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_lbttb"]
 

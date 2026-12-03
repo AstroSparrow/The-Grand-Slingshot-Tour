@@ -3,9 +3,8 @@ var OrbitalVelocity = 0
 var PhysicsWorks = true
 @export var ThrustForce: float = 2000.0
 @export var RotationForce: float = 10000.0
-@export var MainHomingPosition: Vector2 = Vector2(200, 200)
-@export var TotalFuel: float = 300.0
-var RemainingFuel: float = TotalFuel
+#@export var MainHomingPosition: Vector2 = Vector2(200, 200)
+var RemainingFuel: float = Global.game_data["RemainingFuel"]
 @export var FuelConsumeRate: float = 20.0
 
 func _physics_process(delta: float) -> void:
