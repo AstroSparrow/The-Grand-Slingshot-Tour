@@ -11,6 +11,8 @@ var PosX: float = position.x
 var PosY: float = position.y
 var ZoomX_UIController = 1.0
 var ZoomY_UIController = 1.0
+@export var Spacecraft: RigidBody2D
+var FollowPlayerBool: bool = false
 #@export var MaxCamPanPosX: float = 400
 #@export var MaxCamPanNegX: float = -400
 #@export var MaxCamPanPosY: float = 400
@@ -55,6 +57,12 @@ func _process(delta: float) -> void:
 	if (Input.is_action_pressed("CameraMoveRight")):
 		PosX = PosX + (CameraPanSpeed * delta)/zoom.x
 		position.x = PosX
+		
+	if (Input.is_action_just_pressed("HomeTheCameraToThePlayer")):
+		FollowPlayerBool = not FollowPlayerBool
+	
+	if (FollowPlayerBool == true):
+		global_position = Spacecraft.global_position
 		
 	Global.game_data["CameraCurrentZoom"] = Vector2(ZoomX_UIController, ZoomY_UIController)
 		

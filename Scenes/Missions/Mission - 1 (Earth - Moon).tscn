@@ -2335,7 +2335,7 @@ scale = Vector2(20.853518, 20.547852)
 texture = ExtResource("1_l1r18")
 
 [node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005]
-scale = Vector2(0.12, 0.12)
+scale = Vector2(0.44, 0.44)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=72213]
 sprite_frames = SubResource("SpriteFrames_x1bbb")
@@ -2387,7 +2387,7 @@ shape = SubResource("CircleShape2D_do7bq")
 shape = SubResource("CircleShape2D_usggw")
 
 [node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea")]
-position = Vector2(-60, 32)
+position = Vector2(-183, 92)
 mass = 60.0
 gravity_scale = 0.0
 linear_damp_mode = 1
@@ -2425,7 +2425,7 @@ PredictionSteps = 400.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1392466062]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1392466062 node_paths=PackedStringArray("Spacecraft")]
 top_level = true
 ignore_rotation = false
 zoom = Vector2(0.3, 0.3)
@@ -2435,6 +2435,7 @@ limit_right = 10000
 limit_bottom = 10000
 editor_draw_limits = true
 script = ExtResource("2_4wb3e")
+Spacecraft = NodePath("../Spacecraft")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1613804728]
 scale = Vector2(0.28, 0.28)

@@ -1,7 +1,7 @@
 extends RigidBody2D
 var OrbitalVelocity = 0
 var PhysicsWorks = true
-@export var ThrustForce: float = 2000.0
+@export var ThrustForce: float = 800.0
 @export var RotationForce: float = 10000.0
 #@export var MainHomingPosition: Vector2 = Vector2(200, 200)
 var RemainingFuel: float = Global.game_data["RemainingFuel-Mission1"]
@@ -18,7 +18,7 @@ func _enter_tree() -> void:
 	print("Moon (Orientation): ", SpacecraftEnterOrientation)
 	print("Moon (Angular): ", SpacecraftEnterAngularVelocity)
 	
-	global_position = SpacecraftEnterDirection * 4000
+	global_position = SpacecraftEnterDirection * 2000
 	linear_velocity = SpacecraftEnterVelocity
 	angular_velocity = SpacecraftEnterAngularVelocity
 	global_rotation = SpacecraftEnterOrientation
