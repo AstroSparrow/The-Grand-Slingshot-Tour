@@ -13,6 +13,8 @@ var ZoomX_UIController = 1.0
 var ZoomY_UIController = 1.0
 @export var Spacecraft: RigidBody2D
 var FollowPlayerBool: bool = false
+var CameraReachedPlayerBool: bool = false
+var CameraPanSpeedSlide: float = 2
 #@export var MaxCamPanPosX: float = 400
 #@export var MaxCamPanNegX: float = -400
 #@export var MaxCamPanPosY: float = 400
@@ -28,6 +30,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	var DirectionToThePlayer = (Spacecraft.global_position - global_position).normalized()
+	var DistanceToThePlayer = (Spacecraft.global_position - global_position).length()
 	if (Input.is_action_pressed("CameraZoomIn") and zoom.length() < MaxCameraZoom):
 		ZoomX = ZoomX + (CameraZoomStep * ZoomSpeed)
 		ZoomY = ZoomY + (CameraZoomStep * ZoomSpeed)
@@ -60,9 +64,19 @@ func _process(delta: float) -> void:
 		
 	if (Input.is_action_just_pressed("HomeTheCameraToThePlayer")):
 		FollowPlayerBool = not FollowPlayerBool
-	
 	if (FollowPlayerBool == true):
-		global_position = Spacecraft.global_position
+		CameraReachedPlayerBool = false
+		if (CameraReachedPlayerBool == false):
+			var CameraPanSpeedSlide: float = max(DistanceToThePlayer/10, 8)
+			global_position = global_position + CameraPanSpeedSlide * DirectionToThePlayer
+		if (DistanceToThePlayer < 6):
+			CameraReachedPlayerBool = true
+			global_position = Spacecraft.global_position
+			PosX = global_position.x
+			PosY = global_position.y
+		#if (DistanceToThePlayer > 6):
+			#CameraReachedPlayerBool = false
+		#global_position = Spacecraft.global_position
 		
 	Global.game_data["CameraCurrentZoom"] = Vector2(ZoomX_UIController, ZoomY_UIController)
 		

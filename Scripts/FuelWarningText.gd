@@ -9,13 +9,16 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var FuelRemainAmount = Global.game_data["RemainingFuel-Mission1"]
-	if (FuelRemainAmount < 50.0 and FuelRemainAmount > 0.0):
+	if (FuelRemainAmount > 100):
+		$".".hide()
+		$".".text = ""
+		$".".add_theme_color_override("font_color", Color("#ffffff"))
+	elif (FuelRemainAmount < 50.0 and FuelRemainAmount > 0.0):
 		$".".show()
 		$".".text = "Warning, Low Fuel! 
 Use with Caution"
 		$".".add_theme_color_override("font_color", Color("ffde21"))
-
-	if (FuelRemainAmount <= 0.0):
+	elif (FuelRemainAmount <= 0.0):
 		$".".show()
 		$".".text = "No Fuel Remaining...
 Unable to move"
