@@ -24,6 +24,20 @@ func _process(delta: float) -> void:
 		SimulationSpeed = max(SimulationSpeed - TimeSpeedChangeStep, 0.25)
 	if (Input.is_action_just_pressed("TimeSpeedReset")):
 		SimulationSpeed = 1.0
+		
+	if (SimulationSpeed == 1.0):
+		$HUD/TimeWarpText.hide()
+	elif (SimulationSpeed > 1.0):
+		$HUD/TimeWarpText.show()
+		$HUD/TimeWarpText.add_theme_color_override("font_color", Color("#66ff00"))
+		$HUD/TimeWarpText.text = "Time Warping! >> %s" % SimulationSpeed
+	elif (SimulationSpeed < 1.0):
+		$HUD/TimeWarpText.show()
+		$HUD/TimeWarpText.add_theme_color_override("font_color", Color("#ff2222"))
+		$HUD/TimeWarpText.text = "Time Warping! << %s" % SimulationSpeed
+	else:
+		$HUD/TimeWarpText.hide()
+		$HUD/TimeWarpText.text = ""
+		$HUD/TimeWarpText.add_theme_color_override("font_color", Color("#ffffff"))
 	
-	print(SimulationSpeed)
 	Engine.time_scale = SimulationSpeed

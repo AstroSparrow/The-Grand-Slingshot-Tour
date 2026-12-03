@@ -4,7 +4,7 @@ var PhysicsWorks = true
 @export var ThrustForce: float = 2000.0
 @export var RotationForce: float = 10000.0
 #@export var MainHomingPosition: Vector2 = Vector2(200, 200)
-@export var TotalFuel: float = 300.0
+@export var TotalFuel: float = 200.0
 var RemainingFuel: float = TotalFuel
 @export var FuelConsumeRate: float = 20.0
 

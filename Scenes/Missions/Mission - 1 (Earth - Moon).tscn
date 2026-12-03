@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="8_8ojno"]
 [ext_resource type="Script" uid="uid://dxbee8wstfg3p" path="res://Scripts/ProjectedPath.gd" id="10_4wb3e"]
 [ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="11_b5lwq"]
+[ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="12_hk78n"]
 [ext_resource type="Script" uid="uid://cpgdsqlo4q0ni" path="res://Scripts/FuelWarningText.gd" id="14_ybd6h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
@@ -2321,6 +2322,9 @@ colors = PackedColorArray(0, 0.79607844, 0.9137255, 0.78431374, 1, 1, 1, 0.16078
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_do7bq"]
 size = Vector2(16, 16)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk78n"]
+bg_color = Color(6.6420434e-06, 0.83974683, 0.59185463, 1)
+
 [node name="Mission1(earthMoon)" type="Node2D" unique_id=1023475789]
 script = ExtResource("1_auoye")
 
@@ -2370,6 +2374,7 @@ sprite_frames = SubResource("SpriteFrames_8a5io")
 [node name="Gravity" type="Area2D" parent="Earth" unique_id=202745687]
 gravity_space_override = 3
 gravity_point = true
+gravity = 0.0
 script = ExtResource("7_8ojno")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Gravity" unique_id=1207754264]
@@ -2445,11 +2450,10 @@ offset_top = 210.71426
 offset_right = 3906.8574
 offset_bottom = 353.7143
 scale = Vector2(0.835, 0.835)
-theme_override_colors/font_color = Color(1, 0.2627451, 0.3764706, 1)
-theme_override_colors/font_outline_color = Color(0.92695147, 0, 0.29496902, 1)
-theme_override_fonts/font = ExtResource("11_b5lwq")
+theme_override_fonts/font = ExtResource("12_hk78n")
 theme_override_font_sizes/font_size = 60
-max_value = 300.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_hk78n")
+max_value = 200.0
 step = 1.0
 rounded = true
 script = ExtResource("3_fmf71")
@@ -2485,6 +2489,16 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("14_ybd6h")
 metadata/_edit_use_anchors_ = true
+
+[node name="TimeWarpText" type="Label" parent="HUD" unique_id=318341984]
+offset_left = 1625.0
+offset_top = 1878.5714
+offset_right = 2360.7148
+offset_bottom = 2400.0
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
