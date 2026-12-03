@@ -1,6 +1,6 @@
 extends Camera2D
 
-@export var MinCameraZoom: float = 0.2
+@export var MinCameraZoom: float = 0.1
 @export var MaxCameraZoom: float = 8.0
 @export var CameraZoomStep: float = 0.4
 @export var ZoomSpeed: float = 0.02
@@ -18,9 +18,10 @@ var ZoomY_UIController = 1.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("Is current camera: ", is_current())
-	print("Viewport camera: ", get_viewport().get_camera_2d())
-	print("Camera viewport: ", get_viewport())
+	pass
+	#print("Is current camera: ", is_current())
+	#print("Viewport camera: ", get_viewport().get_camera_2d())
+	#print("Camera viewport: ", get_viewport())
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

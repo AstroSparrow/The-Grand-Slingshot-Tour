@@ -1,11 +1,11 @@
-1. Add Time Acceleration/Slow Motion to the Game 
+1. Add Time Acceleration/Slow Motion to the Game [x]
 2. Add a Trajectory Planner kinda thing which can help Players Plan out where they should take action to Reach the Goal
-3. The Player Spacecraft should have a Consistent Speed/Location(Point of Entry) when moving to a Different Celestial Body ("Speedy Thing Goes in, Speedy Thing comes out" kinda thing)
+3. The Player Spacecraft should have a Consistent Speed/Location(Point of Entry) when moving to a Different Celestial Body ("Speedy Thing Goes in, Speedy Thing comes out" kinda thing) [x]
 4. Add Hand-Drawn Animations to the Game to explain Concepts/How to do stuff (Tutorial/Educational kinda thing)
 5. Balance out the Variables in the Missions to make them Easy/Difficult as per the Mission Requirement
 6. Make the 6 Missions
 7. Build a Story Narrative for the Missions
 8. Add some Music/Quality of Life stuff (Later down the Road)
 9. Add the Final Voyager Tribute Mission/Stuff (Must do, As that is literally what the game is supposed to be Building Towards)
-10. Make the UI cooperate with the Camera and the game as a whole
+10. Make the UI cooperate with the Camera and the game as a whole [x]
 11. [Think of more things to Add to the Game]

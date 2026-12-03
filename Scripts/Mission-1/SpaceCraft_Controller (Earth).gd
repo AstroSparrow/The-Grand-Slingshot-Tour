@@ -7,6 +7,7 @@ var PhysicsWorks = true
 @export var TotalFuel: float = 200.0
 var RemainingFuel: float = TotalFuel
 @export var FuelConsumeRate: float = 20.0
+@export var MoonSwitchArea: Area2D
 
 func _physics_process(delta: float) -> void:
 	if (Global.game_data.has("Radius") == true and PhysicsWorks == true):
@@ -37,6 +38,9 @@ func _physics_process(delta: float) -> void:
 	if (Input.is_action_pressed("StopMovement")):
 		var AbsoluteVelocityBreakingForceDirection = -sign(linear_velocity)
 		apply_central_force(AbsoluteVelocityBreakingForceDirection * ThrustForce)
+	
+	if (Input.is_action_just_pressed("DebugExtraFuel")):
+		RemainingFuel = TotalFuel
 		
 	Global.game_data["RemainingFuel-Mission1"] = RemainingFuel
 	'''
@@ -61,5 +65,17 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _on_moon_scene_switch_area_body_entered(body: Node2D) -> void:
+func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void:
+	var AreaEnterDirection: Vector2 = (global_position - MoonSwitchArea.global_position).normalized()
+	var MoonEnterOrientation: float = global_rotation
+	var MoonEnterVelocity: Vector2 = linear_velocity
+	var MoonEnterAngularVelocity: float = angular_velocity
+	print("Earth (Direction): ", AreaEnterDirection)
+	print("Earth (Velocity): ", MoonEnterVelocity)
+	print("Earth (Angular): ", MoonEnterAngularVelocity)
+	print("Earth (Orientation): ", MoonEnterOrientation)
+	Global.game_data["Mission1:MoonEnterDirection"] = AreaEnterDirection
+	Global.game_data["Mission1:MoonEnterVelocity"] = MoonEnterVelocity
+	Global.game_data["Mission1:MoonEnterOrientation"] = MoonEnterOrientation
+	Global.game_data["Mission1:MoonEnterAngular"] = MoonEnterAngularVelocity
 	get_tree().change_scene_to_file("res://Scenes/Missions/Transition Scene.tscn")

@@ -21,3 +21,6 @@ func _physics_process(delta: float) -> void:
 		cos(OrbitAngle),
 		sin(OrbitAngle)
 	) * OrbitRadius
+	
+	#print("Node2D Says Position: ", position)
+	#print("Node2D Says Global Position: ", global_position)

@@ -2386,13 +2386,14 @@ shape = SubResource("CircleShape2D_do7bq")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=1333333258]
 shape = SubResource("CircleShape2D_usggw")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025]
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea")]
 position = Vector2(-60, 32)
 mass = 60.0
 gravity_scale = 0.0
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("7_8m3jt")
+MoonSwitchArea = NodePath("../Earth/Moon/MoonScene Switch Area")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
 z_index = 1
@@ -2499,6 +2500,7 @@ theme_override_fonts/font = ExtResource("12_hk78n")
 theme_override_font_sizes/font_size = 80
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]

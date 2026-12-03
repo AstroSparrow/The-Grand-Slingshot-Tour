@@ -7,6 +7,22 @@ var PhysicsWorks = true
 var RemainingFuel: float = Global.game_data["RemainingFuel-Mission1"]
 @export var FuelConsumeRate: float = 20.0
 
+func _enter_tree() -> void:
+	var SpacecraftEnterDirection: Vector2 = Global.game_data["Mission1:MoonEnterDirection"]
+	var SpacecraftEnterVelocity: Vector2 = Global.game_data["Mission1:MoonEnterVelocity"]
+	var SpacecraftEnterOrientation: float = Global.game_data["Mission1:MoonEnterOrientation"]
+	var SpacecraftEnterAngularVelocity: float = Global.game_data["Mission1:MoonEnterAngular"]
+	
+	print("Moon (Coordinates): ", SpacecraftEnterDirection)
+	print("Moon (Velocity): ", SpacecraftEnterVelocity)
+	print("Moon (Orientation): ", SpacecraftEnterOrientation)
+	print("Moon (Angular): ", SpacecraftEnterAngularVelocity)
+	
+	global_position = SpacecraftEnterDirection * 4000
+	linear_velocity = SpacecraftEnterVelocity
+	angular_velocity = SpacecraftEnterAngularVelocity
+	global_rotation = SpacecraftEnterOrientation
+
 func _physics_process(delta: float) -> void:
 	if (Global.game_data.has("Radius") == true and PhysicsWorks == true):
 		var Radius = Global.game_data["Radius"]
