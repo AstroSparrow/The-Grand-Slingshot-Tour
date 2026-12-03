@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://vrho5y6oxry"]
+
+[ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="1_1oc5i"]
+[ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="2_s4o1g"]
+[ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="3_s4o1g"]
+
+[node name="UITest" type="Node2D" unique_id=639526822]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=729361744]
+script = ExtResource("1_1oc5i")
+
+[node name="Placeholder for Reference" type="Sprite2D" parent="." unique_id=1300244064]
+position = Vector2(314, 160)
+texture = ExtResource("3_s4o1g")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2050510883]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=56114341]
+offset_left = 54.0
+offset_top = -21.0
+offset_right = 831.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(0.47058824, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_s4o1g")
+theme_override_font_sizes/font_size = 80
+text = "This is a Test Text :D"
+horizontal_alignment = 1
+vertical_alignment = 1
