@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bfu7qec6smlre"]
 
 [ext_resource type="Texture2D" uid="uid://ciseqhda8h8v3" path="res://Assets/Spritesheets/Earth.png" id="1_a5d4c"]
+[ext_resource type="Script" uid="uid://co11tn81nbg88" path="res://Scripts/TimeControl.gd" id="1_auoye"]
 [ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Images/Blue_Nebula_02-1024x1024.png" id="1_l1r18"]
 [ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="2_4wb3e"]
 [ext_resource type="Script" uid="uid://bcarysij17h4a" path="res://Scripts/Mission-1/MoonRails.gd" id="2_a5d4c"]
@@ -12,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="8_8ojno"]
 [ext_resource type="Script" uid="uid://dxbee8wstfg3p" path="res://Scripts/ProjectedPath.gd" id="10_4wb3e"]
 [ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="11_b5lwq"]
+[ext_resource type="Script" uid="uid://cpgdsqlo4q0ni" path="res://Scripts/FuelWarningText.gd" id="14_ybd6h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("1_a5d4c")
@@ -2320,6 +2322,7 @@ colors = PackedColorArray(0, 0.79607844, 0.9137255, 0.78431374, 1, 1, 1, 0.16078
 size = Vector2(16, 16)
 
 [node name="Mission1(earthMoon)" type="Node2D" unique_id=1023475789]
+script = ExtResource("1_auoye")
 
 [node name="Skybox" type="Sprite2D" parent="." unique_id=361259139]
 modulate = Color(1, 1, 1, 0.7019608)
@@ -2419,7 +2422,7 @@ shape = SubResource("RectangleShape2D_do7bq")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1392466062]
 top_level = true
 ignore_rotation = false
-zoom = Vector2(0.205, 0.205)
+zoom = Vector2(0.3, 0.3)
 limit_left = -10000
 limit_top = -10000
 limit_right = 10000
@@ -2452,7 +2455,7 @@ rounded = true
 script = ExtResource("3_fmf71")
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="HUD" unique_id=1472404170]
+[node name="ControlFuelText" type="Label" parent="HUD" unique_id=1472404170]
 anchors_preset = -1
 anchor_left = -0.17452669
 anchor_top = -0.27932096
@@ -2468,6 +2471,19 @@ theme_override_font_sizes/font_size = 70
 text = "Fuel Remaining:"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="FuelWarningText" type="Label" parent="HUD" unique_id=1398532256]
+offset_left = 3217.8572
+offset_top = 303.5714
+offset_right = 4157.1426
+offset_bottom = 522.5714
+theme_override_colors/font_color = Color(1, 0.87058824, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("11_b5lwq")
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("14_ybd6h")
 metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]

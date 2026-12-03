@@ -4,7 +4,7 @@ var PhysicsWorks = true
 @export var ThrustForce: float = 2000.0
 @export var RotationForce: float = 10000.0
 #@export var MainHomingPosition: Vector2 = Vector2(200, 200)
-var RemainingFuel: float = Global.game_data["RemainingFuel"]
+var RemainingFuel: float = Global.game_data["RemainingFuel-Mission1"]
 @export var FuelConsumeRate: float = 20.0
 
 func _physics_process(delta: float) -> void:
@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 		var AbsoluteVelocityBreakingForceDirection = -sign(linear_velocity)
 		apply_central_force(AbsoluteVelocityBreakingForceDirection * ThrustForce)
 		
-	Global.game_data["RemainingFuel"] = RemainingFuel
+	Global.game_data["RemainingFuel-Mission1"] = RemainingFuel
 	'''
 	if (Input.is_action_pressed("GoHomeNOW!")):
 		var DirectionsToHome: Vector2 = (MainHomingPosition - global_position).normalized()
