@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Grand Slingshot Tour"
-run/main_scene="uid://b8q8kr7c66yk3"
+run/main_scene="uid://bfu7qec6smlre"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

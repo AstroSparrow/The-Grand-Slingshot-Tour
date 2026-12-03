@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbtf73av41xg0"
-path="res://.godot/imported/Screenshot 2026-11-30 215558.png-6f74c1d2cc38ade7cd02c7127f208574.ctex"
+uid="uid://bay6mbnbfqd4d"
+path="res://.godot/imported/ProgressBar-Fuel_Progress (Background Removed).png-a416fffd217301ff4d57832b3f3ade84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Screenshot 2026-11-30 215558.png"
-dest_files=["res://.godot/imported/Screenshot 2026-11-30 215558.png-6f74c1d2cc38ade7cd02c7127f208574.ctex"]
+source_file="res://Assets/Images/ProgressBar-Fuel_Progress (Background Removed).png"
+dest_files=["res://.godot/imported/ProgressBar-Fuel_Progress (Background Removed).png-a416fffd217301ff4d57832b3f3ade84.ctex"]
 
 [params]
 

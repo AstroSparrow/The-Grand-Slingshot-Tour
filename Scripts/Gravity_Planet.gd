@@ -13,6 +13,7 @@ func _physics_process(delta: float) -> void:
 			var F = direction.normalized() * a * body.mass
 			print("Force = ", F) #Unit Vector pointing towards Planet * GM*m/r^2
 			body.apply_central_force(F)
+			Global.game_data["Radius"] = direction.length()
 			#print("Testing...")
 			#Global.game_data["Planetary_Radius"] = direction.length()
 			#Global.game_data["Planetary_PlanetUnitVector"] = direction.normalized()

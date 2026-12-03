@@ -4,7 +4,9 @@ var PhysicsWorks = true
 @export var ThrustForce: float = 2000.0
 @export var RotationForce: float = 10000.0
 @export var MainHomingPosition: Vector2 = Vector2(200, 200)
-
+@export var TotalFuel: float = 300.0
+var RemainingFuel: float = TotalFuel
+@export var FuelConsumeRate: float = 20.0
 
 func _physics_process(delta: float) -> void:
 	if (Global.game_data.has("Radius") == true and PhysicsWorks == true):
@@ -18,13 +20,15 @@ func _physics_process(delta: float) -> void:
 	var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
 	apply_torque(TurningInput * RotationForce)
 	
-	if Input.is_action_pressed("Thrust"):
+	if (Input.is_action_pressed("Thrust") and RemainingFuel > 0.0):
 		var Thrust = Vector2.UP.rotated(global_rotation)
 		apply_central_force(Thrust * ThrustForce)
+		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
 		
-	if Input.is_action_pressed("ReverseThrust"):
+	if (Input.is_action_pressed("ReverseThrust") and RemainingFuel > 0.0):
 		var ReverseThrust = Vector2.DOWN.rotated(global_rotation)
 		apply_central_force(ReverseThrust * ThrustForce)
+		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
 		
 	if (Input.is_action_pressed("StopRotation")):
 		var RotationStopTorqueDirection = -sign(angular_velocity)
@@ -34,14 +38,15 @@ func _physics_process(delta: float) -> void:
 		var AbsoluteVelocityBreakingForceDirection = -sign(linear_velocity)
 		apply_central_force(AbsoluteVelocityBreakingForceDirection * ThrustForce)
 		
+	Global.game_data["RemainingFuel"] = RemainingFuel
+	'''
 	if (Input.is_action_pressed("GoHomeNOW!")):
 		var DirectionsToHome: Vector2 = (MainHomingPosition - global_position).normalized()
 		var DistanceToHome: float = global_position.distance_to(MainHomingPosition)
 		print(DistanceToHome)
-		
 		var GoHomeForce = DirectionsToHome * ThrustForce
 		apply_central_force(GoHomeForce)
-			
+		'''
 	#print("Spacecraft Absolue Velocity = ", linear_velocity)
 	#if (Global.game_data.has("Radius")):
 		#print("Distance from Planet = ", Global.game_data["Radius"])

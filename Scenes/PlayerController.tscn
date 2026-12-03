@@ -16,6 +16,7 @@ offsets = PackedFloat32Array(0, 0.99415207)
 colors = PackedColorArray(2.30065e-05, 0.8636952, 0.38275415, 0.3137255, 1, 0.44246882, 0.45828766, 1)
 
 [node name="SpaceCraft" type="RigidBody2D" unique_id=53702987]
+position = Vector2(187, 192)
 mass = 60.0
 gravity_scale = 0.0
 linear_damp_mode = 1

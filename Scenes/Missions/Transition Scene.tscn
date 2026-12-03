@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://csqrnxgfq21hk"]
 
 [ext_resource type="Script" uid="uid://jb0uy76gx48a" path="res://Scripts/Mission-1/LoadingSceneSwitch.gd" id="1_w3w1s"]
-[ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Blue_Nebula_02-1024x1024.png" id="1_wndgf"]
+[ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Images/Blue_Nebula_02-1024x1024.png" id="1_wndgf"]
 [ext_resource type="Texture2D" uid="uid://ciseqhda8h8v3" path="res://Assets/Spritesheets/Earth.png" id="2_ummh8"]
 [ext_resource type="Script" uid="uid://i1crtrn4ckdv" path="res://Scripts/Mission-1/MoonRails(Loading).gd" id="3_j4vjt"]
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="4_bmvj7"]

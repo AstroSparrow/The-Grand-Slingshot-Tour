@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5taygo453c3y"]
 
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="1_j4rlx"]
-[ext_resource type="Script" uid="uid://bh7yb1vr7dm4r" path="res://Scenes/Missions/CameraController.gd" id="1_y8n5o"]
+[ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="1_y8n5o"]
 [ext_resource type="Script" uid="uid://ckb3o5fs5wutq" path="res://Scripts/Gravity_Planet.gd" id="2_qpwbb"]
 [ext_resource type="Script" uid="uid://dqb6nvah4bidy" path="res://Scripts/SpaceCraft_Controller.gd" id="3_y8n5o"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="4_2jbw7"]
@@ -1420,7 +1420,7 @@ animations = [{
 radius = 79.131645
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_usggw"]
-radius = 1814.7007
+radius = 8983.135
 
 [sub_resource type="Curve" id="Curve_y8n5o"]
 _data = [Vector2(0, 0.24719107), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -1446,7 +1446,7 @@ scale = Vector2(0.395, 0.395)
 
 [node name="Camera2D" type="Camera2D" parent="StaticBody2D" unique_id=50940808]
 scale = Vector2(0.395, 0.395)
-zoom = Vector2(0.6, 0.6)
+zoom = Vector2(0.225, 0.225)
 script = ExtResource("1_y8n5o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=384331191]
@@ -1464,7 +1464,7 @@ script = ExtResource("2_qpwbb")
 shape = SubResource("CircleShape2D_usggw")
 
 [node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1083831880]
-position = Vector2(-427, 238)
+position = Vector2(-830, 852)
 mass = 60.0
 gravity_scale = 0.0
 linear_damp_mode = 1

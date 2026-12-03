@@ -1,15 +1,18 @@
 [gd_scene format=3 uid="uid://bfu7qec6smlre"]
 
 [ext_resource type="Texture2D" uid="uid://ciseqhda8h8v3" path="res://Assets/Spritesheets/Earth.png" id="1_a5d4c"]
-[ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Blue_Nebula_02-1024x1024.png" id="1_l1r18"]
+[ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Images/Blue_Nebula_02-1024x1024.png" id="1_l1r18"]
 [ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="2_4wb3e"]
 [ext_resource type="Script" uid="uid://bcarysij17h4a" path="res://Scripts/Mission-1/MoonRails.gd" id="2_a5d4c"]
+[ext_resource type="Script" uid="uid://bac8yf2v1imdy" path="res://Scripts/RemainingFuelUI.gd" id="3_fmf71"]
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="3_l1r18"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_edqk5"]
 [ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Temp_SpaceCraft_Controller.gd" id="7_8m3jt"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="7_8ojno"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="8_8ojno"]
 [ext_resource type="Script" uid="uid://dxbee8wstfg3p" path="res://Scripts/ProjectedPath.gd" id="10_4wb3e"]
+[ext_resource type="Script" uid="uid://c3r3am826pqwu" path="res://Scripts/UI_Controller_Diagnostics.gd" id="11_auoye"]
+[ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="11_b5lwq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("1_a5d4c")
@@ -2278,15 +2281,20 @@ colors = PackedColorArray(2.30065e-05, 0.8636952, 0.38275415, 0.3137255, 1, 0.44
 [sub_resource type="CircleShape2D" id="CircleShape2D_8a5io"]
 radius = 466.66675
 
-[sub_resource type="Gradient" id="Gradient_edqk5"]
-colors = PackedColorArray(0, 0, 0, 0, 0.72156864, 0.72156864, 0, 0.3137255)
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lmab"]
+atlas = ExtResource("3_l1r18")
+region = Rect2(0, 0, 400, 400)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_do7bq"]
-gradient = SubResource("Gradient_edqk5")
-use_hdr = true
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
+[sub_resource type="SpriteFrames" id="SpriteFrames_8a5io"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lmab")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_do7bq"]
 radius = 27940.846
@@ -2316,17 +2324,12 @@ size = Vector2(16, 16)
 
 [node name="Skybox" type="Sprite2D" parent="." unique_id=361259139]
 modulate = Color(1, 1, 1, 0.7019608)
-position = Vector2(-1.5003815, 1.0000458)
-scale = Vector2(8.243163, 4.7070313)
+position = Vector2(52.000732, 107.50122)
+scale = Vector2(20.853518, 20.547852)
 texture = ExtResource("1_l1r18")
 
 [node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005]
 scale = Vector2(0.12, 0.12)
-
-[node name="Camera2D" type="Camera2D" parent="Earth" unique_id=1392466062]
-top_level = true
-zoom = Vector2(0.205, 0.205)
-script = ExtResource("2_4wb3e")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=72213]
 sprite_frames = SubResource("SpriteFrames_x1bbb")
@@ -2356,10 +2359,11 @@ script = ExtResource("5_edqk5")
 shape = SubResource("CircleShape2D_8a5io")
 debug_color = Color(0.51348454, 0.5771992, 3.85046e-07, 0.41960785)
 
-[node name="Sprite2D" type="Sprite2D" parent="Earth/Moon/MoonScene Switch Area/CollisionShape2D" unique_id=954361344]
-position = Vector2(0.0001449585, -0.00010681152)
-scale = Vector2(14.583329, 14.583334)
-texture = SubResource("GradientTexture2D_do7bq")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Earth/Moon/MoonScene Switch Area/CollisionShape2D" unique_id=1786233196]
+self_modulate = Color(1, 1, 0, 0.2901961)
+position = Vector2(8.33374, 8.333015)
+scale = Vector2(2.4583359, 2.3749955)
+sprite_frames = SubResource("SpriteFrames_8a5io")
 
 [node name="Gravity" type="Area2D" parent="Earth" unique_id=202745687]
 gravity_space_override = 3
@@ -2367,7 +2371,8 @@ gravity_point = true
 script = ExtResource("7_8ojno")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Gravity" unique_id=1207754264]
-position = Vector2(-16.666687, -33.333008)
+visible = false
+position = Vector2(74.99902, 75.00098)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_do7bq")
 
@@ -2411,6 +2416,48 @@ PredictionSteps = 400.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1392466062]
+top_level = true
+ignore_rotation = false
+zoom = Vector2(0.205, 0.205)
+limit_left = -10000
+limit_top = -10000
+limit_right = 10000
+limit_bottom = 10000
+editor_draw_limits = true
+script = ExtResource("2_4wb3e")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1613804728]
+follow_viewport_enabled = true
+script = ExtResource("11_auoye")
+
+[node name="ProgressBar" type="ProgressBar" parent="HUD" unique_id=1947083331]
+offset_left = 1773.0
+offset_top = -1424.0
+offset_right = 2672.0
+offset_bottom = -1281.0
+theme_override_colors/font_color = Color(1, 0.2627451, 0.3764706, 1)
+theme_override_colors/font_outline_color = Color(0.92695147, 0, 0.29496902, 1)
+theme_override_fonts/font = ExtResource("11_b5lwq")
+theme_override_font_sizes/font_size = 80
+max_value = 300.0
+step = 1.0
+rounded = true
+script = ExtResource("3_fmf71")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="HUD/ProgressBar" unique_id=1472404170]
+layout_mode = 0
+offset_left = -634.0
+offset_top = -11.0
+offset_right = -42.0
+offset_bottom = 130.0
+theme_override_fonts/font = ExtResource("11_b5lwq")
+theme_override_font_sizes/font_size = 80
+text = "Fuel Remaining:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
