@@ -3,6 +3,7 @@ extends Line2D
 @export var BodyToBeProjected: RigidBody2D
 @export var GravityMainSource: Node2D
 var GravityParam = Global.game_data["GravityParam"]
+var CrashedBool: bool = false
 
 @export var PredictionSteps: float = 20
 @export var PreditcionTimeStep: float = 0.2
@@ -32,7 +33,7 @@ func _physics_process(delta: float) -> void:
 		SimVelocity += Acceleration * PreditcionTimeStep
 		SimPosition += SimVelocity * PreditcionTimeStep
 		
-		if (Input.is_action_pressed("Thrust") or Input.is_action_pressed("ReverseThrust") or ShowPathPredictionBool == true):
+		if ((Input.is_action_pressed("Thrust") or Input.is_action_pressed("ReverseThrust") or ShowPathPredictionBool == true) and CrashedBool == false):
 			add_point(to_local(SimPosition))
 			
 # Called when the node enters the scene tree for the first time.
@@ -43,3 +44,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_spacecraft_player_crashed() -> void:
+	CrashedBool = true

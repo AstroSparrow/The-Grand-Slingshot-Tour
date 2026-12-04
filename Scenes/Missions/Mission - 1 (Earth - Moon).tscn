@@ -2304,7 +2304,10 @@ animations = [{
 radius = 27940.846
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_usggw"]
-radius = 307.31815
+radius = 311.4383
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_io2sn"]
+radius = 305.7642
 
 [sub_resource type="Curve" id="Curve_4wb3e"]
 _data = [Vector2(0, 0.4044944), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -2392,10 +2395,15 @@ position = Vector2(74.99902, 75.00098)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_do7bq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=1333333258]
+[node name="Earth\'s Surface" type="Area2D" parent="Earth" unique_id=1125008954]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Earth\'s Surface" unique_id=1333333258]
 shape = SubResource("CircleShape2D_usggw")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=871693178]
+shape = SubResource("CircleShape2D_io2sn")
+
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText")]
 position = Vector2(-183, 92)
 mass = 60.0
 gravity_scale = 0.0
@@ -2403,6 +2411,8 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("7_8m3jt")
 MoonSwitchArea = NodePath("../Earth/Moon/MoonScene Switch Area")
+PlayerCrashedText = NodePath("../HUD/PlayerCrashed")
+RetryText = NodePath("../HUD/PlayerCrashed/RetryText")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
 z_index = 1
@@ -2434,7 +2444,7 @@ PredictionSteps = 400.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1392466062 node_paths=PackedStringArray("Spacecraft")]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1392466062 node_paths=PackedStringArray("Spacecraft", "PlayerTryingToBreakTheGameText")]
 top_level = true
 ignore_rotation = false
 zoom = Vector2(0.3, 0.3)
@@ -2445,6 +2455,7 @@ limit_bottom = 10000
 editor_draw_limits = true
 script = ExtResource("2_4wb3e")
 Spacecraft = NodePath("../Spacecraft")
+PlayerTryingToBreakTheGameText = NodePath("../HUD/ControlsOffText")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1613804728]
 scale = Vector2(0.28, 0.28)
@@ -2511,7 +2522,7 @@ theme_override_font_sizes/font_size = 80
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlannerHoldTimer" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText")]
+[node name="PlannerHoldTimer" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText")]
 anchors_preset = -1
 anchor_top = 0.70500004
 anchor_right = 3.568
@@ -2521,7 +2532,7 @@ offset_top = 3.8742676
 offset_right = -1178.1929
 offset_bottom = 3.8845215
 theme_override_styles/fill = SubResource("StyleBoxFlat_do7bq")
-max_value = 4.0
+max_value = 2.0
 rounded = true
 fill_mode = 3
 show_percentage = false
@@ -2530,6 +2541,7 @@ TextForCuriousPlayers = NodePath("../PlannerPlayerWarningTextActual/PlannerPlaye
 TextForCuriousPlayersActual = NodePath("../PlannerPlayerWarningTextActual")
 PlannerOpening_ExitingText = NodePath("../PlannerOpening_ExitingText")
 PlannerOpenText = NodePath("../PlannerEnabledText")
+PlannerOpenAfterCrashText = NodePath("../PlannerCrashText")
 
 [node name="PlannerOpening_ExitingText" type="Label" parent="HUD" unique_id=2112103813]
 anchors_preset = -1
@@ -2586,6 +2598,57 @@ text = "(Yes, I have Coded this Edge Case cause i knew there would be Players li
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="PlayerCrashed" type="Label" parent="HUD" unique_id=1573342691]
+offset_left = 14.285706
+offset_top = 975.0
+offset_right = 4132.1426
+offset_bottom = 1383.0
+theme_override_colors/font_color = Color(1, 0.3977014, 0.3292555, 1)
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 100
+text = "The Spacecraft Crashed...
+
+Please Retry"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RetryText" type="Label" parent="HUD/PlayerCrashed" unique_id=2077340492]
+layout_mode = 0
+offset_top = 435.7144
+offset_right = 4107.143
+offset_bottom = 635.71436
+theme_override_colors/font_color = Color(1, 1, 0.14509805, 1)
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 80
+text = "(Press 'R' to Retry)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsOffText" type="Label" parent="HUD" unique_id=931935994]
+offset_left = -7.1428604
+offset_top = 1696.4286
+offset_right = 4121.428
+offset_bottom = 1804.4286
+theme_override_colors/font_color = Color(0.77254903, 0.8784314, 0.76862746, 0.83137256)
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 80
+text = "(No, The Controls won't Work... Stop Trying to break the Game lol)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlannerCrashText" type="Label" parent="HUD" unique_id=889899476]
+offset_left = 35.714287
+offset_top = 1953.5715
+offset_right = 4153.5713
+offset_bottom = 2120.5715
+theme_override_colors/font_color = Color(0.99999994, 0.7959233, 0.5904736, 1)
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 60
+text = "(What's there to Plan after the Spacecraft has Crashed?)
+Well you do you..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerBounds" unique_id=2059997645]
@@ -2598,6 +2661,10 @@ script = ExtResource("17_k3day")
 
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
+[connection signal="body_entered" from="Earth/Earth\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]
+[connection signal="PlayerCrashed" from="Spacecraft" to="Spacecraft/Spacecraft Skin/ProjectedPath" method="_on_spacecraft_player_crashed"]
+[connection signal="PlayerCrashed" from="Spacecraft" to="Camera2D" method="_on_spacecraft_player_crashed"]
+[connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerHoldTimer" method="_on_spacecraft_player_crashed"]
 [connection signal="ExitingPlanner" from="HUD/PlannerHoldTimer" to="Spacecraft" method="_on_planner_hold_timer_exiting_planner"]
 [connection signal="PlannerProgramFiringUp" from="HUD/PlannerHoldTimer" to="Spacecraft" method="_on_planner_hold_timer_planner_program_firing_up"]
 [connection signal="PlannerProgramFiringUp" from="HUD/PlannerHoldTimer" to="HUD/PlannerHoldTimer" method="_on_planner_program_firing_up"]

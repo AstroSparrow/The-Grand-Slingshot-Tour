@@ -7,14 +7,16 @@ signal ExitingPlanner(delta: float)
 var PlannerOpenHoldSuccessBool: bool = false
 var PlannerExitHoldSuccessBool: bool = false
 var PlannerOpenBool: bool = false
+var CrashedBool: bool = false
 @export var TextForCuriousPlayers: Label
 @export var TextForCuriousPlayersActual: Label
 @export var PlannerOpening_ExitingText: Label
 @export var PlannerOpenText: RichTextLabel
+@export var PlannerOpenAfterCrashText: Label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	PlannerOpenAfterCrashText.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -25,9 +27,9 @@ func _process(delta: float) -> void:
 		PlannerOpening_ExitingText.text = "Opening Planner..."
 		PlannerOpening_ExitingText.add_theme_color_override("font_color", Color(0.0, 0.718, 0.517, 1.0)) #Writing Color as Colour in this Function will be the death of me seriously lol
 		value = HoldTime
-		if (HoldTime >= 4.0):
+		if (HoldTime >= 2.0):
 			PlannerOpenHoldSuccessBool = true
-			if (HoldTime >= 8.0):
+			if (HoldTime >= 6.0):
 				TextForCuriousPlayers.show()
 				TextForCuriousPlayersActual.show()
 	elif (Input.is_action_just_released("OpenPlanner") and PlannerOpenHoldSuccessBool == true):
@@ -45,9 +47,9 @@ func _process(delta: float) -> void:
 		PlannerOpening_ExitingText.add_theme_color_override("font_color", Color(0.99, 0.0, 0.226, 1.0))
 		HoldTime2 = HoldTime2 + delta
 		value = HoldTime2
-		if (HoldTime2 >= 4.0):
+		if (HoldTime2 >= 2.0):
 			PlannerExitHoldSuccessBool = true
-			if (HoldTime2 >= 8.0):
+			if (HoldTime2 >= 6.0):
 				TextForCuriousPlayers.show()
 				TextForCuriousPlayersActual.show()
 	elif (Input.is_action_just_released("ExitPlanner") and PlannerExitHoldSuccessBool == true):
@@ -73,6 +75,15 @@ func _process(delta: float) -> void:
 		PlannerOpenText.show()
 	else:
 		PlannerOpenText.hide()
+		
+	if (PlannerOpenBool == true and CrashedBool == true):
+		PlannerOpenAfterCrashText.show()
+	else:
+		PlannerOpenAfterCrashText.hide()
 
 func _on_planner_program_firing_up(delta: float) -> void:
 	print("PlannerProgramEntered")
+
+
+func _on_spacecraft_player_crashed() -> void:
+	CrashedBool = true

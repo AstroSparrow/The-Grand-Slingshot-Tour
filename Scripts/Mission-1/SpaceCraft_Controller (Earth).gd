@@ -3,11 +3,15 @@ var OrbitalVelocity = 0
 var PhysicsWorks = true
 @export var ThrustForce: float = 800.0
 @export var RotationForce: float = 10000.0
+var CrashedBool: bool = false
 #@export var MainHomingPosition: Vector2 = Vector2(200, 200)
 @export var TotalFuel: float = 200.0
 var RemainingFuel: float = TotalFuel
 @export var FuelConsumeRate: float = 20.0
 @export var MoonSwitchArea: Area2D
+@export var PlayerCrashedText: Label
+@export var RetryText: Label
+signal PlayerCrashed()
 
 func _physics_process(delta: float) -> void:
 	if (Global.game_data.has("Radius") == true and PhysicsWorks == true):
@@ -18,20 +22,21 @@ func _physics_process(delta: float) -> void:
 		linear_velocity = InitialVel
 		PhysicsWorks = false
 		
-	var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
-	apply_torque(TurningInput * RotationForce)
+	if (CrashedBool == false):
+		var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
+		apply_torque(TurningInput * RotationForce)
 	
-	if (Input.is_action_pressed("Thrust") and RemainingFuel > 0.0):
+	if (Input.is_action_pressed("Thrust") and RemainingFuel > 0.0 and CrashedBool == false):
 		var Thrust = Vector2.UP.rotated(global_rotation)
 		apply_central_force(Thrust * ThrustForce)
 		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
 		
-	if (Input.is_action_pressed("ReverseThrust") and RemainingFuel > 0.0):
+	if (Input.is_action_pressed("ReverseThrust") and RemainingFuel > 0.0 and CrashedBool == false):
 		var ReverseThrust = Vector2.DOWN.rotated(global_rotation)
 		apply_central_force(ReverseThrust * ThrustForce)
 		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
 		
-	if (Input.is_action_pressed("StopRotation")):
+	if (Input.is_action_pressed("StopRotation") and CrashedBool == false):
 		var RotationStopTorqueDirection = -sign(angular_velocity)
 		apply_torque(RotationStopTorqueDirection * RotationForce)
 		
@@ -58,12 +63,16 @@ func _physics_process(delta: float) -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	PhysicsWorks = true
+	RetryText.hide()
+	PlayerCrashedText.hide()
+	CrashedBool = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
-
+	if (Input.is_action_just_pressed("RetryMission") and CrashedBool == true):
+		Global.game_data.erase("Radius")
+		get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
 
 func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void:
 	var AreaEnterDirection: Vector2 = (global_position - MoonSwitchArea.global_position).normalized()
@@ -106,3 +115,10 @@ func _on_planner_hold_timer_exiting_planner(delta: float) -> void:
 	angular_velocity = SpacecraftPlannerExitAngularVelocity
 	RemainingFuel = SpacecraftPlanneExitRemainingFuel
 	global_position = SpacecraftPlannerExitPosition
+
+
+func _on_earths_surface_body_entered(body: RigidBody2D) -> void:
+	PlayerCrashed.emit()
+	PlayerCrashedText.show()
+	RetryText.show()
+	CrashedBool = true
