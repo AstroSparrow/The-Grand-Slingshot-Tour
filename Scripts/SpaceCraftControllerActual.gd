@@ -75,11 +75,11 @@ func _physics_process(delta: float) -> void:
 		PlannerAddPoint = false
 		PreviousPlannerPointDoneBool = true
 	''' #HOLY THERE WERE TOO MANY BOOLEANS!! I couldn't mentally follow the Logic to debug this Monstrosity of a code block.... *huff*
-	#Guess this is where "Sleeping on it till the Next day comes from. I guess i could've seen through the flawed logic if i wasn't working for 8 Hours continuously and was fresh mentally lol. But i don't have that Luxury rn... I have a deadline to chase!
+	#Guess this is where "Sleeping on it till the Next day" comes from. I guess i could've seen through the flawed logic if i wasn't working for 8 Hours continuously and was fresh mentally lol. But i don't have that Luxury rn... I have a deadline to chase!
 	
 	if (PlannerEnabledBool == true):
 		Global.game_data["CurrentPlannerPoints"] = PlannerPoints
-		
+
 	Global.game_data["RemainingFuel-Mission1"] = RemainingFuel
 	'''
 	if (Input.is_action_pressed("GoHomeNOW!")):
@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 		print(DistanceToHome)
 		var GoHomeForce = DirectionsToHome * ThrustForce
 		apply_central_force(GoHomeForce)
-		'''
+	'''
 	#print("Spacecraft Absolue Velocity = ", linear_velocity)
 	#if (Global.game_data.has("Radius")):
 		#print("Distance from Planet = ", Global.game_data["Radius"])
