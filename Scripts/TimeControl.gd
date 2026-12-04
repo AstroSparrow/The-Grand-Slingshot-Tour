@@ -13,11 +13,13 @@ func _process(delta: float) -> void:
 	if (Input.is_action_just_pressed("TimeSpeedUp")):
 		if (SimulationSpeed >= 4.0):
 			TimeSpeedChangeStep = 1.0
+		elif (SimulationSpeed < 0.5):
+			TimeSpeedChangeStep = 0.25
 		else:
 			TimeSpeedChangeStep = 0.5
 		SimulationSpeed = min(SimulationSpeed + TimeSpeedChangeStep, 12.0)
 	if (Input.is_action_just_pressed("TimeSlowDown")):
-		if (SimulationSpeed <= 0.5):
+		if (SimulationSpeed < 0.5):
 			TimeSpeedChangeStep = 0.25
 		else:
 			TimeSpeedChangeStep = 0.5

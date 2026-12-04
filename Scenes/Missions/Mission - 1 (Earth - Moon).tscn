@@ -863,7 +863,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 8.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mkfft"]
@@ -2271,7 +2271,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 8.0
 }]
 
 [sub_resource type="Curve" id="Curve_fabb3"]
@@ -2344,6 +2344,7 @@ texture = ExtResource("1_l1r18")
 
 [node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005]
 scale = Vector2(0.44, 0.44)
+constant_angular_velocity = 6.981317e-05
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=72213]
 sprite_frames = SubResource("SpriteFrames_x1bbb")
@@ -2501,50 +2502,89 @@ script = ExtResource("14_ybd6h")
 metadata/_edit_use_anchors_ = true
 
 [node name="TimeWarpText" type="Label" parent="HUD" unique_id=318341984]
-offset_left = 1625.0
-offset_top = 1878.5714
-offset_right = 2360.7148
-offset_bottom = 2400.0
+offset_left = 10.714233
+offset_top = 1853.5714
+offset_right = 4114.2856
+offset_bottom = 2153.5713
 theme_override_fonts/font = ExtResource("12_hk78n")
 theme_override_font_sizes/font_size = 80
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
-[node name="PlannerHoldTimer" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("PlannerOpening_ExitingText")]
-offset_left = 917.8571
-offset_top = 457.14285
-offset_right = 3092.8572
-offset_bottom = 617.8571
+[node name="PlannerHoldTimer" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText")]
+anchors_preset = -1
+anchor_top = 0.70500004
+anchor_right = 3.568
+anchor_bottom = 0.95300007
+offset_left = 1175.0
+offset_top = 3.8742676
+offset_right = -1178.1929
+offset_bottom = 3.8845215
 theme_override_styles/fill = SubResource("StyleBoxFlat_do7bq")
 max_value = 4.0
 rounded = true
 fill_mode = 3
 show_percentage = false
 script = ExtResource("18_rw50r")
+TextForCuriousPlayers = NodePath("../PlannerPlayerWarningTextActual/PlannerPlayerWarningText")
+TextForCuriousPlayersActual = NodePath("../PlannerPlayerWarningTextActual")
 PlannerOpening_ExitingText = NodePath("../PlannerOpening_ExitingText")
+PlannerOpenText = NodePath("../PlannerEnabledText")
 
 [node name="PlannerOpening_ExitingText" type="Label" parent="HUD" unique_id=2112103813]
-offset_left = 750.0
-offset_top = 414.2857
-offset_right = 3271.4285
-offset_bottom = 1096.4286
+anchors_preset = -1
+anchor_left = 0.021
+anchor_top = 0.63900006
+anchor_right = 3.5750003
+anchor_bottom = 1.692
+offset_left = -24.192
+offset_top = 168.07077
+offset_right = -7.686035
+offset_bottom = -239.2732
 theme_override_fonts/font = ExtResource("12_hk78n")
 theme_override_font_sizes/font_size = 100
+text = "Opening Planner"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlannerEnabledText" type="RichTextLabel" parent="HUD" unique_id=1011738643]
-offset_left = 1460.7144
-offset_top = 1828.5715
-offset_right = 2925.0
-offset_bottom = 2260.7144
+offset_left = 21.428572
+offset_top = 1996.4285
+offset_right = 4117.857
+offset_bottom = 2428.5713
 accessibility_name = "PlannerEnabledText"
 accessibility_description = "Shows up  when the Planner is Enabled to Indicate to the Player that what they are doing is just in the Planner"
+theme_override_colors/default_color = Color(0.9204273, 0.50731486, 1, 1)
+theme_override_fonts/normal_font = ExtResource("12_hk78n")
+theme_override_font_sizes/normal_font_size = 120
 bbcode_enabled = true
+text = "[pulse] [Planner Active] [/pulse]"
 horizontal_alignment = 1
 vertical_alignment = 1
 threaded = true
+
+[node name="PlannerPlayerWarningTextActual" type="Label" parent="HUD" unique_id=1639931428]
+offset_left = 1525.0
+offset_top = 257.14285
+offset_right = 2549.0
+offset_bottom = 352.14285
+theme_override_colors/font_color = Color(0.92339635, 0, 0.1329715, 1)
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 70
+text = "Please Release the Controls"
+
+[node name="PlannerPlayerWarningText" type="Label" parent="HUD/PlannerPlayerWarningTextActual" unique_id=1855650908]
+layout_mode = 0
+offset_left = -1532.1428
+offset_top = 100.0
+offset_right = 2571.4285
+offset_bottom = 189.2857
+theme_override_colors/font_color = Color(1, 1, 0, 0.7058824)
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 40
+text = "(Yes, I have Coded this Edge Case cause i knew there would be Players like you >:D)"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 

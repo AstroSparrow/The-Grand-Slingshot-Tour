@@ -7,7 +7,10 @@ signal ExitingPlanner(delta: float)
 var PlannerOpenHoldSuccessBool: bool = false
 var PlannerExitHoldSuccessBool: bool = false
 var PlannerOpenBool: bool = false
+@export var TextForCuriousPlayers: Label
+@export var TextForCuriousPlayersActual: Label
 @export var PlannerOpening_ExitingText: Label
+@export var PlannerOpenText: RichTextLabel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,7 +27,9 @@ func _process(delta: float) -> void:
 		value = HoldTime
 		if (HoldTime >= 4.0):
 			PlannerOpenHoldSuccessBool = true
-			#Make sure to add a 'Please release the Planner key' text or smth
+			if (HoldTime >= 8.0):
+				TextForCuriousPlayers.show()
+				TextForCuriousPlayersActual.show()
 	elif (Input.is_action_just_released("OpenPlanner") and PlannerOpenHoldSuccessBool == true):
 		PlannerOpenBool = true
 		PlannerOpening_ExitingText.hide()
@@ -42,7 +47,9 @@ func _process(delta: float) -> void:
 		value = HoldTime2
 		if (HoldTime2 >= 4.0):
 			PlannerExitHoldSuccessBool = true
-			#Make sure to add a 'Please release the Planner key' text or smth
+			if (HoldTime2 >= 8.0):
+				TextForCuriousPlayers.show()
+				TextForCuriousPlayersActual.show()
 	elif (Input.is_action_just_released("ExitPlanner") and PlannerExitHoldSuccessBool == true):
 		PlannerOpenBool = false
 		PlannerOpening_ExitingText.hide()
@@ -53,12 +60,19 @@ func _process(delta: float) -> void:
 		PlannerExitHoldSuccessBool = false
 
 	else:
+		TextForCuriousPlayers.hide()
+		TextForCuriousPlayersActual.hide()
 		PlannerOpening_ExitingText.hide()
 		PlannerOpening_ExitingText.text = ""
 		PlannerOpening_ExitingText.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
 		$".".hide()
 		value = 0.0
 		HoldTime = 0.0
+		
+	if (PlannerOpenBool == true):
+		PlannerOpenText.show()
+	else:
+		PlannerOpenText.hide()
 
 func _on_planner_program_firing_up(delta: float) -> void:
 	print("PlannerProgramEntered")
