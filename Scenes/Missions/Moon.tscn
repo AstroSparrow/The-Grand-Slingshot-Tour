@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b5taygo453c3y"]
 
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="1_j4rlx"]
-[ext_resource type="Script" uid="uid://co11tn81nbg88" path="res://Scripts/TimeControl.gd" id="1_tnkm7"]
+[ext_resource type="Script" uid="uid://co11tn81nbg88" path="res://Scripts/TimeController.gd" id="1_tnkm7"]
 [ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="1_y8n5o"]
-[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="3_tnkm7"]
+[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/GravityController.gd" id="3_tnkm7"]
 [ext_resource type="Script" uid="uid://dqb6nvah4bidy" path="res://Scripts/Mission-1/SpaceCraft_Controller (Moon).gd" id="3_y8n5o"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="4_2jbw7"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_x624x"]

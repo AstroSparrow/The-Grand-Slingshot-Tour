@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b8l2xgqfjv5ho"]
 
-[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="2_chgic"]
+[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/GravityController.gd" id="2_chgic"]
 [ext_resource type="Script" uid="uid://7t1ip5s5assi" path="res://Scripts/PlanetrayRails.gd" id="3_0wdcc"]
 [ext_resource type="Texture2D" uid="uid://ciseqhda8h8v3" path="res://Assets/Spritesheets/Earth.png" id="3_ivbrj"]
 [ext_resource type="Script" uid="uid://ckb3o5fs5wutq" path="res://Scripts/Gravity_Planet.gd" id="5_ivbrj"]

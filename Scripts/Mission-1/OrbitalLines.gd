@@ -23,7 +23,6 @@ func _process(delta: float):
 	var TrailPos = CurrentPos - PreviousPos * DirectionVector
 	'''
 	add_point(to_local(get_parent().global_position))
-	if (points.size() > 6000):
+	if (points.size() > 2000):
 		remove_point(0)
-	
 	#PreviousPos = CurrentPos

@@ -95,7 +95,7 @@ func _process(delta: float) -> void:
 	#var PanDirection = Input.get_vector("CameraMoveLeft", "CameraMoveRight", "CameraMoveUp", "CameraMoveDown")
 	#position += (PanDirection * delta * CameraPanSpeed)/zoom
 
-	if (Global.game_data["PlayerTryingToBreakTheGame"] > 40.0):
+	if (Global.game_data["PlayerTryingToBreakTheGame"] > 60.0):
 		var CurrentSceneName = get_tree().current_scene.scene_file_path
 		Global.game_data["LevelBeforePunishment"] = CurrentSceneName
 		get_tree().change_scene_to_file("res://Scenes/That's It! (PlayerBreakingTheGamePunishment).tscn")

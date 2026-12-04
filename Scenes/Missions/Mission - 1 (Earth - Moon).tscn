@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://bfu7qec6smlre"]
 
 [ext_resource type="Texture2D" uid="uid://ciseqhda8h8v3" path="res://Assets/Spritesheets/Earth.png" id="1_a5d4c"]
-[ext_resource type="Script" uid="uid://co11tn81nbg88" path="res://Scripts/TimeControl.gd" id="1_auoye"]
+[ext_resource type="Script" uid="uid://co11tn81nbg88" path="res://Scripts/TimeController.gd" id="1_auoye"]
 [ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Images/Blue_Nebula_02-1024x1024.png" id="1_l1r18"]
 [ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="2_4wb3e"]
 [ext_resource type="Script" uid="uid://bcarysij17h4a" path="res://Scripts/Mission-1/MoonRails.gd" id="2_a5d4c"]
 [ext_resource type="Script" uid="uid://bac8yf2v1imdy" path="res://Scripts/RemainingFuelUI.gd" id="3_fmf71"]
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="3_l1r18"]
+[ext_resource type="Script" uid="uid://dqlsv1juo505t" path="res://Scripts/InitialEarth-SpacecraftOrbitController.gd" id="3_rw50r"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_edqk5"]
-[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Mission-1/SpaceCraft_Controller (Earth).gd" id="7_8m3jt"]
-[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="7_8ojno"]
+[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Mission-1/SpaceCraft_Controller Actual.gd" id="7_8m3jt"]
+[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/GravityController.gd" id="7_8ojno"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="8_8ojno"]
 [ext_resource type="Script" uid="uid://dxbee8wstfg3p" path="res://Scripts/ProjectedPath.gd" id="10_4wb3e"]
 [ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="11_b5lwq"]
@@ -2345,9 +2346,11 @@ position = Vector2(7.6293945e-06, -0.9999924)
 scale = Vector2(20.853518, 20.547852)
 texture = ExtResource("1_l1r18")
 
-[node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005]
+[node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005 node_paths=PackedStringArray("Spacecraft")]
 scale = Vector2(0.44, 0.44)
 constant_angular_velocity = 6.981317e-05
+script = ExtResource("3_rw50r")
+Spacecraft = NodePath("../Spacecraft")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=72213]
 sprite_frames = SubResource("SpriteFrames_x1bbb")
@@ -2532,7 +2535,7 @@ offset_top = 3.8742676
 offset_right = -1178.1929
 offset_bottom = 3.8845215
 theme_override_styles/fill = SubResource("StyleBoxFlat_do7bq")
-max_value = 2.0
+max_value = 200.0
 rounded = true
 fill_mode = 3
 show_percentage = false

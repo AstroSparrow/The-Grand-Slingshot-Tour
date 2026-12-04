@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dx0te8dye4vh7" path="res://Scripts/PlanetVelocity.gd" id="1_bhglk"]
 [ext_resource type="Texture2D" uid="uid://ciseqhda8h8v3" path="res://Assets/Spritesheets/Earth.png" id="1_v05p0"]
-[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/Test_Gravity.gd" id="2_5648m"]
+[ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/GravityController.gd" id="2_5648m"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="2_cu1oj"]
 [ext_resource type="Script" uid="uid://c6icypifyedos" path="res://Scripts/TempVelocityScript.gd" id="3_xay4x"]
 [ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="7_gm53u"]

@@ -1,6 +1,4 @@
 extends RigidBody2D
-var OrbitalVelocity = 0
-var PhysicsWorks = true
 @export var ThrustForce: float = 800.0
 @export var RotationForce: float = 10000.0
 var CrashedBool: bool = false
@@ -14,14 +12,6 @@ var RemainingFuel: float = TotalFuel
 signal PlayerCrashed()
 
 func _physics_process(delta: float) -> void:
-	if (Global.game_data.has("Radius") == true and PhysicsWorks == true):
-		var Radius = Global.game_data["Radius"]
-		var OrbitalVelocity = sqrt(Global.game_data["GravityParam"]/Radius)
-		var PlanetUnitVectorPerpendicular = Global.game_data["PlanetUnitVector"].orthogonal()
-		var InitialVel = Vector2(PlanetUnitVectorPerpendicular * OrbitalVelocity)
-		linear_velocity = InitialVel
-		PhysicsWorks = false
-		
 	if (CrashedBool == false):
 		var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
 		apply_torque(TurningInput * RotationForce)
@@ -62,10 +52,10 @@ func _physics_process(delta: float) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	PhysicsWorks = true
 	RetryText.hide()
 	PlayerCrashedText.hide()
 	CrashedBool = false
+	print(global_position)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

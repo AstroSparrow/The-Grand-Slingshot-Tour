@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 		PlannerOpening_ExitingText.show()
 		PlannerOpening_ExitingText.text = "Opening Planner..."
 		PlannerOpening_ExitingText.add_theme_color_override("font_color", Color(0.0, 0.718, 0.517, 1.0)) #Writing Color as Colour in this Function will be the death of me seriously lol
-		value = HoldTime
+		value += delta * 100
 		if (HoldTime >= 2.0):
 			PlannerOpenHoldSuccessBool = true
 			if (HoldTime >= 6.0):
@@ -36,6 +36,7 @@ func _process(delta: float) -> void:
 		PlannerOpenBool = true
 		PlannerOpening_ExitingText.hide()
 		value = 0.0
+		HoldTime = 0.0
 		$".".hide()
 		PlannerProgramFiringUp.emit(delta)
 		PlannerOpenHoldSuccessBool = false
@@ -46,7 +47,7 @@ func _process(delta: float) -> void:
 		PlannerOpening_ExitingText.text = "Exiting Planner..."
 		PlannerOpening_ExitingText.add_theme_color_override("font_color", Color(0.99, 0.0, 0.226, 1.0))
 		HoldTime2 = HoldTime2 + delta
-		value = HoldTime2
+		value += delta * 100
 		if (HoldTime2 >= 2.0):
 			PlannerExitHoldSuccessBool = true
 			if (HoldTime2 >= 6.0):
@@ -58,6 +59,7 @@ func _process(delta: float) -> void:
 		print("Exiting Planner")
 		ExitingPlanner.emit(delta)
 		value = 0.0
+		HoldTime2 = 0.0
 		$".".hide()
 		PlannerExitHoldSuccessBool = false
 
