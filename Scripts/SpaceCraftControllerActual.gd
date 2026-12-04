@@ -22,12 +22,45 @@ var CanInititatePlannerRestart: bool = true
 var ThrustTime: float = 0.0
 @export var ThrustTimeText: Label
 var ThrustTimeRoundedOff: float = 0.0
+var ProgradeVector: Vector2
+var RetrogradeVector: Vector2
+@export var OrbitalLine: Line2D
+var NumberOfPointsInOrbitalTrail: int = 0
+var ProgradeBool: bool = false
+var RetrogradeBool: bool = false
+@export var ProgradeRetrogradeText: RichTextLabel
+#var TargetAngle: float = 0.0
+#var AngleDifference: float = 0.0
 #var PlannerEnabledAndCrashBool: bool = false
 #var PlannerAddPoint: bool = false
 #var PreviousPlannerPointDoneBool: bool = true
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
+	if (Global.game_data.has("OrbitalTrails-NumberOfPoints")):
+		NumberOfPointsInOrbitalTrail = Global.game_data["OrbitalTrails-NumberOfPoints"]
+		ProgradeVector = (global_position - OrbitalLine.points[NumberOfPointsInOrbitalTrail - 1]).normalized()
+		RetrogradeVector = (OrbitalLine.points[NumberOfPointsInOrbitalTrail - 1] - global_position).normalized()
+		if (ProgradeBool == true):
+			#TargetAngle = ProgradeVector.angle()
+			#AngleDifference = wrapf(TargetAngle - global_rotation, -PI, PI)
+			global_rotation = ProgradeVector.angle()
+			#apply_torque(AngleDifference * RotationForce)
+			ProgradeRetrogradeText.show()
+			ProgradeRetrogradeText.text = "[pulse] [color='#a7e3ad'] [Rotation Locked to Prograde] [/color] [/pulse]"
+		elif (RetrogradeBool == true):
+			#TargetAngle = RetrogradeVector.angle()
+			#AngleDifference = wrapf(TargetAngle - global_rotation, -PI, PI)
+			global_rotation = RetrogradeVector.angle()
+			#apply_torque(AngleDifference * RotationForce)
+			ProgradeRetrogradeText.show()
+			ProgradeRetrogradeText.text = "[pulse] [color='#f70036'] [Rotation Locked to Retrograde] [/color] [/pulse]"
+		else:
+			ProgradeRetrogradeText.hide()
+			ProgradeRetrogradeText.text = ""
+			#TargetAngle = 0.0
+			#AngleDifference = 0.0
+		
 	if (CrashedBool == false):
 		var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
 		apply_torque(TurningInput * RotationForce)
@@ -44,6 +77,11 @@ func _physics_process(delta: float) -> void:
 		ThrustTime = 0.0
 		ThrustTimeText.hide()
 		
+	if (Input.is_action_just_pressed("SetRotationPrograde") and RetrogradeBool == false):
+		ProgradeBool = not ProgradeBool
+	elif (Input.is_action_just_pressed("SetRotationRetrograde") and ProgradeBool == false):
+		RetrogradeBool = not RetrogradeBool
+
 	'''
 	if (Input.is_action_pressed("ReverseThrust") and RemainingFuel > 0.0 and CrashedBool == false):
 		var ReverseThrust = Vector2.DOWN.rotated(global_rotation)
