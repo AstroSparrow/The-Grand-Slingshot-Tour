@@ -9,14 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="3_l1r18"]
 [ext_resource type="Script" uid="uid://dqlsv1juo505t" path="res://Scripts/InitialEarth-SpacecraftOrbitController.gd" id="3_rw50r"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_edqk5"]
-[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/Mission-1/SpaceCraft_Controller Actual.gd" id="7_8m3jt"]
+[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/SpaceCraftControllerActual.gd" id="7_8m3jt"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/GravityController.gd" id="7_8ojno"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="8_8ojno"]
 [ext_resource type="Script" uid="uid://dxbee8wstfg3p" path="res://Scripts/ProjectedPath.gd" id="10_4wb3e"]
 [ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="11_b5lwq"]
 [ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="12_hk78n"]
 [ext_resource type="Script" uid="uid://cpgdsqlo4q0ni" path="res://Scripts/FuelWarningText.gd" id="14_ybd6h"]
-[ext_resource type="Script" uid="uid://b40qiia3ev6g7" path="res://Scripts/PlannerController.gd" id="17_k3day"]
+[ext_resource type="Script" uid="uid://b40qiia3ev6g7" path="res://Scripts/PlannerController.gd" id="18_ovkv0"]
 [ext_resource type="Script" uid="uid://b67wyp0v46cjq" path="res://Scripts/PlannerSwitch.gd" id="18_rw50r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
@@ -2360,7 +2360,7 @@ autoplay = "default"
 position = Vector2(6483.3335, 6658.3335)
 scale = Vector2(0.49999997, 0.49999997)
 script = ExtResource("2_a5d4c")
-MoonArea = NodePath("MoonScene Switch Area")
+MoonArea = NodePath("MissionScene Switch Area")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth/Moon" unique_id=1236491370]
 z_index = 1
@@ -2374,13 +2374,13 @@ width_curve = SubResource("Curve_fabb3")
 gradient = SubResource("Gradient_fabb3")
 script = ExtResource("5_edqk5")
 
-[node name="MoonScene Switch Area" type="Area2D" parent="Earth/Moon" unique_id=610961393]
+[node name="MissionScene Switch Area" type="Area2D" parent="Earth/Moon" unique_id=610961393]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Moon/MoonScene Switch Area" unique_id=144311465]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Moon/MissionScene Switch Area" unique_id=144311465]
 shape = SubResource("CircleShape2D_8a5io")
 debug_color = Color(0.51348454, 0.5771992, 3.85046e-07, 0.41960785)
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="Earth/Moon/MoonScene Switch Area/CollisionShape2D" unique_id=1786233196]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Earth/Moon/MissionScene Switch Area/CollisionShape2D" unique_id=1786233196]
 self_modulate = Color(1, 1, 0, 0.2901961)
 position = Vector2(8.33374, 8.333015)
 scale = Vector2(2.4583359, 2.3749955)
@@ -2398,9 +2398,9 @@ position = Vector2(74.99902, 75.00098)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_do7bq")
 
-[node name="Earth\'s Surface" type="Area2D" parent="Earth" unique_id=1125008954]
+[node name="Planet\'s Surface" type="Area2D" parent="Earth" unique_id=1125008954]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Earth\'s Surface" unique_id=1333333258]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth/Planet\'s Surface" unique_id=1333333258]
 shape = SubResource("CircleShape2D_usggw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=871693178]
@@ -2413,7 +2413,7 @@ gravity_scale = 0.0
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("7_8m3jt")
-MoonSwitchArea = NodePath("../Earth/Moon/MoonScene Switch Area")
+MoonSwitchArea = NodePath("../Earth/Moon/MissionScene Switch Area")
 PlayerCrashedText = NodePath("../HUD/PlayerCrashed")
 RetryText = NodePath("../HUD/PlayerCrashed/RetryText")
 
@@ -2516,16 +2516,17 @@ script = ExtResource("14_ybd6h")
 metadata/_edit_use_anchors_ = true
 
 [node name="TimeWarpText" type="Label" parent="HUD" unique_id=318341984]
-offset_left = 10.714233
-offset_top = 1853.5714
-offset_right = 4114.2856
-offset_bottom = 2153.5713
+offset_left = 10.714
+offset_top = 1736.0
+offset_right = 4114.285
+offset_bottom = 2036.0018
 theme_override_fonts/font = ExtResource("12_hk78n")
 theme_override_font_sizes/font_size = 80
+text = "Testing"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlannerHoldTimer" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText")]
+[node name="PlannerController" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText")]
 anchors_preset = -1
 anchor_top = 0.70500004
 anchor_right = 3.568
@@ -2659,17 +2660,16 @@ visible = false
 position = Vector2(-30, 3.5)
 shape = SubResource("RectangleShape2D_8a5io")
 
-[node name="PlannerProgramController" type="Node2D" parent="." unique_id=1055567412]
-script = ExtResource("17_k3day")
+[node name="PlannerControllerActual" type="Node2D" parent="." unique_id=1094378512]
+script = ExtResource("18_ovkv0")
 
-[connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]
-[connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
-[connection signal="body_entered" from="Earth/Earth\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]
+[connection signal="body_entered" from="Earth/Moon/MissionScene Switch Area" to="Earth/Moon/MissionScene Switch Area" method="_on_body_entered"]
+[connection signal="body_entered" from="Earth/Moon/MissionScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
+[connection signal="body_entered" from="Earth/Planet\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Spacecraft/Spacecraft Skin/ProjectedPath" method="_on_spacecraft_player_crashed"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Camera2D" method="_on_spacecraft_player_crashed"]
-[connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerHoldTimer" method="_on_spacecraft_player_crashed"]
-[connection signal="ExitingPlanner" from="HUD/PlannerHoldTimer" to="Spacecraft" method="_on_planner_hold_timer_exiting_planner"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerHoldTimer" to="Spacecraft" method="_on_planner_hold_timer_planner_program_firing_up"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerHoldTimer" to="HUD/PlannerHoldTimer" method="_on_planner_program_firing_up"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerHoldTimer" to="PlannerProgramController" method="_on_planner_hold_timer_planner_program_firing_up"]
+[connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerController" method="_on_spacecraft_player_crashed"]
+[connection signal="ExitingPlanner" from="HUD/PlannerController" to="Spacecraft" method="_on_planner_controller_exiting_planner"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="Spacecraft" method="_on_planner_controller_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="HUD/PlannerController" method="_on_planner_program_firing_up"]
 [connection signal="body_exited" from="PlayerBounds" to="Spacecraft" method="_on_player_bounds_body_exited"]

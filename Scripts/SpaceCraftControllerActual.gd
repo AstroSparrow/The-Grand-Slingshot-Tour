@@ -9,8 +9,12 @@ var RemainingFuel: float = TotalFuel
 @export var MoonSwitchArea: Area2D
 @export var PlayerCrashedText: Label
 @export var RetryText: Label
+var PlannerEnabledBool: bool = false
+var PlannerPoints: int = 0
 signal PlayerCrashed()
+var InputHoldTime: float = 0.0
 
+#Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
 	if (CrashedBool == false):
 		var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
@@ -37,6 +41,19 @@ func _physics_process(delta: float) -> void:
 	if (Input.is_action_just_pressed("DebugExtraFuel")):
 		RemainingFuel = TotalFuel
 		
+	if (Input.is_action_just_pressed("Thrust") and PlannerEnabledBool == true):
+		PlannerPoints = PlannerPoints + 1
+		Global.planner_data["Planner:Point%s-Position" % PlannerPoints] = global_position
+		Global.planner_data["Planner:Point%s-Orientation" % PlannerPoints] = global_rotation
+		Global.planner_data["Planner:Point%s-ThrustDirection" % PlannerPoints] = "Forward"
+		InputHoldTime = InputHoldTime + delta
+		if (Input.is_action_just_released("Thrust") and PlannerEnabledBool == true):
+			Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = InputHoldTime
+			InputHoldTime = 0.0
+	
+	if (PlannerEnabledBool == true):
+		Global.game_data["CurrentPlannerPoints"] = PlannerPoints
+		
 	Global.game_data["RemainingFuel-Mission1"] = RemainingFuel
 	'''
 	if (Input.is_action_pressed("GoHomeNOW!")):
@@ -55,8 +72,6 @@ func _ready() -> void:
 	RetryText.hide()
 	PlayerCrashedText.hide()
 	CrashedBool = false
-	print(global_position)
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -64,6 +79,7 @@ func _process(delta: float) -> void:
 		Global.game_data.erase("Radius")
 		get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
 
+#Function called when the Spacecraft enters into the SOI of the Moon/Celestial Body
 func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void:
 	var AreaEnterDirection: Vector2 = (global_position - MoonSwitchArea.global_position).normalized()
 	var MoonEnterOrientation: float = global_rotation
@@ -79,12 +95,19 @@ func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void:
 	Global.game_data["Mission1:MoonEnterAngular"] = MoonEnterAngularVelocity
 	get_tree().change_scene_to_file("res://Scenes/Missions/Transition Scene.tscn")
 
-
+#Function called when the Spacecraft exits the defined Bounds of the Level
 func _on_player_bounds_body_exited(body: RigidBody2D) -> void:
 	get_tree().change_scene_to_file("res://Scenes/Missions/MissionFailed.tscn")
 
+#Function called when the Spacecraft Crashes into the Earth
+func _on_earths_surface_body_entered(body: RigidBody2D) -> void:
+	PlayerCrashed.emit()
+	PlayerCrashedText.show()
+	RetryText.show()
+	CrashedBool = true
 
-func _on_planner_hold_timer_planner_program_firing_up(delta) -> void:
+#Function called when Entering the Planner Mode
+func _on_planner_controller_planner_program_firing_up(delta: float) -> void:
 	Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"] = linear_velocity
 	Global.game_data["PlannerProgramEnter:SpacecraftPosition"] = global_position
 	Global.game_data["PlannerProgramEnter:SpacecraftAngularVelocity"] = angular_velocity
@@ -92,8 +115,11 @@ func _on_planner_hold_timer_planner_program_firing_up(delta) -> void:
 	Global.game_data["PlannerProgramEnter:SpacecraftRemainingFuel"] = RemainingFuel
 	#print("Physical Parameters Stored to the Global GameData!", angular_velocity, global_rotation, linear_velocity, global_position, RemainingFuel)
 
+	PlannerPoints = 0
+	PlannerEnabledBool = true
 
-func _on_planner_hold_timer_exiting_planner(delta: float) -> void:
+#Function called when Exiting the Planner
+func _on_planner_controller_exiting_planner(delta: float) -> void:
 	var SpacecraftPlannerExitVelocity = Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"]
 	var SpacecraftPlannerExitOrientation = Global.game_data["PlannerProgramEnter:SpacecraftOrientation"]
 	var SpacecraftPlannerExitAngularVelocity = Global.game_data["PlannerProgramEnter:SpacecraftAngularVelocity"]
@@ -105,10 +131,3 @@ func _on_planner_hold_timer_exiting_planner(delta: float) -> void:
 	angular_velocity = SpacecraftPlannerExitAngularVelocity
 	RemainingFuel = SpacecraftPlanneExitRemainingFuel
 	global_position = SpacecraftPlannerExitPosition
-
-
-func _on_earths_surface_body_entered(body: RigidBody2D) -> void:
-	PlayerCrashed.emit()
-	PlayerCrashedText.show()
-	RetryText.show()
-	CrashedBool = true

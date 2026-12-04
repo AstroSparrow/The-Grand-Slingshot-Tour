@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://owfbdneygix2"]
 
-[ext_resource type="Script" uid="uid://v7ymf2evdi34" path="res://Scripts/MercyOnThePlayer.gd" id="1_8oum2"]
+[ext_resource type="Script" uid="uid://v7ymf2evdi34" path="res://Scripts/DivineIntervention.gd" id="1_8oum2"]
 [ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="1_bfihn"]
 
 [sub_resource type="Gradient" id="Gradient_8oum2"]
@@ -9,7 +9,7 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_do7bq"]
 gradient = SubResource("Gradient_8oum2")
 
-[node name="That\'sIt!(playerBreakingTheGamePunishment)" type="Control" unique_id=160449757 node_paths=PackedStringArray("PunishmentText", "MercyText")]
+[node name="That\'sIt!(playerBreakingTheGamePunishment)" type="Control" unique_id=160449757 node_paths=PackedStringArray("PunishmentText", "MercyText", "AnotherEdgeCaseText")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,6 +19,7 @@ grow_vertical = 2
 script = ExtResource("1_8oum2")
 PunishmentText = NodePath("PunishmentText")
 MercyText = NodePath("MercyText")
+AnotherEdgeCaseText = NodePath("TheOtherEdgeCase")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=706572946]
 position = Vector2(583.5, 343.5)
@@ -27,9 +28,9 @@ texture = SubResource("GradientTexture1D_do7bq")
 
 [node name="PunishmentText" type="RichTextLabel" parent="." unique_id=1809800216]
 layout_mode = 0
-offset_left = 47.0
-offset_right = 1122.0
-offset_bottom = 655.0
+offset_top = 16.0
+offset_right = 1154.0
+offset_bottom = 621.0
 accessibility_name = "PlayerPunishmentText"
 accessibility_description = "Punishment Text for the Players who were trying tooo Hard to Break the Game >:D"
 theme_override_fonts/normal_font = ExtResource("1_bfihn")
@@ -38,7 +39,6 @@ bbcode_enabled = true
 text = "[color=#f74a00] [shake level=40] THAT'S IT!! [/shake] [/color]
 
 [color=#f7f700]You have Tried to Break the Game too many Times [/color]
-
 Now as Punishment, You have to Restart the Entire Game
 
 [rainbow freq=0.1, speed=4] [wave amp=40 connected=0] Enjoy! >:D [/wave] [/rainbow]"
@@ -65,9 +65,24 @@ text = "[fade] Sigh... [/fade] Fine
 
 [color=lightgreen] I'll Let you Continue [/color]
 
-[font_size=36] You can Press 'R' to Return to the Previous Mission [/font_size] "
+[font_size=36] You can Press 'R' to Return to the Current Mission [/font_size] "
 horizontal_alignment = 1
 vertical_alignment = 1
 threaded = true
+
+[node name="TheOtherEdgeCase" type="RichTextLabel" parent="." unique_id=2098131545]
+layout_mode = 0
+offset_top = 461.0
+offset_right = 1154.0
+offset_bottom = 724.0
+accessibility_name = "TheOtherEdgeCaseText"
+accessibility_description = "This Text is for when a Player has already encountered the Punishment-Mercy Mechanic and in the next one tries to bypass it! OR A player just randomly mashes buttons"
+theme_override_colors/default_color = Color(0, 0.8079279, 0.81557256, 1)
+theme_override_fonts/normal_font = ExtResource("1_bfihn")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave connected=0 amp=40] It won't work... :) [/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="MercyTimer" to="." method="_on_mercy_timer_timeout"]
