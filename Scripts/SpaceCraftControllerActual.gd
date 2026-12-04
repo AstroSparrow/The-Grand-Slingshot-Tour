@@ -14,6 +14,8 @@ var PlannerPoints: int = 0
 signal PlayerCrashed()
 var InputHoldTime: float = 0.0
 signal PlannerPointInputTimeEnteredGlobal()
+#var PlannerAddPoint: bool = false
+#var PreviousPlannerPointDoneBool: bool = true
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
@@ -43,19 +45,36 @@ func _physics_process(delta: float) -> void:
 	if (Input.is_action_just_pressed("DebugExtraFuel")):
 		RemainingFuel = TotalFuel
 		
+	if (Input.is_action_just_pressed("Thrust") and PlannerEnabledBool == true):
+		PlannerPoints = PlannerPoints + 1
+		Global.planner_data["Planner:Point%s-Position" % PlannerPoints] = global_position
+		Global.planner_data["Planner:Point%s-Orientation" % PlannerPoints] = global_rotation_degrees
+		InputHoldTime = 0.0
+		
 	if (Input.is_action_pressed("Thrust") and PlannerEnabledBool == true):
+		InputHoldTime = InputHoldTime + delta
+		
+	if (Input.is_action_just_released("Thrust") and PlannerEnabledBool == true):
+		Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = InputHoldTime
+		PlannerPointInputTimeEnteredGlobal.emit()
+
+	'''
+	if ((Input.is_action_pressed("Thrust") and PlannerEnabledBool == true) and PreviousPlannerPointDoneBool == true):
+		PlannerAddPoint = true
+	if (Input.is_action_just_released("Thrust")):
+		Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = InputHoldTime
+		PlannerPointInputTimeEnteredGlobal.emit()
+		InputHoldTime = 0.0
+		
+	if (PlannerAddPoint == true and PreviousPlannerPointDoneBool == true):
+		InputHoldTime = InputHoldTime + delta
 		PlannerPoints = PlannerPoints + 1
 		Global.planner_data["Planner:Point%s-Position" % PlannerPoints] = global_position
 		Global.planner_data["Planner:Point%s-Orientation" % PlannerPoints] = global_rotation_degrees
 		#Global.planner_data["Planner:Point%s-ThrustDirection" % PlannerPoints] = "Forward"
-		InputHoldTime = InputHoldTime + delta
-		print("Testing3")
-		if (Input.is_action_just_released("Thrust")):
-			print("Testing2")
-			Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = InputHoldTime
-			PlannerPointInputTimeEnteredGlobal.emit()
-			InputHoldTime = 0.0
-	
+		PlannerAddPoint = false
+		PreviousPlannerPointDoneBool = true
+	''' #HOLY THERE WERE TOO MANY BOOLEANS!! I couldn't mentally follow the Logic to debug this Monstrosity of a code block.... *huff*
 	if (PlannerEnabledBool == true):
 		Global.game_data["CurrentPlannerPoints"] = PlannerPoints
 		

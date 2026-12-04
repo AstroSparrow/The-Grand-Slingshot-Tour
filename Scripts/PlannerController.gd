@@ -18,7 +18,6 @@ func _process(delta: float) -> void:
 			var PlannerPointPosition = Global.planner_data["Planner:Point%s-Position" % i]
 			var PlannerPointOrientation = Global.planner_data["Planner:Point%s-Orientation" % i] + 90 #This is a big brain move by me cause the Arrow.png is Rotated -90 in the Image, So i am Rotating it +90 to make it follow the Crafts Global Rotation exactly and not Perpendicular to it! (And i did this before i noticed the bug too, From the get go!)
 			if (PlannerInputHoldTimeRecieveBool == true):
-				print("Testing...")
 				var PlannerPointThrustTime = Global.planner_data["Planner:Point%s-ThrustTime" % i]
 				PlannerPointsDict["PlannerPointNode" + str(i)] = Sprite2D.new()
 				PlannerPointsDict["PlannerPointNode%s" % i].texture = preload("res://Assets/Images/Arrow.png")
