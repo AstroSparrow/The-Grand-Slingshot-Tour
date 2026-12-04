@@ -15,7 +15,8 @@
 [ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="11_b5lwq"]
 [ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="12_hk78n"]
 [ext_resource type="Script" uid="uid://cpgdsqlo4q0ni" path="res://Scripts/FuelWarningText.gd" id="14_ybd6h"]
-[ext_resource type="Script" uid="uid://b67wyp0v46cjq" path="res://Scenes/Missions/PlannerSwitch.gd" id="18_rw50r"]
+[ext_resource type="Script" uid="uid://b40qiia3ev6g7" path="res://Scripts/PlannerController.gd" id="17_k3day"]
+[ext_resource type="Script" uid="uid://b67wyp0v46cjq" path="res://Scripts/PlannerSwitch.gd" id="18_rw50r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("1_a5d4c")
@@ -2510,7 +2511,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="PlannerHoldTimer" type="ProgressBar" parent="HUD" unique_id=620250598]
+[node name="PlannerHoldTimer" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("PlannerOpening_ExitingText")]
 offset_left = 917.8571
 offset_top = 457.14285
 offset_right = 3092.8572
@@ -2521,6 +2522,19 @@ rounded = true
 fill_mode = 3
 show_percentage = false
 script = ExtResource("18_rw50r")
+PlannerOpening_ExitingText = NodePath("../PlannerOpening_ExitingText")
+
+[node name="PlannerOpening_ExitingText" type="Label" parent="HUD" unique_id=2112103813]
+offset_left = 750.0
+offset_top = 414.2857
+offset_right = 3271.4285
+offset_bottom = 1096.4286
+theme_override_colors/font_color = Color(0, 0.7636912, 0.45372516, 1)
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 100
+text = "Opening Planner..."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 
@@ -2529,6 +2543,13 @@ visible = false
 position = Vector2(-30, 3.5)
 shape = SubResource("RectangleShape2D_8a5io")
 
+[node name="PlannerProgramController" type="Node2D" parent="." unique_id=1055567412]
+script = ExtResource("17_k3day")
+
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Earth/Moon/MoonScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MoonScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
+[connection signal="ExitingPlanner" from="HUD/PlannerHoldTimer" to="Spacecraft" method="_on_planner_hold_timer_exiting_planner"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerHoldTimer" to="Spacecraft" method="_on_planner_hold_timer_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerHoldTimer" to="HUD/PlannerHoldTimer" method="_on_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerHoldTimer" to="PlannerProgramController" method="_on_planner_hold_timer_planner_program_firing_up"]
 [connection signal="body_exited" from="PlayerBounds" to="Spacecraft" method="_on_player_bounds_body_exited"]

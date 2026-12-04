@@ -83,3 +83,26 @@ func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void:
 
 func _on_player_bounds_body_exited(body: RigidBody2D) -> void:
 	get_tree().change_scene_to_file("res://Scenes/Missions/MissionFailed.tscn")
+
+
+func _on_planner_hold_timer_planner_program_firing_up(delta) -> void:
+	Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"] = linear_velocity
+	Global.game_data["PlannerProgramEnter:SpacecraftPosition"] = global_position
+	Global.game_data["PlannerProgramEnter:SpacecraftAngularVelocity"] = angular_velocity
+	Global.game_data["PlannerProgramEnter:SpacecraftOrientation"] = global_rotation
+	Global.game_data["PlannerProgramEnter:SpacecraftRemainingFuel"] = RemainingFuel
+	#print("Physical Parameters Stored to the Global GameData!", angular_velocity, global_rotation, linear_velocity, global_position, RemainingFuel)
+
+
+func _on_planner_hold_timer_exiting_planner(delta: float) -> void:
+	var SpacecraftPlannerExitVelocity = Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"]
+	var SpacecraftPlannerExitOrientation = Global.game_data["PlannerProgramEnter:SpacecraftOrientation"]
+	var SpacecraftPlannerExitAngularVelocity = Global.game_data["PlannerProgramEnter:SpacecraftAngularVelocity"]
+	var SpacecraftPlannerExitPosition = Global.game_data["PlannerProgramEnter:SpacecraftPosition"]
+	var SpacecraftPlanneExitRemainingFuel = Global.game_data["PlannerProgramEnter:SpacecraftRemainingFuel"]
+	
+	linear_velocity = SpacecraftPlannerExitVelocity
+	global_rotation = SpacecraftPlannerExitOrientation
+	angular_velocity = SpacecraftPlannerExitAngularVelocity
+	RemainingFuel = SpacecraftPlanneExitRemainingFuel
+	global_position = SpacecraftPlannerExitPosition
