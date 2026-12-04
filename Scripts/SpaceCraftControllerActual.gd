@@ -19,6 +19,9 @@ signal PlannerPointInputTimeEnteredGlobal()
 var PlannerRestartHoldTime: float = 0.0
 signal PlannerRestart()
 var CanInititatePlannerRestart: bool = true
+var ThrustTime: float = 0.0
+@export var ThrustTimeText: Label
+var ThrustTimeRoundedOff: float = 0.0
 #var PlannerEnabledAndCrashBool: bool = false
 #var PlannerAddPoint: bool = false
 #var PreviousPlannerPointDoneBool: bool = true
@@ -33,6 +36,13 @@ func _physics_process(delta: float) -> void:
 		var Thrust = Vector2.UP.rotated(global_rotation)
 		apply_central_force(Thrust * ThrustForce)
 		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
+		ThrustTime = ThrustTime + delta
+		ThrustTimeRoundedOff = snapped(ThrustTime, 0.01)
+		ThrustTimeText.show()
+		ThrustTimeText.text = "Thrusting for: " + str(ThrustTimeRoundedOff) + " Seconds"
+	else:
+		ThrustTime = 0.0
+		ThrustTimeText.hide()
 		
 	'''
 	if (Input.is_action_pressed("ReverseThrust") and RemainingFuel > 0.0 and CrashedBool == false):
@@ -184,3 +194,6 @@ func _on_planner_controller_exiting_planner(delta: float) -> void:
 	angular_velocity = SpacecraftPlannerExitAngularVelocity
 	RemainingFuel = SpacecraftPlanneExitRemainingFuel
 	global_position = SpacecraftPlannerExitPosition
+	
+	PlannerEnabledBool = false
+	

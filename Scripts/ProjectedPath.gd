@@ -23,13 +23,10 @@ func _physics_process(delta: float) -> void:
 
 	for i in range(PredictionSteps):
 		var Direction = GravityMainSource.global_position - SimPosition
-		var DistanceSquare = Direction.length_squared()
-		
-		if (DistanceSquare < 1.0):
+		var DistanceSquared = Direction.length_squared()
+		if (DistanceSquared < 1.0):
 			break
-		
-		var Acceleration = (Direction.normalized() * GravityParam / DistanceSquare)
-		
+		var Acceleration = (Direction.normalized() * GravityParam / DistanceSquared)
 		SimVelocity += Acceleration * PreditcionTimeStep
 		SimPosition += SimVelocity * PreditcionTimeStep
 		

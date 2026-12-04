@@ -17,7 +17,7 @@
 [ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="12_hk78n"]
 [ext_resource type="Script" uid="uid://cpgdsqlo4q0ni" path="res://Scripts/FuelWarningText.gd" id="14_ybd6h"]
 [ext_resource type="Script" uid="uid://b40qiia3ev6g7" path="res://Scripts/PlannerController.gd" id="18_ovkv0"]
-[ext_resource type="Script" uid="uid://b67wyp0v46cjq" path="res://Scripts/PlannerSwitch.gd" id="18_rw50r"]
+[ext_resource type="Script" uid="uid://b67wyp0v46cjq" path="res://Scripts/PlannerSwitcher.gd" id="18_rw50r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("1_a5d4c")
@@ -2406,7 +2406,7 @@ shape = SubResource("CircleShape2D_usggw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=871693178]
 shape = SubResource("CircleShape2D_io2sn")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText")]
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText", "ThrustTimeText")]
 position = Vector2(-183, 92)
 mass = 60.0
 gravity_scale = 0.0
@@ -2416,6 +2416,7 @@ script = ExtResource("7_8m3jt")
 MoonSwitchArea = NodePath("../Earth/Moon/MissionScene Switch Area")
 PlayerCrashedText = NodePath("../HUD/PlayerCrashed")
 RetryText = NodePath("../HUD/PlayerCrashed/RetryText")
+ThrustTimeText = NodePath("../HUD/RuntimeThrustTime")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
 z_index = 1
@@ -2650,6 +2651,17 @@ theme_override_fonts/font = ExtResource("12_hk78n")
 theme_override_font_sizes/font_size = 60
 text = "(What's there to Plan after the Spacecraft has Crashed?)
 Well you do you..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RuntimeThrustTime" type="Label" parent="HUD" unique_id=585566973]
+offset_top = 1439.2856
+offset_right = 4132.1426
+offset_bottom = 2107.1428
+theme_override_colors/font_color = Color(0.8170777, 0.5887248, 0.9972945, 1)
+theme_override_fonts/font = ExtResource("12_hk78n")
+theme_override_font_sizes/font_size = 80
+text = "Thrusting for: 5 Seconds"
 horizontal_alignment = 1
 vertical_alignment = 1
 

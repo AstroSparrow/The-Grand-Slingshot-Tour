@@ -24,6 +24,7 @@ func _process(delta: float) -> void:
 			if (PlannerInputHoldTimeRecieveBool == true and i > PreviousPoint):
 				#print("Creating the Sprite2D!")
 				var PlannerPointThrustTime = Global.planner_data["Planner:Point%s-ThrustTime" % i]
+				var PlannerPointThrustTimeRoundedOff = snapped(PlannerPointThrustTime, 0.01)
 				PlannerPointsDict["PlannerPointNode" + str(i)] = Sprite2D.new()
 				PlannerPointsDict["PlannerPointNode%s" % i].texture = preload("res://Assets/Images/Arrow.png")
 				PlannerPointsDict["PlannerPointNode%s" % i].set_global_position(PlannerPointPosition)
@@ -31,12 +32,19 @@ func _process(delta: float) -> void:
 				PlannerPointsDict["PlannerPointNode%s" % i].name = "PlannerTrajectoryPoint-%s" % i
 				PlannerPointsDict["PlannerPointNode%s" % i].scale = Vector2(PlannerPointsScale, PlannerPointsScale)
 				PlannerPointsDict["PlannerPointNode%s" % i].z_index = 2
+				PlannerPointsDict["PlannerPointNodeText" + str(i)] = Label.new()
+				PlannerPointsDict["PlannerPointNodeText%s" % i].text = "(Thrust for: " + str(PlannerPointThrustTimeRoundedOff) + " Seconds)"
+				PlannerPointsDict["PlannerPointNodeText%s" % i].set_global_position(PlannerPointPosition)
+				PlannerPointsDict["PlannerPointNodeText%s" % i].show()
+				PlannerPointsDict["PlannerPointNodeText%s" % i].z_index = 4
+				PlannerPointsDict["PlannerPointNodeText%s" % i].add_theme_font_size_override("font_size", 14)
+				PlannerPointsDict["PlannerPointNodeText%s" % i].add_theme_font_override("font", load("res://Assets/ShantellSans-Bold.ttf"))
 				
+				add_child(PlannerPointsDict["PlannerPointNodeText%s" % i])
 				add_child(PlannerPointsDict["PlannerPointNode%s" % i])
 				#print("Sprite2D Made!")
 				PreviousPoint = PlannerPoints
 				PlannerInputHoldTimeRecieveBool = false
-			
 
 func _on_planner_controller_planner_program_firing_up(delta: float) -> void:
 	PlannerActiveBool = true

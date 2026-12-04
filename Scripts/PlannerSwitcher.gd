@@ -40,6 +40,8 @@ func _process(delta: float) -> void:
 		$".".hide()
 		PlannerProgramFiringUp.emit(delta)
 		PlannerOpenHoldSuccessBool = false
+		Global.planner_data.clear()
+		Global.game_data["CurrentPlannerPoints"] = 0
 		
 	elif (Input.is_action_pressed("ExitPlanner") and PlannerOpenBool == true):
 		$".".show()
