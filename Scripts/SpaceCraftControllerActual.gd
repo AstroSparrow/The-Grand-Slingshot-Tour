@@ -14,6 +14,12 @@ var PlannerPoints: int = 0
 signal PlayerCrashed()
 var InputHoldTime: float = 0.0
 signal PlannerPointInputTimeEnteredGlobal()
+#@export var PlannerCrashText: Label
+#@export var PlannerCrashTextRetry: Label
+var PlannerRestartHoldTime: float = 0.0
+signal PlannerRestart()
+var CanInititatePlannerRestart: bool = true
+#var PlannerEnabledAndCrashBool: bool = false
 #var PlannerAddPoint: bool = false
 #var PreviousPlannerPointDoneBool: bool = true
 
@@ -57,6 +63,26 @@ func _physics_process(delta: float) -> void:
 	if (Input.is_action_just_released("Thrust") and PlannerEnabledBool == true):
 		Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = InputHoldTime
 		PlannerPointInputTimeEnteredGlobal.emit()
+		
+	if (((Input.is_action_pressed("RetryMission") and PlannerEnabledBool == true) and CanInititatePlannerRestart == true) and CrashedBool == false):
+		PlannerRestartHoldTime = PlannerRestartHoldTime + delta
+		if (PlannerRestartHoldTime > 2.0):
+			PlannerRestart.emit()
+			var SpacecraftPlannerExitVelocity = Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"]
+			var SpacecraftPlannerExitOrientation = Global.game_data["PlannerProgramEnter:SpacecraftOrientation"]
+			var SpacecraftPlannerExitAngularVelocity = Global.game_data["PlannerProgramEnter:SpacecraftAngularVelocity"]
+			var SpacecraftPlannerExitPosition = Global.game_data["PlannerProgramEnter:SpacecraftPosition"]
+			var SpacecraftPlanneExitRemainingFuel = Global.game_data["PlannerProgramEnter:SpacecraftRemainingFuel"]
+	
+			linear_velocity = SpacecraftPlannerExitVelocity
+			global_rotation = SpacecraftPlannerExitOrientation
+			angular_velocity = SpacecraftPlannerExitAngularVelocity
+			RemainingFuel = SpacecraftPlanneExitRemainingFuel
+			global_position = SpacecraftPlannerExitPosition
+			PlannerRestartHoldTime = 0.0
+			CanInititatePlannerRestart = false
+	if  (Input.is_action_just_released("RetryMission") and PlannerEnabledBool == true):
+		CanInititatePlannerRestart = true
 
 	'''
 	if ((Input.is_action_pressed("Thrust") and PlannerEnabledBool == true) and PreviousPlannerPointDoneBool == true):
@@ -127,10 +153,11 @@ func _on_player_bounds_body_exited(body: RigidBody2D) -> void:
 
 #Function called when the Spacecraft Crashes into the Earth
 func _on_earths_surface_body_entered(body: RigidBody2D) -> void:
-	PlayerCrashed.emit()
-	PlayerCrashedText.show()
-	RetryText.show()
-	CrashedBool = true
+	if (PlannerEnabledBool == false):
+		PlayerCrashed.emit()
+		PlayerCrashedText.show()
+		RetryText.show()
+		CrashedBool = true
 
 #Function called when Entering the Planner Mode
 func _on_planner_controller_planner_program_firing_up(delta: float) -> void:

@@ -42,3 +42,6 @@ func _on_planner_controller_exiting_planner(delta: float) -> void:
 	OrbitAnglePlanner = Global.game_data["PlannerProgramEnter:MoonOrbitAngle"]
 	TakePlannerOldOrbitAngleBool = true
 	
+func _on_spacecraft_planner_restart() -> void:
+	OrbitAnglePlanner = Global.game_data["PlannerProgramEnter:MoonOrbitAngle"]
+	TakePlannerOldOrbitAngleBool = true
