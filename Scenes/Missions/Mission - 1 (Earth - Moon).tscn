@@ -2411,7 +2411,7 @@ texture = ExtResource("8_8ojno")
 [node name="OrbitalTrail" type="Line2D" parent="Spacecraft/Spacecraft Skin" unique_id=121891113]
 top_level = true
 scale = Vector2(0.23, 0.23)
-points = PackedVector2Array(-260.86957, 139.13043)
+points = PackedVector2Array(-395.65216, 347.82608)
 width = 12.065
 width_curve = SubResource("Curve_4wb3e")
 gradient = SubResource("Gradient_fmf71")
@@ -2529,12 +2529,22 @@ offset_left = 750.0
 offset_top = 414.2857
 offset_right = 3271.4285
 offset_bottom = 1096.4286
-theme_override_colors/font_color = Color(0, 0.7636912, 0.45372516, 1)
 theme_override_fonts/font = ExtResource("12_hk78n")
 theme_override_font_sizes/font_size = 100
-text = "Opening Planner..."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PlannerEnabledText" type="RichTextLabel" parent="HUD" unique_id=1011738643]
+offset_left = 1460.7144
+offset_top = 1828.5715
+offset_right = 2925.0
+offset_bottom = 2260.7144
+accessibility_name = "PlannerEnabledText"
+accessibility_description = "Shows up  when the Planner is Enabled to Indicate to the Player that what they are doing is just in the Planner"
+bbcode_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+threaded = true
 
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 
