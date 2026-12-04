@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 		SimVelocity += Acceleration * PreditcionTimeStep
 		SimPosition += SimVelocity * PreditcionTimeStep
 		
-		if ((Input.is_action_pressed("Thrust") or Input.is_action_pressed("ReverseThrust") or ShowPathPredictionBool == true) and CrashedBool == false):
+		if ((Input.is_action_pressed("Thrust") or ShowPathPredictionBool == true) and CrashedBool == false):
 			add_point(to_local(SimPosition))
 			
 # Called when the node enters the scene tree for the first time.

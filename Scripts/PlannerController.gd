@@ -1,5 +1,9 @@
 extends Node2D
 
+var PlannerActiveBool: bool = false
+var PlannerPoints: int = 0
+var PlannerInputHoldTimeRecieveBool: bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -7,4 +11,28 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if (PlannerActiveBool == true): #Logic to make the Planner Points to inform the Player when they Fired and in Which Direction and For how Long in the Planner to reach their Desired Goal
+		var PlannerPointsDict: Dictionary = {}
+		PlannerPoints = Global.game_data["CurrentPlannerPoints"]
+		for i in range(1, PlannerPoints + 1, 1):
+			var PlannerPointPosition = Global.planner_data["Planner:Point%s-Position" % i]
+			var PlannerPointOrientation = Global.planner_data["Planner:Point%s-Orientation" % i] + 90 #This is a big brain move by me cause the Arrow.png is Rotated -90 in the Image, So i am Rotating it +90 to make it follow the Crafts Global Rotation exactly and not Perpendicular to it! (And i did this before i noticed the bug too, From the get go!)
+			if (PlannerInputHoldTimeRecieveBool == true):
+				print("Testing...")
+				var PlannerPointThrustTime = Global.planner_data["Planner:Point%s-ThrustTime" % i]
+				PlannerPointsDict["PlannerPointNode" + str(i)] = Sprite2D.new()
+				PlannerPointsDict["PlannerPointNode%s" % i].texture = preload("res://Assets/Images/Arrow.png")
+				PlannerPointsDict["PlannerPointNode%s" % i].set_global_position(PlannerPointPosition)
+				PlannerPointsDict["PlannerPointNode%s" % i].set_global_rotation_degrees(PlannerPointOrientation)
+				PlannerPointsDict["PlannerPointNode%s" % i].name = "PlannerTrajectoryPoint-%s" % i
+				
+				add_child(PlannerPointsDict["PlannerPointNode%s" % i])
+				PlannerInputHoldTimeRecieveBool = false
+			
+			
+
+func _on_planner_controller_planner_program_firing_up(delta: float) -> void:
+	PlannerActiveBool = true
+
+func _on_spacecraft_planner_point_input_time_entered_global() -> void:
+	PlannerInputHoldTimeRecieveBool = true

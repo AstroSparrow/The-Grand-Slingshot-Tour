@@ -13,6 +13,7 @@ var PlannerEnabledBool: bool = false
 var PlannerPoints: int = 0
 signal PlayerCrashed()
 var InputHoldTime: float = 0.0
+signal PlannerPointInputTimeEnteredGlobal()
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
@@ -25,11 +26,12 @@ func _physics_process(delta: float) -> void:
 		apply_central_force(Thrust * ThrustForce)
 		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
 		
+	'''
 	if (Input.is_action_pressed("ReverseThrust") and RemainingFuel > 0.0 and CrashedBool == false):
 		var ReverseThrust = Vector2.DOWN.rotated(global_rotation)
 		apply_central_force(ReverseThrust * ThrustForce)
 		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
-		
+	'''
 	if (Input.is_action_pressed("StopRotation") and CrashedBool == false):
 		var RotationStopTorqueDirection = -sign(angular_velocity)
 		apply_torque(RotationStopTorqueDirection * RotationForce)
@@ -41,14 +43,17 @@ func _physics_process(delta: float) -> void:
 	if (Input.is_action_just_pressed("DebugExtraFuel")):
 		RemainingFuel = TotalFuel
 		
-	if (Input.is_action_just_pressed("Thrust") and PlannerEnabledBool == true):
+	if (Input.is_action_pressed("Thrust") and PlannerEnabledBool == true):
 		PlannerPoints = PlannerPoints + 1
 		Global.planner_data["Planner:Point%s-Position" % PlannerPoints] = global_position
-		Global.planner_data["Planner:Point%s-Orientation" % PlannerPoints] = global_rotation
-		Global.planner_data["Planner:Point%s-ThrustDirection" % PlannerPoints] = "Forward"
+		Global.planner_data["Planner:Point%s-Orientation" % PlannerPoints] = global_rotation_degrees
+		#Global.planner_data["Planner:Point%s-ThrustDirection" % PlannerPoints] = "Forward"
 		InputHoldTime = InputHoldTime + delta
-		if (Input.is_action_just_released("Thrust") and PlannerEnabledBool == true):
+		print("Testing3")
+		if (Input.is_action_just_released("Thrust")):
+			print("Testing2")
 			Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = InputHoldTime
+			PlannerPointInputTimeEnteredGlobal.emit()
 			InputHoldTime = 0.0
 	
 	if (PlannerEnabledBool == true):

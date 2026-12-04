@@ -19,7 +19,6 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if (Global.game_data.has("Radius") == true and ApplyOrbitalVelocity == true):
 		var Radius = Global.game_data["Radius"]
-		print(Radius)
 		var OrbitalVelocity = sqrt(Global.game_data["GravityParam"]/Radius)
 		var PlanetUnitVectorPerpendicular = Global.game_data["PlanetUnitVector"].orthogonal()
 		var InitialVelocity = Vector2(PlanetUnitVectorPerpendicular * OrbitalVelocity)

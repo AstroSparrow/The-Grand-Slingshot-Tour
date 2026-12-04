@@ -86,12 +86,11 @@ func _process(delta: float) -> void:
 		ZoomY = ZoomY - (CameraZoomStep * ZoomSpeed)
 		zoom = Vector2(ZoomX, ZoomY)
 	
-	if ((Input.is_action_just_pressed("Thrust") or Input.is_action_just_pressed("RotateLeft") or Input.is_action_just_pressed("RotateRight") or Input.is_action_just_pressed("ReverseThrust") or Input.is_action_just_pressed("CameraMoveDown") or Input.is_action_just_pressed("CameraMoveLeft") or Input.is_action_just_pressed("CameraMoveRight") or Input.is_action_just_pressed("CameraMoveUp") or Input.is_action_just_pressed("CameraZoomIn") or Input.is_action_just_pressed("CameraZoomOut") or Input.is_action_just_pressed("HomeTheCameraToThePlayer") or Input.is_action_just_pressed("ShowPathPrediction")) and CrashedBool == true):
+	if ((Input.is_action_just_pressed("Thrust") or Input.is_action_just_pressed("RotateLeft") or Input.is_action_just_pressed("RotateRight") or Input.is_action_just_pressed("CameraMoveDown") or Input.is_action_just_pressed("CameraMoveLeft") or Input.is_action_just_pressed("CameraMoveRight") or Input.is_action_just_pressed("CameraMoveUp") or Input.is_action_just_pressed("CameraZoomIn") or Input.is_action_just_pressed("CameraZoomOut") or Input.is_action_just_pressed("HomeTheCameraToThePlayer") or Input.is_action_just_pressed("ShowPathPrediction")) and CrashedBool == true):
 		Global.game_data["PlayerTryingToBreakTheGame"] = Global.game_data["PlayerTryingToBreakTheGame"] + 1
 		PlayerTryingToBreakTheGameText.show()
 		
 	Global.game_data["CameraCurrentZoom"] = Vector2(ZoomX_UIController, ZoomY_UIController)
-	print(Global.game_data["PlayerTryingToBreakTheGame"])
 	#var PanDirection = Input.get_vector("CameraMoveLeft", "CameraMoveRight", "CameraMoveUp", "CameraMoveDown")
 	#position += (PanDirection * delta * CameraPanSpeed)/zoom
 
