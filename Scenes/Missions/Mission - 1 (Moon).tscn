@@ -1545,6 +1545,9 @@ bg_color = Color(0.56319684, 0.5550559, 0.99999756, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8a5io"]
 bg_color = Color(9.62615e-07, 0.8977455, 0.49973452, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tslk"]
+bg_color = Color(1, 0.3396388, 0.30725238, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8a5io"]
 size = Vector2(19436, 19563)
 
@@ -1585,10 +1588,11 @@ shape = SubResource("CircleShape2D_usggw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Moon" unique_id=871693178]
 shape = SubResource("CircleShape2D_io2sn")
 
-[node name="MoonFinalOrbit-WinCondition" type="Area2D" parent="Moon" unique_id=131007017 node_paths=PackedStringArray("OrbitTimerProgressBar", "OrbitTimerText")]
+[node name="MoonFinalOrbit-WinCondition" type="Area2D" parent="Moon" unique_id=131007017 node_paths=PackedStringArray("OrbitTimerProgressBar", "OrbitTimerText", "CannotStartThePlannerText")]
 script = ExtResource("5_qsj5c")
 OrbitTimerProgressBar = NodePath("../../HUD/MoonOrbitTimer")
 OrbitTimerText = NodePath("../../HUD/MoonOrbitTimer/WinConditionText")
+CannotStartThePlannerText = NodePath("../../HUD/CannotStartPlanner")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Moon/MoonFinalOrbit-WinCondition" unique_id=268948471]
 shape = SubResource("CircleShape2D_8a5io")
@@ -1599,7 +1603,7 @@ position = Vector2(2.2726707, 2.2727623)
 scale = Vector2(3.6931818, 3.6931818)
 sprite_frames = SubResource("SpriteFrames_do7bq")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker")]
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker", "MainRestartTime")]
 z_index = 10
 position = Vector2(-183, 92)
 mass = 60.0
@@ -1613,6 +1617,7 @@ ThrustTimeText = NodePath("../HUD/RuntimeThrustTime")
 ProgradeRetrogradeText = NodePath("../HUD/Pro-Retro Text")
 EnginePlume = NodePath("Spacecraft Skin/EnginePlume")
 EnginePlumeMarker = NodePath("Spacecraft Skin/EnginePlumeMarker")
+MainRestartTime = NodePath("../HUD/MainRestartTimer")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
 z_index = 1
@@ -1655,7 +1660,11 @@ position = Vector2(8, 128)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1392466062 node_paths=PackedStringArray("Spacecraft", "PlayerTryingToBreakTheGameText")]
+[node name="PlayerFollower" type="Camera2D" parent="Spacecraft" unique_id=517465828]
+enabled = false
+zoom = Vector2(2, 2)
+
+[node name="MainCamera" type="Camera2D" parent="." unique_id=1392466062 node_paths=PackedStringArray("Spacecraft", "PlayerTryingToBreakTheGameText", "PlayerFollowerCamera")]
 top_level = true
 ignore_rotation = false
 zoom = Vector2(0.3, 0.3)
@@ -1667,6 +1676,7 @@ editor_draw_limits = true
 script = ExtResource("12_ssivv")
 Spacecraft = NodePath("../Spacecraft")
 PlayerTryingToBreakTheGameText = NodePath("../HUD/ControlsOffText")
+PlayerFollowerCamera = NodePath("../Spacecraft/PlayerFollower")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1613804728]
 scale = Vector2(0.28, 0.28)
@@ -1734,7 +1744,7 @@ text = "Testing"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlannerController" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText")]
+[node name="PlannerSwitcherController" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText")]
 anchors_preset = -1
 anchor_top = 0.70500004
 anchor_right = 3.568
@@ -1895,7 +1905,6 @@ offset_right = 2910.714
 offset_bottom = 625.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_8a5io")
 max_value = 200.0
-rounded = true
 fill_mode = 3
 show_percentage = false
 
@@ -1915,6 +1924,28 @@ horizontal_alignment = 1
 vertical_alignment = 1
 threaded = true
 
+[node name="MainRestartTimer" type="ProgressBar" parent="HUD" unique_id=987765968]
+offset_left = 3489.2856
+offset_top = 2157.1428
+offset_right = 4050.0
+offset_bottom = 2253.5713
+theme_override_styles/fill = SubResource("StyleBoxFlat_6tslk")
+max_value = 30.0
+rounded = true
+show_percentage = false
+
+[node name="CannotStartPlanner" type="Label" parent="HUD" unique_id=1761753225]
+offset_left = -3.5714288
+offset_top = 1303.5714
+offset_right = 4125.0005
+offset_bottom = 1878.5714
+theme_override_colors/font_color = Color(0.9999998, 0.69451964, 0.44180316, 1)
+theme_override_fonts/font = ExtResource("13_lpovl")
+theme_override_font_sizes/font_size = 80
+text = "[Cannot Start the Planner at this Moment]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerBounds" unique_id=2059997645]
@@ -1930,19 +1961,22 @@ script = ExtResource("18_6tslk")
 PlayerSpacecraft = NodePath("../Spacecraft")
 PlayerOrbitalTrail = NodePath("../Spacecraft/Spacecraft Skin/OrbitalTrail")
 
+[connection signal="body_entered" from="Moon/Moon\'s Surface" to="Moon/MoonFinalOrbit-WinCondition" method="_on_moons_surface_body_entered"]
 [connection signal="body_entered" from="Moon/Moon\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]
+[connection signal="CanStartPlanner" from="Moon/MoonFinalOrbit-WinCondition" to="HUD/PlannerSwitcherController" method="_on_moon_final_orbit_win_condition_can_start_planner"]
+[connection signal="CannotStartPlanner" from="Moon/MoonFinalOrbit-WinCondition" to="HUD/PlannerSwitcherController" method="_on_moon_final_orbit_win_condition_cannot_start_planner"]
 [connection signal="body_entered" from="Moon/MoonFinalOrbit-WinCondition" to="Moon/MoonFinalOrbit-WinCondition" method="_on_body_entered"]
 [connection signal="body_exited" from="Moon/MoonFinalOrbit-WinCondition" to="Moon/MoonFinalOrbit-WinCondition" method="_on_body_exited"]
 [connection signal="PlannerPointInputTimeEnteredGlobal" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_planner_point_input_time_entered_global"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Spacecraft/Spacecraft Skin/ProjectedPath" method="_on_spacecraft_player_crashed"]
-[connection signal="PlayerCrashed" from="Spacecraft" to="Camera2D" method="_on_spacecraft_player_crashed"]
-[connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerController" method="_on_spacecraft_player_crashed"]
+[connection signal="PlayerCrashed" from="Spacecraft" to="MainCamera" method="_on_spacecraft_player_crashed"]
+[connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerSwitcherController" method="_on_spacecraft_player_crashed"]
 [connection signal="SpacecraftRecievedInput" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_spacecraft_recieved_input"]
-[connection signal="ExitingPlanner" from="HUD/PlannerController" to="Moon/MoonFinalOrbit-WinCondition" method="_on_planner_controller_exiting_planner"]
-[connection signal="ExitingPlanner" from="HUD/PlannerController" to="Spacecraft" method="_on_planner_controller_exiting_planner"]
-[connection signal="ExitingPlanner" from="HUD/PlannerController" to="PlannerControllerActual" method="_on_planner_controller_exiting_planner"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="Moon/MoonFinalOrbit-WinCondition" method="_on_planner_controller_planner_program_firing_up"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="Spacecraft" method="_on_planner_controller_planner_program_firing_up"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="HUD/PlannerController" method="_on_planner_program_firing_up"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="PlannerControllerActual" method="_on_planner_controller_planner_program_firing_up"]
+[connection signal="ExitingPlanner" from="HUD/PlannerSwitcherController" to="Moon/MoonFinalOrbit-WinCondition" method="_on_planner_controller_exiting_planner"]
+[connection signal="ExitingPlanner" from="HUD/PlannerSwitcherController" to="Spacecraft" method="_on_planner_controller_exiting_planner"]
+[connection signal="ExitingPlanner" from="HUD/PlannerSwitcherController" to="PlannerControllerActual" method="_on_planner_controller_exiting_planner"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="Moon/MoonFinalOrbit-WinCondition" method="_on_planner_controller_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="Spacecraft" method="_on_planner_controller_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="HUD/PlannerSwitcherController" method="_on_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="PlannerControllerActual" method="_on_planner_controller_planner_program_firing_up"]
 [connection signal="body_exited" from="PlayerBounds" to="Spacecraft" method="_on_player_bounds_body_exited"]

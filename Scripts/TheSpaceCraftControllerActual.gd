@@ -35,6 +35,7 @@ var ThrustTimePlanner: float = 0.0
 var RetryMainHoldTime: float = 0.0
 @export var EnginePlume: AnimatedSprite2D
 @export var EnginePlumeMarker: Marker2D
+@export var MainRestartTime: ProgressBar 
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
@@ -119,8 +120,10 @@ func _physics_process(delta: float) -> void:
 		
 	if (((Input.is_action_pressed("RetryMission") and PlannerEnabledBool == true) and CanInititatePlannerRestart == true) and CrashedBool == false): #Retoring the Planner to a Previously know "Good State" after an Oopsie
 		PlannerRestartHoldTime = PlannerRestartHoldTime + delta
-		PlannerPoints = 0
-		if (PlannerRestartHoldTime > 2.0):
+		MainRestartTime.show()
+		MainRestartTime.value = PlannerRestartHoldTime * 10
+		if (PlannerRestartHoldTime > 3.0):
+			PlannerPoints = 0
 			PlannerRestart.emit()
 			var SpacecraftPlannerExitVelocity = Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"]
 			var SpacecraftPlannerExitOrientation = Global.game_data["PlannerProgramEnter:SpacecraftOrientation"]
@@ -136,6 +139,11 @@ func _physics_process(delta: float) -> void:
 			PlannerRestartHoldTime = 0.0
 			CanInititatePlannerRestart = false
 			#Just re-used my old Exit Planner code logic with some extra stuff :)
+	else:
+		MainRestartTime.hide()
+		MainRestartTime.value = 0.0
+		PlannerRestartHoldTime = 0.0
+
 	if  (Input.is_action_just_released("RetryMission") and PlannerEnabledBool == true): #So the above logic dosen't get trapped in some sort of Obscure weird loop
 		CanInititatePlannerRestart = true
 	
@@ -173,11 +181,18 @@ func _process(delta: float) -> void:
 	
 	if (Input.is_action_pressed("RetryMission") and PlannerEnabledBool == false):
 		RetryMainHoldTime = RetryMainHoldTime + delta
+		MainRestartTime.show()
+		MainRestartTime.value = RetryMainHoldTime * 10
 		if (RetryMainHoldTime > 3.0):
 			Global.game_data.erase("Radius")
 			Global.game_data.erase("OrbitalTrails-NumberOfPoints")
 			PlannerPoints = 0
-			get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
+			get_tree().change_scene_to_file(get_tree().current_scene.scene_file_path)
+	else:
+		if (PlannerEnabledBool == false):
+			MainRestartTime.hide()
+			MainRestartTime.value = 0.0
+			RetryMainHoldTime = 0.0
 	
 	EnginePlume.global_position = EnginePlumeMarker.global_position
 	EnginePlume.global_rotation = global_rotation - deg_to_rad(180)

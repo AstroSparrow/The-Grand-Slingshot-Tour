@@ -13,6 +13,7 @@ var CrashedBool: bool = false
 @export var PlannerOpening_ExitingText: Label
 @export var PlannerOpenText: RichTextLabel
 @export var PlannerOpenAfterCrashText: Label
+var CanStartThePlannerBool: bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,7 +21,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if (Input.is_action_pressed("OpenPlanner") and PlannerOpenBool == false):
+	if (Input.is_action_pressed("OpenPlanner") and PlannerOpenBool == false and CanStartThePlannerBool == true):
 		$".".show()
 		HoldTime = HoldTime + delta
 		PlannerOpening_ExitingText.show()
@@ -89,3 +90,10 @@ func _on_planner_program_firing_up(delta: float) -> void:
 
 func _on_spacecraft_player_crashed() -> void:
 	CrashedBool = true
+
+func _on_moon_final_orbit_win_condition_cannot_start_planner() -> void:
+	CanStartThePlannerBool = false
+
+
+func _on_moon_final_orbit_win_condition_can_start_planner() -> void:
+	CanStartThePlannerBool = true

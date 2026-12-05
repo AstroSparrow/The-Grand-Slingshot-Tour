@@ -17,6 +17,8 @@ var CameraReachedPlayerBool: bool = false
 var CameraPanSpeedSlide: float = 2
 var CrashedBool: bool = false
 @export var PlayerTryingToBreakTheGameText: Label
+var ZoomIntoTheSpacecraftBool: bool = false
+@export var PlayerFollowerCamera: Camera2D
 #@export var MaxCamPanPosX: float = 400
 #@export var MaxCamPanNegX: float = -400
 #@export var MaxCamPanPosY: float = 400
@@ -85,6 +87,16 @@ func _process(delta: float) -> void:
 		ZoomX = ZoomX - (CameraZoomStep * ZoomSpeed)
 		ZoomY = ZoomY - (CameraZoomStep * ZoomSpeed)
 		zoom = Vector2(ZoomX, ZoomY)
+	
+	if (CrashedBool == false and Input.is_action_just_pressed("ZoomIntoTheSpacecraft")):
+		ZoomIntoTheSpacecraftBool = not ZoomIntoTheSpacecraftBool
+		
+	if (ZoomIntoTheSpacecraftBool == true):
+		$".".enabled = false
+		PlayerFollowerCamera.enabled = true
+	else:
+		PlayerFollowerCamera.enabled = false
+		$".".enabled = true
 	
 	#An Absolutely massive If condition for when Players wanna be Naughty!
 	if ((Input.is_action_just_pressed("Thrust") or Input.is_action_just_pressed("RotateLeft") or Input.is_action_just_pressed("RotateRight") or Input.is_action_just_pressed("CameraMoveDown") or Input.is_action_just_pressed("CameraMoveLeft") or Input.is_action_just_pressed("CameraMoveRight") or Input.is_action_just_pressed("CameraMoveUp") or Input.is_action_just_pressed("CameraZoomIn") or Input.is_action_just_pressed("CameraZoomOut") or Input.is_action_just_pressed("HomeTheCameraToThePlayer") or Input.is_action_just_pressed("ShowPathPrediction") or Input.is_action_just_pressed("SetRotationPrograde") or Input.is_action_just_pressed("SetRotationRetrograde") or Input.is_action_just_pressed("SetRotationRadialIn") or Input.is_action_just_pressed("SetRotationRadialOut")) and CrashedBool == true):

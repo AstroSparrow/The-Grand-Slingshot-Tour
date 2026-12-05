@@ -6,6 +6,10 @@ var PlayerEnteredOrbitAreaBool: bool = false
 @export var OrbitTimerText: RichTextLabel
 var TextTimerNumber: float = 0.0
 var PlannerEnabledBool: bool = false
+signal CannotStartPlanner()
+signal CanStartPlanner()
+@export var CannotStartThePlannerText: Label
+var CrashedBool: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,11 +18,15 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if (PlayerEnteredOrbitAreaBool == true and PlannerEnabledBool == false): #Code to check if the Player has Genuinely achieved the orbit or is just trying to fool the game
+	CannotStartThePlannerText.hide()
+	if (PlayerEnteredOrbitAreaBool == true and PlannerEnabledBool == false and CrashedBool == false): #Code to check if the Player has Genuinely achieved the orbit or is just trying to fool the game
 		OrbitTimer = OrbitTimer + delta
 		OrbitTimerProgressBar.show()
 		OrbitTimerText.show()
+		CannotStartThePlannerText.hide()
 		TextTimerNumber = snapped(OrbitTimer * 5, 1)
+		if (Input.is_action_pressed("OpenPlanner")):
+			CannotStartThePlannerText.show()
 		if (OrbitTimer <= 5.0):
 			OrbitTimerText.text = "Assessing Orbit... %s" % TextTimerNumber
 		elif (OrbitTimer > 5.0 and OrbitTimer <= 10.0):
@@ -37,6 +45,11 @@ func _process(delta: float) -> void:
 		OrbitTimerText.text = ""
 		OrbitTimerProgressBar.hide()
 		OrbitTimer = 0.0
+		
+	if (PlayerEnteredOrbitAreaBool == true):
+		CannotStartPlanner.emit()
+	else:
+		CanStartPlanner.emit()
 
 func _on_body_entered(body: RigidBody2D) -> void:
 	print("The Spacecraft has entered the Specified region!")
@@ -54,3 +67,7 @@ func _on_planner_controller_planner_program_firing_up(delta: float) -> void:
 
 func _on_planner_controller_exiting_planner(delta: float) -> void:
 	PlannerEnabledBool = false
+
+
+func _on_moons_surface_body_entered(body: Node2D) -> void:
+	CrashedBool = true

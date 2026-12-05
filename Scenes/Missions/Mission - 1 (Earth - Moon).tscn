@@ -2399,6 +2399,9 @@ bg_color = Color(6.6420434e-06, 0.83974683, 0.59185463, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do7bq"]
 bg_color = Color(0.56319684, 0.5550559, 0.99999756, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ovkv0"]
+bg_color = Color(1, 0.3396388, 0.30725238, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8a5io"]
 size = Vector2(19436, 19563)
 
@@ -2471,7 +2474,7 @@ shape = SubResource("CircleShape2D_usggw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=871693178]
 shape = SubResource("CircleShape2D_io2sn")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker")]
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker", "MainRestartTime")]
 z_index = 10
 position = Vector2(-183, 92)
 mass = 60.0
@@ -2486,6 +2489,7 @@ ThrustTimeText = NodePath("../HUD/RuntimeThrustTime")
 ProgradeRetrogradeText = NodePath("../HUD/Pro-Retro Text")
 EnginePlume = NodePath("Spacecraft Skin/EnginePlume")
 EnginePlumeMarker = NodePath("Spacecraft Skin/EnginePlumeMarker")
+MainRestartTime = NodePath("../HUD/MainRestartTimer")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
 z_index = 1
@@ -2525,10 +2529,14 @@ autoplay = "default"
 [node name="EnginePlumeMarker" type="Marker2D" parent="Spacecraft/Spacecraft Skin" unique_id=1143515556]
 position = Vector2(8, 128)
 
+[node name="PlayerFollower" type="Camera2D" parent="Spacecraft/Spacecraft Skin" unique_id=1696381302]
+enabled = false
+zoom = Vector2(2, 2)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1392466062 node_paths=PackedStringArray("Spacecraft", "PlayerTryingToBreakTheGameText")]
+[node name="MainCamera" type="Camera2D" parent="." unique_id=1392466062 node_paths=PackedStringArray("Spacecraft", "PlayerTryingToBreakTheGameText", "PlayerFollowerCamera")]
 top_level = true
 ignore_rotation = false
 zoom = Vector2(0.3, 0.3)
@@ -2540,6 +2548,7 @@ editor_draw_limits = true
 script = ExtResource("2_4wb3e")
 Spacecraft = NodePath("../Spacecraft")
 PlayerTryingToBreakTheGameText = NodePath("../HUD/ControlsOffText")
+PlayerFollowerCamera = NodePath("../Spacecraft/Spacecraft Skin/PlayerFollower")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1613804728]
 scale = Vector2(0.28, 0.28)
@@ -2607,7 +2616,7 @@ text = "Testing"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlannerController" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText")]
+[node name="PlannerSwitcherController" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText")]
 anchors_preset = -1
 anchor_top = 0.70500004
 anchor_right = 3.568
@@ -2761,6 +2770,16 @@ horizontal_alignment = 1
 vertical_alignment = 1
 threaded = true
 
+[node name="MainRestartTimer" type="ProgressBar" parent="HUD" unique_id=172645763]
+offset_left = 3489.2856
+offset_top = 2157.1428
+offset_right = 4050.0
+offset_bottom = 2253.5713
+theme_override_styles/fill = SubResource("StyleBoxFlat_ovkv0")
+max_value = 30.0
+rounded = true
+show_percentage = false
+
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerBounds" unique_id=2059997645]
@@ -2777,14 +2796,14 @@ script = ExtResource("18_ovkv0")
 [connection signal="PlannerPointInputTimeEnteredGlobal" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_planner_point_input_time_entered_global"]
 [connection signal="PlannerRestart" from="Spacecraft" to="Earth/Moon" method="_on_spacecraft_planner_restart"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Spacecraft/Spacecraft Skin/ProjectedPath" method="_on_spacecraft_player_crashed"]
-[connection signal="PlayerCrashed" from="Spacecraft" to="Camera2D" method="_on_spacecraft_player_crashed"]
-[connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerController" method="_on_spacecraft_player_crashed"]
+[connection signal="PlayerCrashed" from="Spacecraft" to="MainCamera" method="_on_spacecraft_player_crashed"]
+[connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerSwitcherController" method="_on_spacecraft_player_crashed"]
 [connection signal="SpacecraftRecievedInput" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_spacecraft_recieved_input"]
-[connection signal="ExitingPlanner" from="HUD/PlannerController" to="Earth/Moon" method="_on_planner_controller_exiting_planner"]
-[connection signal="ExitingPlanner" from="HUD/PlannerController" to="Spacecraft" method="_on_planner_controller_exiting_planner"]
-[connection signal="ExitingPlanner" from="HUD/PlannerController" to="PlannerControllerActual" method="_on_planner_controller_exiting_planner"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="Earth/Moon" method="_on_planner_controller_planner_program_firing_up"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="Spacecraft" method="_on_planner_controller_planner_program_firing_up"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="HUD/PlannerController" method="_on_planner_program_firing_up"]
-[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="PlannerControllerActual" method="_on_planner_controller_planner_program_firing_up"]
+[connection signal="ExitingPlanner" from="HUD/PlannerSwitcherController" to="Earth/Moon" method="_on_planner_controller_exiting_planner"]
+[connection signal="ExitingPlanner" from="HUD/PlannerSwitcherController" to="Spacecraft" method="_on_planner_controller_exiting_planner"]
+[connection signal="ExitingPlanner" from="HUD/PlannerSwitcherController" to="PlannerControllerActual" method="_on_planner_controller_exiting_planner"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="Earth/Moon" method="_on_planner_controller_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="Spacecraft" method="_on_planner_controller_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="HUD/PlannerSwitcherController" method="_on_planner_program_firing_up"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="PlannerControllerActual" method="_on_planner_controller_planner_program_firing_up"]
 [connection signal="body_exited" from="PlayerBounds" to="Spacecraft" method="_on_player_bounds_body_exited"]
