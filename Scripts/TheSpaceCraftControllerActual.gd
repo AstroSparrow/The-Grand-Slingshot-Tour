@@ -30,6 +30,8 @@ var PreviousSpacecraftPosition: Vector2
 var RadialInBool: bool = false
 var RadialOutBool: bool = false
 var VelocityVector : Vector2
+signal SpacecraftRecievedInput()
+var ThrustTimePlanner: float = 0.0
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
@@ -68,6 +70,8 @@ func _physics_process(delta: float) -> void:
 		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
 		ThrustTime = ThrustTime + delta
 		ThrustTimeRoundedOff = snapped(ThrustTime, 0.01)
+		if (PlannerEnabledBool == true):
+			ThrustTimePlanner = ThrustTimeRoundedOff
 		ThrustTimeText.show()
 		ThrustTimeText.text = "Thrusting for: " + str(ThrustTimeRoundedOff) + " Seconds" #So players could match the Planner Point Info
 	else:
@@ -100,12 +104,13 @@ func _physics_process(delta: float) -> void:
 		Global.planner_data["Planner:Point%s-Position" % PlannerPoints] = global_position
 		Global.planner_data["Planner:Point%s-Orientation" % PlannerPoints] = global_rotation_degrees
 		InputHoldTime = 0.0
+		SpacecraftRecievedInput.emit()
 		
-	if (Input.is_action_pressed("Thrust") and PlannerEnabledBool == true): #Counting how much time the Thrust is going for (In hindsight Redundant now? But nah i ain't replacing a working logic now)
-		InputHoldTime = InputHoldTime + delta
+	#if (Input.is_action_pressed("Thrust") and PlannerEnabledBool == true): #Counting how much time the Thrust is going for (In hindsight Redundant now? But nah i ain't replacing a working logic now)
+		#InputHoldTime = InputHoldTime + delta
 		
 	if (Input.is_action_just_released("Thrust") and PlannerEnabledBool == true): #Create the Planner Points please
-		Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = InputHoldTime
+		Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = ThrustTimePlanner #Using the other Thrust Time itself cause the Planner Specific one is causinf issues with the Points for some reason
 		PlannerPointInputTimeEnteredGlobal.emit()
 		
 	if (((Input.is_action_pressed("RetryMission") and PlannerEnabledBool == true) and CanInititatePlannerRestart == true) and CrashedBool == false): #Retoring the Planner to a Previously know "Good State" after an Oopsie
@@ -131,6 +136,7 @@ func _physics_process(delta: float) -> void:
 		CanInititatePlannerRestart = true
 	
 	if (PlannerEnabledBool == true): #Communicating with the Universe itself to tell it how many times the Player is trying to fire the engines in the Planner
+									 #And Apparently the cause of some of the Planner Arrow Logical Flaws?!
 		Global.game_data["CurrentPlannerPoints"] = PlannerPoints
 
 	PreviousSpacecraftPosition = CurrentSpacecraftPosition #For the Code on the Very top to Judge the VelocityVector of the Craft
