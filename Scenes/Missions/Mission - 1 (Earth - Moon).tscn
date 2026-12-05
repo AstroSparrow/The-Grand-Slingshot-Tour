@@ -2381,7 +2381,6 @@ shape = SubResource("CircleShape2D_8a5io")
 debug_color = Color(0.51348454, 0.5771992, 3.85046e-07, 0.41960785)
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Earth/Moon/MissionScene Switch Area/CollisionShape2D" unique_id=1786233196]
-visible = false
 self_modulate = Color(1, 1, 0, 0.2901961)
 position = Vector2(8.33374, 8.333015)
 scale = Vector2(2.4583359, 2.3749955)
@@ -2407,7 +2406,7 @@ shape = SubResource("CircleShape2D_usggw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=871693178]
 shape = SubResource("CircleShape2D_io2sn")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText", "ThrustTimeText", "OrbitalLine", "ProgradeRetrogradeText")]
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText")]
 position = Vector2(-183, 92)
 mass = 60.0
 gravity_scale = 0.0
@@ -2418,7 +2417,6 @@ MoonSwitchArea = NodePath("../Earth/Moon/MissionScene Switch Area")
 PlayerCrashedText = NodePath("../HUD/PlayerCrashed")
 RetryText = NodePath("../HUD/PlayerCrashed/RetryText")
 ThrustTimeText = NodePath("../HUD/RuntimeThrustTime")
-OrbitalLine = NodePath("Spacecraft Skin/OrbitalTrail")
 ProgradeRetrogradeText = NodePath("../HUD/Pro-Retro Text")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]

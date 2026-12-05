@@ -2,7 +2,6 @@ extends RigidBody2D
 @export var ThrustForce: float = 800.0
 @export var RotationForce: float = 10000.0
 var CrashedBool: bool = false
-#@export var MainHomingPosition: Vector2 = Vector2(200, 200)
 @export var TotalFuel: float = 200.0
 var RemainingFuel: float = TotalFuel
 @export var FuelConsumeRate: float = 20.0
@@ -14,8 +13,6 @@ var PlannerPoints: int = 0
 signal PlayerCrashed()
 var InputHoldTime: float = 0.0
 signal PlannerPointInputTimeEnteredGlobal()
-#@export var PlannerCrashText: Label
-#@export var PlannerCrashTextRetry: Label
 var PlannerRestartHoldTime: float = 0.0
 signal PlannerRestart()
 var CanInititatePlannerRestart: bool = true
@@ -24,19 +21,56 @@ var ThrustTime: float = 0.0
 var ThrustTimeRoundedOff: float = 0.0
 var ProgradeVector: Vector2
 var RetrogradeVector: Vector2
-@export var OrbitalLine: Line2D
-var NumberOfPointsInOrbitalTrail: int = 0
+@export var ProgradeRetrogradeText: RichTextLabel
 var ProgradeBool: bool = false
 var RetrogradeBool: bool = false
-@export var ProgradeRetrogradeText: RichTextLabel
-#var TargetAngle: float = 0.0
-#var AngleDifference: float = 0.0
-#var PlannerEnabledAndCrashBool: bool = false
-#var PlannerAddPoint: bool = false
-#var PreviousPlannerPointDoneBool: bool = true
+var CurrentSpacecraftPosition: Vector2
+var PreviousSpacecraftPosition: Vector2
+var RadialInBool: bool = false
+var RadialOutBool: bool = false
+var VelocityVector : Vector2
+
+'''
+#---------------------Variables Comment-Graveyard (Some may Arise from the Dead later, So bewar!)---------------------------
+@export var PlannerCrashText: Label
+@export var PlannerCrashTextRetry: Label
+@export var MainHomingPosition: Vector2 = Vector2(200, 200)
+var TargetAngle: float = 0.0
+var AngleDifference: float = 0.0
+var PlannerEnabledAndCrashBool: bool = false
+var PlannerAddPoint: bool = false
+var PreviousPlannerPointDoneBool: bool = true
+@export var OrbitalLine: Line2D
+var NumberOfPointsInOrbitalTrail: int = 0
+'''
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
+	CurrentSpacecraftPosition = global_position
+	VelocityVector = CurrentSpacecraftPosition - PreviousSpacecraftPosition
+	ProgradeVector = (CurrentSpacecraftPosition - PreviousSpacecraftPosition).normalized()
+	RetrogradeVector = (PreviousSpacecraftPosition - global_position).normalized()
+	if (VelocityVector.length_squared() > 0.0000001):
+		if (RadialOutBool == true):
+			ProgradeRetrogradeText.show()
+			ProgradeRetrogradeText.text = "[pulse] [color='#f7e687'] [Rotation Locked to Radial Out] [/color] [/pulse]" #Did these by Complete Accident lol, It's a bug in the Prograde vector logic, But now it's a Feature :D
+			global_rotation = Global.game_data["VectorToTheGravitySource"].angle() - deg_to_rad(90)
+		elif (RadialInBool == true):
+			ProgradeRetrogradeText.show()
+			ProgradeRetrogradeText.text = "[pulse] [color='#3ad8f7'] [Rotation Locked to Radial In] [/color] [/pulse]" #Did these by Complete Accident lol, It's a bug in the Retrograde vector logic
+			global_rotation = Global.game_data["VectorToTheGravitySource"].angle() + deg_to_rad(90)
+		elif (ProgradeBool == true):
+			ProgradeRetrogradeText.show()
+			ProgradeRetrogradeText.text = "[pulse] [color='#a7e3ad'] [Rotation Locked to Prograde] [/color] [/pulse]"
+			global_rotation = RetrogradeVector.angle() - deg_to_rad(90)
+		elif (RetrogradeBool == true):
+			ProgradeRetrogradeText.show()
+			ProgradeRetrogradeText.text = "[pulse] [color='#f70036'] [Rotation Locked to Retrograde] [/color] [/pulse]"
+			global_rotation = RetrogradeVector.angle() + deg_to_rad(90)
+		else:
+			ProgradeRetrogradeText.hide()
+			ProgradeRetrogradeText.text = ""
+	'''
 	if (Global.game_data.has("OrbitalTrails-NumberOfPoints")):
 		NumberOfPointsInOrbitalTrail = Global.game_data["OrbitalTrails-NumberOfPoints"]
 		ProgradeVector = (global_position - OrbitalLine.points[NumberOfPointsInOrbitalTrail - 1]).normalized()
@@ -60,8 +94,8 @@ func _physics_process(delta: float) -> void:
 			ProgradeRetrogradeText.text = ""
 			#TargetAngle = 0.0
 			#AngleDifference = 0.0
-		
-	if (CrashedBool == false):
+		'''
+	if (CrashedBool == false and (ProgradeBool == false and RetrogradeBool == false and RadialInBool == false and RadialOutBool == false)):
 		var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
 		apply_torque(TurningInput * RotationForce)
 	
@@ -77,10 +111,14 @@ func _physics_process(delta: float) -> void:
 		ThrustTime = 0.0
 		ThrustTimeText.hide()
 		
-	if (Input.is_action_just_pressed("SetRotationPrograde") and RetrogradeBool == false):
+	if (Input.is_action_just_pressed("SetRotationPrograde") and (RetrogradeBool == false and RadialInBool == false and RadialOutBool == false) and CrashedBool == false):
 		ProgradeBool = not ProgradeBool
-	elif (Input.is_action_just_pressed("SetRotationRetrograde") and ProgradeBool == false):
+	elif (Input.is_action_just_pressed("SetRotationRetrograde") and (ProgradeBool == false and RadialInBool == false and RadialOutBool == false) and CrashedBool == false):
 		RetrogradeBool = not RetrogradeBool
+	elif (Input.is_action_just_pressed("SetRotationRadialIn") and (ProgradeBool == false and RetrogradeBool == false and RadialOutBool == false) and CrashedBool == false):
+		RadialInBool = not RadialInBool
+	elif (Input.is_action_just_pressed("SetRotationRadialOut") and (ProgradeBool == false and RetrogradeBool == false and RadialInBool == false) and CrashedBool == false):
+		RadialOutBool = not RadialOutBool
 
 	'''
 	if (Input.is_action_pressed("ReverseThrust") and RemainingFuel > 0.0 and CrashedBool == false):
@@ -154,6 +192,7 @@ func _physics_process(delta: float) -> void:
 	if (PlannerEnabledBool == true):
 		Global.game_data["CurrentPlannerPoints"] = PlannerPoints
 
+	PreviousSpacecraftPosition = CurrentSpacecraftPosition
 	Global.game_data["RemainingFuel-Mission1"] = RemainingFuel
 	'''
 	if (Input.is_action_pressed("GoHomeNOW!")):
@@ -177,6 +216,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if (Input.is_action_just_pressed("RetryMission") and CrashedBool == true):
 		Global.game_data.erase("Radius")
+		Global.game_data.erase("OrbitalTrails-NumberOfPoints")
 		get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
 
 #Function called when the Spacecraft enters into the SOI of the Moon/Celestial Body

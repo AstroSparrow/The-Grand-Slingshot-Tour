@@ -12,6 +12,7 @@ func _physics_process(delta: float) -> void:
 			#print("Testing...")
 			Global.game_data["Radius"] = direction.length()
 			Global.game_data["PlanetUnitVector"] = direction.normalized()
+			Global.game_data["VectorToTheGravitySource"] = direction
 			#print("Area2D Says: ", position)
 			#print("Gravity Says Radius = ", direction.length())
 			#print("Gravity Says Gravity = ", Global.game_data["GravityParam"])

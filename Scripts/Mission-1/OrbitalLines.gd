@@ -25,5 +25,5 @@ func _process(delta: float):
 	add_point(to_local(get_parent().global_position))
 	if (points.size() > 4000):
 		remove_point(0)
-	Global.game_data["OrbitalTrails-NumberOfPoints"] = points.size()
+	#Global.game_data["OrbitalTrails-NumberOfPoints"] = points.size()
 	#PreviousPos = CurrentPos

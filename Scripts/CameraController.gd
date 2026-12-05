@@ -86,7 +86,8 @@ func _process(delta: float) -> void:
 		ZoomY = ZoomY - (CameraZoomStep * ZoomSpeed)
 		zoom = Vector2(ZoomX, ZoomY)
 	
-	if ((Input.is_action_just_pressed("Thrust") or Input.is_action_just_pressed("RotateLeft") or Input.is_action_just_pressed("RotateRight") or Input.is_action_just_pressed("CameraMoveDown") or Input.is_action_just_pressed("CameraMoveLeft") or Input.is_action_just_pressed("CameraMoveRight") or Input.is_action_just_pressed("CameraMoveUp") or Input.is_action_just_pressed("CameraZoomIn") or Input.is_action_just_pressed("CameraZoomOut") or Input.is_action_just_pressed("HomeTheCameraToThePlayer") or Input.is_action_just_pressed("ShowPathPrediction")) and CrashedBool == true):
+	#An Absolutely massive If condition for when Players wanna be Naughty!
+	if ((Input.is_action_just_pressed("Thrust") or Input.is_action_just_pressed("RotateLeft") or Input.is_action_just_pressed("RotateRight") or Input.is_action_just_pressed("CameraMoveDown") or Input.is_action_just_pressed("CameraMoveLeft") or Input.is_action_just_pressed("CameraMoveRight") or Input.is_action_just_pressed("CameraMoveUp") or Input.is_action_just_pressed("CameraZoomIn") or Input.is_action_just_pressed("CameraZoomOut") or Input.is_action_just_pressed("HomeTheCameraToThePlayer") or Input.is_action_just_pressed("ShowPathPrediction") or Input.is_action_just_pressed("SetRotationPrograde") or Input.is_action_just_pressed("SetRotationRetrograde") or Input.is_action_just_pressed("SetRotationRadialIn") or Input.is_action_just_pressed("SetRotationRadialOut")) and CrashedBool == true):
 		Global.game_data["PlayerTryingToBreakTheGame"] = Global.game_data["PlayerTryingToBreakTheGame"] + 1
 		PlayerTryingToBreakTheGameText.show()
 		
