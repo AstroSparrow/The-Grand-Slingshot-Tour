@@ -1,6 +1,6 @@
 Add Time Acceleration/Slow Motion to the Game [x]
 Add a Trajectory Planner kinda thing which can help Players Plan out where they should take action to Reach the Goal [x!!!!]
-Fix Bugs related to the Trajectory Planner: Make the Arrows/Points face the Player's Direction [x], The Arrows should persist until another planner mode is engaged, Add a restart button so you can retry the Planner Window without turning it off [x], The Moon should also revert back after the Planner mode for Mission 1 [x], You cannot fail/crash in Planner mode [x]
+Fix Bugs related to the Trajectory Planner [x] : Make the Arrows/Points face the Player's Direction [x], The Arrows should persist until another planner mode is engaged [x!!], Add a restart button so you can retry the Planner Window without turning it off [x], The Moon should also revert back after the Planner mode for Mission 1 [x], You cannot fail/crash in Planner mode [x]
 The Player Spacecraft should have a Consistent Speed/Location(Point of Entry) when moving to a Different Celestial Body ("Speedy Thing Goes in, Speedy Thing comes out" kinda thing) [x]
 Add Hand-Drawn Animations to the Game to explain Concepts/How to do stuff (Tutorial/Educational kinda thing)
 Balance out the Variables in the Missions to make them Easy/Difficult as per the Mission Requirement

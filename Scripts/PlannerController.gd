@@ -19,8 +19,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if (PlannerActiveBool == true and ClearPoints == true): #OH MY GOD?! IT WORKS?! I now just need to make it so that it does that when another planner if spun up
 		for i in range(1, PlannerPoints + 1, 1):
-			if (len(PlannerPointsDict) > 1):
-				print(i, " cleared")
+			if (len(PlannerPointsDict) > 1): #Clearing/Removing the pld Planner Nodes after a new planner has been started
 				PlannerPointsDict["PlannerPointNode%s" % i].queue_free()
 				PlannerPointsDict["PlannerPointNodeText%s" % i].queue_free()
 		PlannerPointsDict.clear()
@@ -28,22 +27,18 @@ func _process(delta: float) -> void:
 		Global.game_data["CurrentPlannerPoints"] = PlannerPoints
 		ClearPoints = false
 
-	PlannerPoints = Global.game_data["CurrentPlannerPoints"]
+	PlannerPoints = Global.game_data["CurrentPlannerPoints"] #Fetching the Points from the Global Dict, Sourced by TheSpacecraftController
 	
 	if (PlannerActiveBool == true and SpacecraftRecievedInputBool == true): #Logic to make the Planner Points to inform the Player when they Fired and in Which Direction and For how Long in the Planner to reach their Desired Goal
 		for i in range(1, PlannerPoints + 1, 1):
 			var PlannerPointPosition = Global.planner_data["Planner:Point%s-Position" % i]
 			var PlannerPointOrientation = Global.planner_data["Planner:Point%s-Orientation" % i] - 90 #This is a big brain move by me cause the Arrow.png is Rotated -90 in the Image, So i am Rotating it +90 to make it follow the Crafts Global Rotation exactly and not Perpendicular to it! (And i did this before i noticed the bug too, From the get go!)
 			#print("Making the Planner Points", i)													  #Apparently not that much of a Big brain move lol, I did +90 before and it offset the Arrows to a difference of 180 between the Spacecraft and the Arrow lol
-			if (PlannerInputHoldTimeRecieveBool == true and i > PreviousPoint):
-				print("Position for Point %s: " % i, Global.planner_data["Planner:Point%s-Position" % i])
-				print("Orientation for Point %s: " % i , Global.planner_data["Planner:Point%s-Position" % i])
-				print("Previous Point: ", PreviousPoint)
-				print(i)
+			if (PlannerInputHoldTimeRecieveBool == true and i > PreviousPoint): #Some code to not let the next Logic run before the ThrustTime is recieved by Global + A security variable stopping the loop from "Overloading the CPU"
 				#print("Creating the Sprite2D!")
 				var PlannerPointThrustTime = Global.planner_data["Planner:Point%s-ThrustTime" % i]
-				var PlannerPointThrustTimeRoundedOff = snapped(PlannerPointThrustTime, 0.01)
-				PlannerPointsDict["PlannerPointNode" + str(i)] = Sprite2D.new()
+				var PlannerPointThrustTimeRoundedOff = snapped(PlannerPointThrustTime, 0.01) #Rounding off the Thrust time to 2 Decimal Places. I don't think the Player can achieve the Accuracy that the Non-Roundedoff time will show lol
+				PlannerPointsDict["PlannerPointNode" + str(i)] = Sprite2D.new() #Adding the new Sprites and Text Labels for the Planner nodes to the Scene tree with this Massive Code Block
 				PlannerPointsDict["PlannerPointNode%s" % i].texture = preload("res://Assets/Images/Arrow.png")
 				PlannerPointsDict["PlannerPointNode%s" % i].set_global_position(PlannerPointPosition)
 				PlannerPointsDict["PlannerPointNode%s" % i].set_global_rotation_degrees(PlannerPointOrientation)
@@ -64,7 +59,6 @@ func _process(delta: float) -> void:
 				PlannerInputHoldTimeRecieveBool = false
 				ClearPoints = false
 				CurrentPointsCreated = CurrentPointsCreated + 1
-				print("Current Points Created: ", CurrentPointsCreated)
 
 func _on_planner_controller_planner_program_firing_up(delta: float) -> void:
 	PlannerActiveBool = true

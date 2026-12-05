@@ -106,9 +106,6 @@ func _physics_process(delta: float) -> void:
 		InputHoldTime = 0.0
 		SpacecraftRecievedInput.emit()
 		
-	#if (Input.is_action_pressed("Thrust") and PlannerEnabledBool == true): #Counting how much time the Thrust is going for (In hindsight Redundant now? But nah i ain't replacing a working logic now)
-		#InputHoldTime = InputHoldTime + delta
-		
 	if (Input.is_action_just_released("Thrust") and PlannerEnabledBool == true): #Create the Planner Points please
 		Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = ThrustTimePlanner #Using the other Thrust Time itself cause the Planner Specific one is causinf issues with the Points for some reason
 		PlannerPointInputTimeEnteredGlobal.emit()
@@ -300,5 +297,11 @@ if (Input.is_action_pressed("GoHomeNOW!")):
 	#print("Spacecraft Absolue Velocity = ", linear_velocity)
 	#if (Global.game_data.has("Radius")):
 		#print("Distance from Planet = ", Global.game_data["Radius"])
+		
+		
 
+#The old Timer Logic for the Thrust Time. Rest in peace mate! You served us well! :D
+if (Input.is_action_pressed("Thrust") and PlannerEnabledBool == true): #Counting how much time the Thrust is going for (In hindsight Redundant now? But nah i ain't replacing a working logic now)
+		InputHoldTime = InputHoldTime + delta
+		
 '''
