@@ -32,6 +32,9 @@ var RadialOutBool: bool = false
 var VelocityVector : Vector2
 signal SpacecraftRecievedInput()
 var ThrustTimePlanner: float = 0.0
+var RetryMainHoldTime: float = 0.0
+@export var EnginePlume: AnimatedSprite2D
+@export var EnginePlumeMarker: Marker2D
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
@@ -67,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	if (Input.is_action_pressed("Thrust") and RemainingFuel > 0.0 and CrashedBool == false): #The Main Engine going WROOMM!
 		var Thrust = Vector2.UP.rotated(global_rotation)
 		apply_central_force(Thrust * ThrustForce)
+		EnginePlume.show()
 		RemainingFuel = RemainingFuel - FuelConsumeRate * delta
 		ThrustTime = ThrustTime + delta
 		ThrustTimeRoundedOff = snapped(ThrustTime, 0.01)
@@ -77,6 +81,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		ThrustTime = 0.0
 		ThrustTimeText.hide()
+		EnginePlume.hide()
 		
 	#Self Explanatory Code block
 	if (Input.is_action_just_pressed("SetRotationPrograde") and (RetrogradeBool == false and RadialInBool == false and RadialOutBool == false) and CrashedBool == false):
@@ -101,12 +106,14 @@ func _physics_process(delta: float) -> void:
 		
 	if (Input.is_action_just_pressed("Thrust") and PlannerEnabledBool == true): #Planner mode "Planning"
 		PlannerPoints = PlannerPoints + 1
+		EnginePlume.show()
 		Global.planner_data["Planner:Point%s-Position" % PlannerPoints] = global_position
 		Global.planner_data["Planner:Point%s-Orientation" % PlannerPoints] = global_rotation_degrees
 		InputHoldTime = 0.0
 		SpacecraftRecievedInput.emit()
 		
 	if (Input.is_action_just_released("Thrust") and PlannerEnabledBool == true): #Create the Planner Points please
+		EnginePlume.hide()
 		Global.planner_data["Planner:Point%s-ThrustTime" % PlannerPoints] = ThrustTimePlanner #Using the other Thrust Time itself cause the Planner Specific one is causinf issues with the Points for some reason
 		PlannerPointInputTimeEnteredGlobal.emit()
 		
@@ -163,6 +170,17 @@ func _process(delta: float) -> void:
 		Global.game_data.erase("OrbitalTrails-NumberOfPoints")
 		PlannerPoints = 0
 		get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
+	
+	if (Input.is_action_pressed("RetryMission") and PlannerEnabledBool == false):
+		RetryMainHoldTime = RetryMainHoldTime + delta
+		if (RetryMainHoldTime > 3.0):
+			Global.game_data.erase("Radius")
+			Global.game_data.erase("OrbitalTrails-NumberOfPoints")
+			PlannerPoints = 0
+			get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
+	
+	EnginePlume.global_position = EnginePlumeMarker.global_position
+	EnginePlume.global_rotation = global_rotation - deg_to_rad(180)
 
 #Function called when the Spacecraft enters into the SOI of the Moon/Celestial Body
 func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void: #To change the Active Scene to the Moon's Scene and have the Spacecraft preserve it's Physical Parameters

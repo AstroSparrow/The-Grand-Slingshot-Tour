@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="7_o8vlf"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/GravityController.gd" id="8_jwyjq"]
 [ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/TheSpaceCraftControllerActual.gd" id="9_rprld"]
+[ext_resource type="Texture2D" uid="uid://ba23mdb4cdhp8" path="res://Assets/Images/Group 4 - 4.png" id="10_6tslk"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="10_c6w81"]
 [ext_resource type="Script" uid="uid://dxbee8wstfg3p" path="res://Scripts/ProjectedPath.gd" id="11_3ocsr"]
 [ext_resource type="Script" uid="uid://cvln1r7nxl6fv" path="res://Scripts/CameraController.gd" id="12_ssivv"]
@@ -1468,6 +1469,70 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_8ojno"]
 colors = PackedColorArray(0, 0.79607844, 0.9137255, 0.78431374, 1, 1, 1, 0.16078432)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8d337"]
+atlas = ExtResource("10_6tslk")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inl0a"]
+atlas = ExtResource("10_6tslk")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yp66o"]
+atlas = ExtResource("10_6tslk")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntd5j"]
+atlas = ExtResource("10_6tslk")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrai7"]
+atlas = ExtResource("10_6tslk")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_soma8"]
+atlas = ExtResource("10_6tslk")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1mk6"]
+atlas = ExtResource("10_6tslk")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r8xi"]
+atlas = ExtResource("10_6tslk")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4jv1u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8d337")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inl0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yp66o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntd5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrai7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_soma8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1mk6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r8xi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 60.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_do7bq"]
 size = Vector2(16, 16)
 
@@ -1534,7 +1599,7 @@ position = Vector2(2.2726707, 2.2727623)
 scale = Vector2(3.6931818, 3.6931818)
 sprite_frames = SubResource("SpriteFrames_do7bq")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText")]
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker")]
 z_index = 10
 position = Vector2(-183, 92)
 mass = 60.0
@@ -1546,6 +1611,8 @@ PlayerCrashedText = NodePath("../HUD/PlayerCrashed")
 RetryText = NodePath("../HUD/PlayerCrashed/RetryText")
 ThrustTimeText = NodePath("../HUD/RuntimeThrustTime")
 ProgradeRetrogradeText = NodePath("../HUD/Pro-Retro Text")
+EnginePlume = NodePath("Spacecraft Skin/EnginePlume")
+EnginePlumeMarker = NodePath("Spacecraft Skin/EnginePlumeMarker")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
 z_index = 1
@@ -1573,6 +1640,17 @@ script = ExtResource("11_3ocsr")
 BodyToBeProjected = NodePath("../..")
 GravityMainSource = NodePath("../../../Moon/Gravity")
 PredictionSteps = 400.0
+
+[node name="EnginePlume" type="AnimatedSprite2D" parent="Spacecraft/Spacecraft Skin" unique_id=2025955572]
+show_behind_parent = true
+position = Vector2(8, 128)
+rotation = 3.1415927
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_4jv1u")
+autoplay = "default"
+
+[node name="EnginePlumeMarker" type="Marker2D" parent="Spacecraft/Spacecraft Skin" unique_id=1080265307]
+position = Vector2(8, 128)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")
