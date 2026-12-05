@@ -136,6 +136,17 @@ func _physics_process(delta: float) -> void:
 									 #And Apparently the cause of some of the Planner Arrow Logical Flaws?!
 		Global.game_data["CurrentPlannerPoints"] = PlannerPoints
 
+	if (Input.is_action_just_pressed("DebugEnterMoon'sSOI")):
+		var AreaEnterDirection: Vector2 = Vector2(2,2)
+		var MoonEnterOrientation: float = deg_to_rad(90)
+		var MoonEnterVelocity: Vector2 = linear_velocity
+		var MoonEnterAngularVelocity: float = angular_velocity
+		Global.game_data["Mission1:MoonEnterDirection"] = AreaEnterDirection
+		Global.game_data["Mission1:MoonEnterVelocity"] = MoonEnterVelocity
+		Global.game_data["Mission1:MoonEnterOrientation"] = MoonEnterOrientation
+		Global.game_data["Mission1:MoonEnterAngular"] = MoonEnterAngularVelocity
+		get_tree().change_scene_to_file("res://Scenes/Missions/Transition Scene.tscn")
+
 	PreviousSpacecraftPosition = CurrentSpacecraftPosition #For the Code on the Very top to Judge the VelocityVector of the Craft
 	Global.game_data["RemainingFuel-Mission1"] = RemainingFuel #Real Spacecrafts have limited fuel right?
 

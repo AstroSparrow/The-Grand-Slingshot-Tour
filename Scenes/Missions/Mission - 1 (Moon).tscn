@@ -1507,9 +1507,6 @@ script = ExtResource("5_qsj5c")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Moon/MoonFinalOrbit-WinCondition" unique_id=268948471]
 shape = SubResource("CircleShape2D_8a5io")
 
-[node name="Timer" type="Timer" parent="Moon/MoonFinalOrbit-WinCondition/CollisionShape2D" unique_id=798071690]
-one_shot = true
-
 [node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText")]
 z_index = 10
 position = Vector2(-183, 92)
@@ -1796,11 +1793,13 @@ shape = SubResource("RectangleShape2D_8a5io")
 [node name="PlannerControllerActual" type="Node2D" parent="." unique_id=1094378512]
 script = ExtResource("18_4yn07")
 
-[node name="Player-SceneController" type="Node2D" parent="." unique_id=1803390852 node_paths=PackedStringArray("PlayerSpacecraft")]
+[node name="Player-SceneController" type="Node2D" parent="." unique_id=1803390852 node_paths=PackedStringArray("PlayerSpacecraft", "PlayerOrbitalTrail")]
 script = ExtResource("18_6tslk")
 PlayerSpacecraft = NodePath("../Spacecraft")
+PlayerOrbitalTrail = NodePath("../Spacecraft/Spacecraft Skin/OrbitalTrail")
 
 [connection signal="body_entered" from="Moon/Moon\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]
+[connection signal="body_entered" from="Moon/MoonFinalOrbit-WinCondition" to="Moon/MoonFinalOrbit-WinCondition" method="_on_body_entered"]
 [connection signal="PlannerPointInputTimeEnteredGlobal" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_planner_point_input_time_entered_global"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Spacecraft/Spacecraft Skin/ProjectedPath" method="_on_spacecraft_player_crashed"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Camera2D" method="_on_spacecraft_player_crashed"]
