@@ -1,5 +1,11 @@
 extends Area2D
 
+var OrbitTimer: float = 0.0
+var PlayerEnteredOrbitAreaBool: bool = false
+@export var OrbitTimerProgressBar: ProgressBar
+@export var OrbitTimerText: RichTextLabel
+var TextTimerNumber: float = 0.0
+var PlannerEnabledBool: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,8 +14,43 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
-
+	if (PlayerEnteredOrbitAreaBool == true and PlannerEnabledBool == false): #Code to check if the Player has Genuinely achieved the orbit or is just trying to fool the game
+		OrbitTimer = OrbitTimer + delta
+		OrbitTimerProgressBar.show()
+		OrbitTimerText.show()
+		TextTimerNumber = snapped(OrbitTimer * 5, 1)
+		if (OrbitTimer <= 5.0):
+			OrbitTimerText.text = "Assessing Orbit... %s" % TextTimerNumber
+		elif (OrbitTimer > 5.0 and OrbitTimer <= 10.0):
+			OrbitTimerText.text = "[wave amp=20 connected=0] Assessing Orbit... %s [/wave]" % TextTimerNumber
+		elif (OrbitTimer > 10.0 and OrbitTimer <= 15.0):
+			OrbitTimerText.text = "[wave amp=30 connected=0] [rainbow val=0.8 freq=0.02 speed=20] Assessing Orbit... %s [/rainbow][/wave]" % TextTimerNumber
+		elif (OrbitTimer > 15.0 and OrbitTimer < 20.0):
+			OrbitTimerText.text = "[wave amp=40 connected=0] [rainbow val=1.0 freq=0.04 speed=20] Assessing Orbit... %s [/rainbow][/wave]" % TextTimerNumber
+		elif (OrbitTimer > 19.9):
+			OrbitTimerText.text = "[wave amp=40 connected=0] [rainbow val=1.0 freq=0.04 speed=20] Assessing Orbit... 100%! [/rainbow][/wave]"
+		OrbitTimerProgressBar.value = OrbitTimer * 10
+		if (OrbitTimer > 21.0): #The Actual Win Condition!
+			get_tree().change_scene_to_file("res://Scenes/WinScreen.tscn")
+	else:
+		OrbitTimerText.hide()
+		OrbitTimerText.text = ""
+		OrbitTimerProgressBar.hide()
+		OrbitTimer = 0.0
 
 func _on_body_entered(body: RigidBody2D) -> void:
 	print("The Spacecraft has entered the Specified region!")
+	PlayerEnteredOrbitAreaBool = true
+
+
+func _on_body_exited(body: Node2D) -> void:
+	print("The Player has exited the Specified Region!")
+	PlayerEnteredOrbitAreaBool = false
+	
+	
+func _on_planner_controller_planner_program_firing_up(delta: float) -> void:
+	PlannerEnabledBool = true
+
+
+func _on_planner_controller_exiting_planner(delta: float) -> void:
+	PlannerEnabledBool = false

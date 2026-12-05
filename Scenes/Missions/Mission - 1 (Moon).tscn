@@ -1438,6 +1438,21 @@ radius = 202.27272
 [sub_resource type="CircleShape2D" id="CircleShape2D_8a5io"]
 radius = 736.41974
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_188is"]
+atlas = ExtResource("6_xwwe2")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_do7bq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_188is")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="Curve" id="Curve_4wb3e"]
 _data = [Vector2(0, 0.4044944), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -1462,6 +1477,9 @@ bg_color = Color(6.6420434e-06, 0.83974683, 0.59185463, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do7bq"]
 bg_color = Color(0.56319684, 0.5550559, 0.99999756, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8a5io"]
+bg_color = Color(9.62615e-07, 0.8977455, 0.49973452, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8a5io"]
 size = Vector2(19436, 19563)
 
@@ -1479,6 +1497,7 @@ scale = Vector2(0.44, 0.44)
 constant_angular_velocity = 6.981317e-05
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Moon" unique_id=72213]
+z_index = 1
 sprite_frames = SubResource("SpriteFrames_wc3oa")
 autoplay = "default"
 
@@ -1501,11 +1520,19 @@ shape = SubResource("CircleShape2D_usggw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Moon" unique_id=871693178]
 shape = SubResource("CircleShape2D_io2sn")
 
-[node name="MoonFinalOrbit-WinCondition" type="Area2D" parent="Moon" unique_id=131007017]
+[node name="MoonFinalOrbit-WinCondition" type="Area2D" parent="Moon" unique_id=131007017 node_paths=PackedStringArray("OrbitTimerProgressBar", "OrbitTimerText")]
 script = ExtResource("5_qsj5c")
+OrbitTimerProgressBar = NodePath("../../HUD/MoonOrbitTimer")
+OrbitTimerText = NodePath("../../HUD/MoonOrbitTimer/WinConditionText")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Moon/MoonFinalOrbit-WinCondition" unique_id=268948471]
 shape = SubResource("CircleShape2D_8a5io")
+
+[node name="VisibleOrbitArea" type="AnimatedSprite2D" parent="Moon/MoonFinalOrbit-WinCondition" unique_id=42292136]
+modulate = Color(1, 1, 0, 0.23529412)
+position = Vector2(2.2726707, 2.2727623)
+scale = Vector2(3.6931818, 3.6931818)
+sprite_frames = SubResource("SpriteFrames_do7bq")
 
 [node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText")]
 z_index = 10
@@ -1783,6 +1810,33 @@ horizontal_alignment = 1
 vertical_alignment = 1
 threaded = true
 
+[node name="MoonOrbitTimer" type="ProgressBar" parent="HUD" unique_id=487157030]
+offset_left = 1182.1428
+offset_top = 442.85715
+offset_right = 2910.714
+offset_bottom = 625.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_8a5io")
+max_value = 200.0
+rounded = true
+fill_mode = 3
+show_percentage = false
+
+[node name="WinConditionText" type="RichTextLabel" parent="HUD/MoonOrbitTimer" unique_id=116019480]
+layout_mode = 0
+offset_left = -1178.5714
+offset_top = 178.57143
+offset_right = 2953.5713
+offset_bottom = 503.57135
+accessibility_name = "WinConditionText"
+accessibility_description = "The Text which tells players that their Win Condition is being Assessed"
+theme_override_fonts/normal_font = ExtResource("13_lpovl")
+theme_override_font_sizes/normal_font_size = 120
+bbcode_enabled = true
+text = "Testing Win Condition Text"
+horizontal_alignment = 1
+vertical_alignment = 1
+threaded = true
+
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerBounds" unique_id=2059997645]
@@ -1800,13 +1854,16 @@ PlayerOrbitalTrail = NodePath("../Spacecraft/Spacecraft Skin/OrbitalTrail")
 
 [connection signal="body_entered" from="Moon/Moon\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]
 [connection signal="body_entered" from="Moon/MoonFinalOrbit-WinCondition" to="Moon/MoonFinalOrbit-WinCondition" method="_on_body_entered"]
+[connection signal="body_exited" from="Moon/MoonFinalOrbit-WinCondition" to="Moon/MoonFinalOrbit-WinCondition" method="_on_body_exited"]
 [connection signal="PlannerPointInputTimeEnteredGlobal" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_planner_point_input_time_entered_global"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Spacecraft/Spacecraft Skin/ProjectedPath" method="_on_spacecraft_player_crashed"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Camera2D" method="_on_spacecraft_player_crashed"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerController" method="_on_spacecraft_player_crashed"]
 [connection signal="SpacecraftRecievedInput" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_spacecraft_recieved_input"]
+[connection signal="ExitingPlanner" from="HUD/PlannerController" to="Moon/MoonFinalOrbit-WinCondition" method="_on_planner_controller_exiting_planner"]
 [connection signal="ExitingPlanner" from="HUD/PlannerController" to="Spacecraft" method="_on_planner_controller_exiting_planner"]
 [connection signal="ExitingPlanner" from="HUD/PlannerController" to="PlannerControllerActual" method="_on_planner_controller_exiting_planner"]
+[connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="Moon/MoonFinalOrbit-WinCondition" method="_on_planner_controller_planner_program_firing_up"]
 [connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="Spacecraft" method="_on_planner_controller_planner_program_firing_up"]
 [connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="HUD/PlannerController" method="_on_planner_program_firing_up"]
 [connection signal="PlannerProgramFiringUp" from="HUD/PlannerController" to="PlannerControllerActual" method="_on_planner_controller_planner_program_firing_up"]

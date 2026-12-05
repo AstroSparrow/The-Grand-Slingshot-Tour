@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bxrdhl02yxv65"]
+
+[ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="1_68w7f"]
+[ext_resource type="Script" uid="uid://boe2vgcqe8dyy" path="res://Scripts/WinController.gd" id="1_d8xbi"]
+
+[sub_resource type="Gradient" id="Gradient_4tkyq"]
+colors = PackedColorArray(0, 0, 0, 1, 0.0035191667, 0.0035191681, 0.0035191672, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8a5io"]
+gradient = SubResource("Gradient_4tkyq")
+use_hdr = true
+
+[node name="WinScreen" type="Control" unique_id=918094332 node_paths=PackedStringArray("VictoryText")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d8xbi")
+VictoryText = NodePath("VictoryText")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=678189531]
+z_index = -1
+position = Vector2(567, 313)
+scale = Vector2(9.816406, 1960.5)
+texture = SubResource("GradientTexture1D_8a5io")
+
+[node name="VictoryText" type="RichTextLabel" parent="." unique_id=8203000]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 1154.0
+offset_bottom = 646.0
+accessibility_name = "WinningText"
+accessibility_description = "The Text to show in the Final Scene of the game where the player has Beaten all the missions up till now!"
+theme_override_fonts/normal_font = ExtResource("1_68w7f")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[wave connected=0] [color=lightblue] Hello there Player! [/color] [/wave]
+
+[color=orange] You have Successfully Completed all of the currently Availible Missions in the game [/color]
+
+I am still actively Developing the Game and it's Story
+So, It won't be long before you get to play some more :)
+
+
+[color=lightgreen] Thanks a lot for Playing! [/color]
+[rainbow freq=0.2] Cya soon! :D [/rainbow]"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 161
+threaded = true
