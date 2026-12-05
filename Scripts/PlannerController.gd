@@ -59,6 +59,7 @@ func _process(delta: float) -> void:
 				PlannerInputHoldTimeRecieveBool = false
 				ClearPoints = false
 				CurrentPointsCreated = CurrentPointsCreated + 1
+				
 
 func _on_planner_controller_planner_program_firing_up(delta: float) -> void:
 	PlannerActiveBool = true

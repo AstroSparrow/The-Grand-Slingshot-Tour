@@ -2795,6 +2795,7 @@ script = ExtResource("18_ovkv0")
 [connection signal="body_entered" from="Earth/Planet\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]
 [connection signal="PlannerPointInputTimeEnteredGlobal" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_planner_point_input_time_entered_global"]
 [connection signal="PlannerRestart" from="Spacecraft" to="Earth/Moon" method="_on_spacecraft_planner_restart"]
+[connection signal="PlannerRestart" from="Spacecraft" to="PlannerControllerActual" method="_on_spacecraft_planner_restart"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="Spacecraft/Spacecraft Skin/ProjectedPath" method="_on_spacecraft_player_crashed"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="MainCamera" method="_on_spacecraft_player_crashed"]
 [connection signal="PlayerCrashed" from="Spacecraft" to="HUD/PlannerSwitcherController" method="_on_spacecraft_player_crashed"]

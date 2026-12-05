@@ -69,5 +69,5 @@ func _on_planner_controller_exiting_planner(delta: float) -> void:
 	PlannerEnabledBool = false
 
 
-func _on_moons_surface_body_entered(body: Node2D) -> void:
+func _on_moons_surface_body_entered(body: RigidBody2D) -> void: #Seriously?! The 'body' tag was Mentioning a Node2D and not a Rigidbody2D, So it was always saying crashing and thus not using the Win logic........ How did it even get changed anyways? Oof man lmao
 	CrashedBool = true

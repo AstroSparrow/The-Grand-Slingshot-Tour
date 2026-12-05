@@ -3,7 +3,7 @@ extends RigidBody2D
 @export var ThrustForce: float = 800.0
 @export var RotationForce: float = 10000.0
 var CrashedBool: bool = false
-@export var TotalFuel: float = 200.0
+@export var TotalFuel: float = 400.0
 var RemainingFuel: float = TotalFuel
 @export var FuelConsumeRate: float = 20.0
 @export var MoonSwitchArea: Area2D
@@ -129,12 +129,12 @@ func _physics_process(delta: float) -> void:
 			var SpacecraftPlannerExitOrientation = Global.game_data["PlannerProgramEnter:SpacecraftOrientation"]
 			var SpacecraftPlannerExitAngularVelocity = Global.game_data["PlannerProgramEnter:SpacecraftAngularVelocity"]
 			var SpacecraftPlannerExitPosition = Global.game_data["PlannerProgramEnter:SpacecraftPosition"]
-			var SpacecraftPlanneExitRemainingFuel = Global.game_data["PlannerProgramEnter:SpacecraftRemainingFuel"]
+			var SpacecraftPlannerExitRemainingFuel = Global.game_data["PlannerProgramEnter:SpacecraftRemainingFuel"]
 	
 			linear_velocity = SpacecraftPlannerExitVelocity
 			global_rotation = SpacecraftPlannerExitOrientation
 			angular_velocity = SpacecraftPlannerExitAngularVelocity
-			RemainingFuel = SpacecraftPlanneExitRemainingFuel
+			RemainingFuel = SpacecraftPlannerExitRemainingFuel
 			global_position = SpacecraftPlannerExitPosition
 			PlannerRestartHoldTime = 0.0
 			CanInititatePlannerRestart = false
@@ -170,6 +170,8 @@ func _ready() -> void:
 	RetryText.hide()
 	PlayerCrashedText.hide()
 	CrashedBool = false #Self-Explanatory name
+	if (Global.game_data.has("RemainingFuel")):
+		RemainingFuel = Global.game_data["RemainingFuel"]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
