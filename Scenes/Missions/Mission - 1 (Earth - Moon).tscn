@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="3_l1r18"]
 [ext_resource type="Script" uid="uid://dqlsv1juo505t" path="res://Scripts/InitialEarth-SpacecraftOrbitController.gd" id="3_rw50r"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_edqk5"]
-[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/SpaceCraftControllerActual.gd" id="7_8m3jt"]
+[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/TheSpaceCraftControllerActual.gd" id="7_8m3jt"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/GravityController.gd" id="7_8ojno"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="8_8ojno"]
 [ext_resource type="Script" uid="uid://dxbee8wstfg3p" path="res://Scripts/ProjectedPath.gd" id="10_4wb3e"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://clm0mgt63yc4y"]
 
-[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/SpaceCraftControllerActual.gd" id="1_eplni"]
+[ext_resource type="Script" uid="uid://cmjguxdigub2k" path="res://Scripts/TheSpaceCraftControllerActual.gd" id="1_eplni"]
 [ext_resource type="Texture2D" uid="uid://p1itnqbf4kiu" path="res://icon.svg" id="2_crrsd"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="3_crrsd"]
 
