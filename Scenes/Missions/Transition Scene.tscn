@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://i1crtrn4ckdv" path="res://Scripts/Mission-1/MoonRails(Loading).gd" id="3_j4vjt"]
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="4_bmvj7"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_clnsu"]
-[ext_resource type="FontFile" uid="uid://qlcg7f0n74vt" path="res://Assets/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf" id="6_j4vjt"]
+[ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="7_w3w1s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("2_ummh8")
@@ -2272,10 +2272,6 @@ point_count = 2
 offsets = PackedFloat32Array(0, 0.99415207)
 colors = PackedColorArray(2.30065e-05, 0.8636952, 0.38275415, 0.3137255, 1, 0.44246882, 0.45828766, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_do7bq"]
-font = ExtResource("6_j4vjt")
-font_size = 82
-
 [node name="Mission1(earthMoon)" type="Node2D" unique_id=1023475789]
 script = ExtResource("1_w3w1s")
 
@@ -2290,7 +2286,6 @@ scale = Vector2(0.12, 0.12)
 
 [node name="Camera2D" type="Camera2D" parent="Earth" unique_id=1392466062]
 top_level = true
-zoom = Vector2(0.9, 0.9)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=72213]
 sprite_frames = SubResource("SpriteFrames_x1bbb")
@@ -2313,11 +2308,25 @@ width_curve = SubResource("Curve_fabb3")
 gradient = SubResource("Gradient_fabb3")
 script = ExtResource("5_clnsu")
 
-[node name="Label" type="Label" parent="." unique_id=2083571203]
-offset_left = -180.0
-offset_top = -197.0
-offset_right = 181.0
-offset_bottom = -61.0
-text = "Loading..."
-label_settings = SubResource("LabelSettings_do7bq")
+[node name="LoadingText" type="RichTextLabel" parent="." unique_id=1666046192]
+offset_left = -133.0
+offset_top = -149.0
+offset_right = 135.0
+offset_bottom = -59.0
+accessibility_name = "LoadingText"
+accessibility_description = "Self-Explanatory tbh lol. But yeah text for keeping the Player informed that.. Nothing is happening lol. I just wanted this cool Loading Screen instead of having it Switch Directly to the Moon yk! :D"
+theme_override_fonts/normal_font = ExtResource("7_w3w1s")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[rainbow freq=0.12, speed=6] [wave amp=40 connected=0] Loading... [/wave] [/rainbow]"
 horizontal_alignment = 1
+vertical_alignment = 1
+threaded = true
+
+[node name="Timer" type="Timer" parent="." unique_id=887619536]
+wait_time = 8.0
+one_shot = true
+autostart = true
+ignore_time_scale = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

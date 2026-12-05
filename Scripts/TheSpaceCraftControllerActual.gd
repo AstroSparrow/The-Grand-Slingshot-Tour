@@ -152,19 +152,20 @@ func _process(delta: float) -> void:
 
 #Function called when the Spacecraft enters into the SOI of the Moon/Celestial Body
 func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void: #To change the Active Scene to the Moon's Scene and have the Spacecraft preserve it's Physical Parameters
-	var AreaEnterDirection: Vector2 = (global_position - MoonSwitchArea.global_position).normalized()
-	var MoonEnterOrientation: float = global_rotation
-	var MoonEnterVelocity: Vector2 = linear_velocity
-	var MoonEnterAngularVelocity: float = angular_velocity
-	print("Earth (Direction): ", AreaEnterDirection)
-	print("Earth (Velocity): ", MoonEnterVelocity)
-	print("Earth (Angular): ", MoonEnterAngularVelocity)
-	print("Earth (Orientation): ", MoonEnterOrientation)
-	Global.game_data["Mission1:MoonEnterDirection"] = AreaEnterDirection
-	Global.game_data["Mission1:MoonEnterVelocity"] = MoonEnterVelocity
-	Global.game_data["Mission1:MoonEnterOrientation"] = MoonEnterOrientation
-	Global.game_data["Mission1:MoonEnterAngular"] = MoonEnterAngularVelocity
-	get_tree().change_scene_to_file("res://Scenes/Missions/Transition Scene.tscn")
+	if (PlannerEnabledBool == false):
+		var AreaEnterDirection: Vector2 = (global_position - MoonSwitchArea.global_position).normalized()
+		var MoonEnterOrientation: float = global_rotation
+		var MoonEnterVelocity: Vector2 = linear_velocity
+		var MoonEnterAngularVelocity: float = angular_velocity
+		print("Earth (Direction): ", AreaEnterDirection)
+		print("Earth (Velocity): ", MoonEnterVelocity)
+		print("Earth (Angular): ", MoonEnterAngularVelocity)
+		print("Earth (Orientation): ", MoonEnterOrientation)
+		Global.game_data["Mission1:MoonEnterDirection"] = AreaEnterDirection
+		Global.game_data["Mission1:MoonEnterVelocity"] = MoonEnterVelocity
+		Global.game_data["Mission1:MoonEnterOrientation"] = MoonEnterOrientation
+		Global.game_data["Mission1:MoonEnterAngular"] = MoonEnterAngularVelocity
+		get_tree().change_scene_to_file("res://Scenes/Missions/Transition Scene.tscn")
 
 #Function called when the Spacecraft exits the defined Bounds of the Level
 func _on_player_bounds_body_exited(body: RigidBody2D) -> void: #If the player tries to Escape the Matrix
