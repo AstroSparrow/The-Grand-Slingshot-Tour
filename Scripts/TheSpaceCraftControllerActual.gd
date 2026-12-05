@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 	VelocityVector = CurrentSpacecraftPosition - PreviousSpacecraftPosition
 	ProgradeVector = (CurrentSpacecraftPosition - PreviousSpacecraftPosition).normalized()
 	RetrogradeVector = (PreviousSpacecraftPosition - global_position).normalized()
-	if (VelocityVector.length_squared() > 0.0000001): #So the Craft doesn't go Crazy when it is Locked into a Position and is completely still
+	if ((VelocityVector.length_squared() > 0.001) and CrashedBool == false): #So the Craft doesn't go Crazy when it is Locked into a Position and is completely still
 		if (RadialOutBool == true):
 			ProgradeRetrogradeText.show()
 			ProgradeRetrogradeText.text = "[pulse] [color='#f7e687'] [Rotation Locked to Radial Out] [/color] [/pulse]" #Did these by Complete Accident lol, It's a bug in the Prograde vector logic, But now it's a Feature :D
@@ -110,6 +110,7 @@ func _physics_process(delta: float) -> void:
 		
 	if (((Input.is_action_pressed("RetryMission") and PlannerEnabledBool == true) and CanInititatePlannerRestart == true) and CrashedBool == false): #Retoring the Planner to a Previously know "Good State" after an Oopsie
 		PlannerRestartHoldTime = PlannerRestartHoldTime + delta
+		PlannerPoints = 0
 		if (PlannerRestartHoldTime > 2.0):
 			PlannerRestart.emit()
 			var SpacecraftPlannerExitVelocity = Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"]
@@ -146,6 +147,7 @@ func _process(delta: float) -> void:
 	if (Input.is_action_just_pressed("RetryMission") and CrashedBool == true): #To reverse time after the player managed to Nuke a City with a Billion dollar Spacecraft
 		Global.game_data.erase("Radius")
 		Global.game_data.erase("OrbitalTrails-NumberOfPoints")
+		PlannerPoints = 0
 		get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
 
 #Function called when the Spacecraft enters into the SOI of the Moon/Celestial Body
@@ -177,7 +179,7 @@ func _on_earths_surface_body_entered(body: RigidBody2D) -> void: #Warning! Too L
 		CrashedBool = true
 
 #Function called when Entering the Planner Mode
-func _on_planner_controller_planner_program_firing_up(delta: float) -> void: #Engage the NASA Supercomputer based Trajectory Planning featuring the best Method ever Invented! Trial-and-Error :D
+func _on_planner_controller_planner_program_firing_up(delta: float) -> void: #Engage the NASA Supercomputer based Trajectory Planning, Featuring the best Method ever Invented! Trial-and-Error :D
 	Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"] = linear_velocity
 	Global.game_data["PlannerProgramEnter:SpacecraftPosition"] = global_position
 	Global.game_data["PlannerProgramEnter:SpacecraftAngularVelocity"] = angular_velocity
@@ -189,7 +191,7 @@ func _on_planner_controller_planner_program_firing_up(delta: float) -> void: #En
 	PlannerEnabledBool = true
 
 #Function called when Exiting the Planner
-func _on_planner_controller_exiting_planner(delta: float) -> void: #"Theory can Only take you so Far"
+func _on_planner_controller_exiting_planner(delta: float) -> void: #"Theory can Only take you so Far" - Sir Robert Oppenheimer (Probably)
 	var SpacecraftPlannerExitVelocity = Global.game_data["PlannerProgramEnter:SpacecraftLinearVelocity"]
 	var SpacecraftPlannerExitOrientation = Global.game_data["PlannerProgramEnter:SpacecraftOrientation"]
 	var SpacecraftPlannerExitAngularVelocity = Global.game_data["PlannerProgramEnter:SpacecraftAngularVelocity"]
