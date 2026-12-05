@@ -14,6 +14,8 @@ var CrashedBool: bool = false
 @export var PlannerOpenText: RichTextLabel
 @export var PlannerOpenAfterCrashText: Label
 var CanStartThePlannerBool: bool = true
+@export var PlannerSoundEffectPlayer: AudioStreamPlayer2D
+var PlannerSoundEffectPlayBool: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,6 +32,7 @@ func _process(delta: float) -> void:
 		value += delta * 100
 		if (HoldTime >= 2.0):
 			PlannerOpenHoldSuccessBool = true
+			PlannerSoundEffectPlayBool = true
 			if (HoldTime >= 6.0):
 				TextForCuriousPlayers.show()
 				TextForCuriousPlayersActual.show()
@@ -51,6 +54,7 @@ func _process(delta: float) -> void:
 		value += delta * 100
 		if (HoldTime2 >= 2.0):
 			PlannerExitHoldSuccessBool = true
+			PlannerSoundEffectPlayBool = true
 			if (HoldTime2 >= 6.0):
 				TextForCuriousPlayers.show()
 				TextForCuriousPlayersActual.show()
@@ -83,6 +87,10 @@ func _process(delta: float) -> void:
 		PlannerOpenAfterCrashText.show()
 	else:
 		PlannerOpenAfterCrashText.hide()
+		
+	if (PlannerSoundEffectPlayBool == true):
+		PlannerSoundEffectPlayer.play()
+		PlannerSoundEffectPlayBool = false
 
 func _on_planner_program_firing_up(delta: float) -> void:
 	print("PlannerProgramEntered")

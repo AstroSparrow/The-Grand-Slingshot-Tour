@@ -35,7 +35,9 @@ var ThrustTimePlanner: float = 0.0
 var RetryMainHoldTime: float = 0.0
 @export var EnginePlume: AnimatedSprite2D
 @export var EnginePlumeMarker: Marker2D
-@export var MainRestartTime: ProgressBar 
+@export var MainRestartTime: ProgressBar
+@export var EngineSoundEffectPlayer: AudioStreamPlayer2D
+var PlaySoundEffect: bool = false
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
@@ -68,6 +70,8 @@ func _physics_process(delta: float) -> void:
 		var TurningInput = Input.get_axis("RotateLeft", "RotateRight")
 		apply_torque(TurningInput * RotationForce)
 	
+	if (Input.is_action_just_pressed("Thrust") and RemainingFuel > 0.0 and CrashedBool == false): #Just to play the Sound Effect (I know seems a bit excessive lol, But if it works, it works!)
+		PlaySoundEffect = true
 	if (Input.is_action_pressed("Thrust") and RemainingFuel > 0.0 and CrashedBool == false): #The Main Engine going WROOMM!
 		var Thrust = Vector2.UP.rotated(global_rotation)
 		apply_central_force(Thrust * ThrustForce)
@@ -156,10 +160,12 @@ func _physics_process(delta: float) -> void:
 		var MoonEnterOrientation: float = deg_to_rad(90)
 		var MoonEnterVelocity: Vector2 = Vector2.ZERO
 		var MoonEnterAngularVelocity: float = angular_velocity
+		var RemainingFuelForMoonSOIInjection: float = 400.0
 		Global.game_data["Mission1:MoonEnterDirection"] = AreaEnterDirection
 		Global.game_data["Mission1:MoonEnterVelocity"] = MoonEnterVelocity
 		Global.game_data["Mission1:MoonEnterOrientation"] = MoonEnterOrientation
 		Global.game_data["Mission1:MoonEnterAngular"] = MoonEnterAngularVelocity
+		Global.game_data["Mission1:MoonEnterRemainingFuel"] = RemainingFuelForMoonSOIInjection
 		get_tree().change_scene_to_file("res://Scenes/Missions/Transition Scene.tscn")
 
 	PreviousSpacecraftPosition = CurrentSpacecraftPosition #For the Code on the Very top to Judge the VelocityVector of the Craft
@@ -193,9 +199,13 @@ func _process(delta: float) -> void:
 			MainRestartTime.hide()
 			MainRestartTime.value = 0.0
 			RetryMainHoldTime = 0.0
+			
+	if (PlaySoundEffect == true): #Playing the Sound Effect i so "Painstakingly" generated!
+		EngineSoundEffectPlayer.play()
+		PlaySoundEffect = false
 	
-	EnginePlume.global_position = EnginePlumeMarker.global_position
-	EnginePlume.global_rotation = global_rotation - deg_to_rad(180)
+	EnginePlume.global_position = EnginePlumeMarker.global_position #Fixing the Plume to the Marker just behind the craft, So it looks good!
+	EnginePlume.global_rotation = global_rotation - deg_to_rad(180) #Cause i didn't wanna rotate it in the Editor or whatever
 
 #Function called when the Spacecraft enters into the SOI of the Moon/Celestial Body
 func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void: #To change the Active Scene to the Moon's Scene and have the Spacecraft preserve it's Physical Parameters
