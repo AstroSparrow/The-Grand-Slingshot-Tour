@@ -14,6 +14,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	Engine.time_scale = 1.0
 	if (MercyBool == true):
 		if (Input.is_action_just_pressed("RetryMission")):
 			var PreviousScene = Global.game_data["LevelBeforePunishment"]

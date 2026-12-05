@@ -170,8 +170,6 @@ func _ready() -> void:
 	RetryText.hide()
 	PlayerCrashedText.hide()
 	CrashedBool = false #Self-Explanatory name
-	if (Global.game_data.has("RemainingFuel")):
-		RemainingFuel = Global.game_data["RemainingFuel"]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -206,6 +204,7 @@ func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void: #To cha
 		var MoonEnterOrientation: float = global_rotation
 		var MoonEnterVelocity: Vector2 = linear_velocity
 		var MoonEnterAngularVelocity: float = angular_velocity
+		var MoonEnterRemainingFuel: float = RemainingFuel
 		print("Earth (Direction): ", AreaEnterDirection)
 		print("Earth (Velocity): ", MoonEnterVelocity)
 		print("Earth (Angular): ", MoonEnterAngularVelocity)
@@ -214,6 +213,7 @@ func _on_moon_scene_switch_area_body_entered(body: RigidBody2D) -> void: #To cha
 		Global.game_data["Mission1:MoonEnterVelocity"] = MoonEnterVelocity
 		Global.game_data["Mission1:MoonEnterOrientation"] = MoonEnterOrientation
 		Global.game_data["Mission1:MoonEnterAngular"] = MoonEnterAngularVelocity
+		Global.game_data["Mission1:MoonEnterRemainingFuel"] = MoonEnterRemainingFuel
 		get_tree().change_scene_to_file("res://Scenes/Missions/Transition Scene.tscn")
 
 #Function called when the Spacecraft exits the defined Bounds of the Level

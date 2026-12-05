@@ -39,6 +39,7 @@ func _process(delta: float) -> void:
 			OrbitTimerText.text = "[wave amp=40 connected=0] [rainbow val=1.0 freq=0.04 speed=20] Assessing Orbit... 100%! [/rainbow][/wave]"
 		OrbitTimerProgressBar.value = OrbitTimer * 10
 		if (OrbitTimer > 21.0): #The Actual Win Condition!
+			Engine.time_scale = 1.0
 			get_tree().change_scene_to_file("res://Scenes/WinScreen.tscn")
 	else:
 		OrbitTimerText.hide()

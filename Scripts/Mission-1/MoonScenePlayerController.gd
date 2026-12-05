@@ -9,6 +9,7 @@ func _enter_tree() -> void:
 	var SpacecraftEnterVelocity: Vector2 = Global.game_data["Mission1:MoonEnterVelocity"]
 	var SpacecraftEnterOrientation: float = Global.game_data["Mission1:MoonEnterOrientation"]
 	var SpacecraftEnterAngularVelocity: float = Global.game_data["Mission1:MoonEnterAngular"]
+	var SpacecraftEnterRemainingFuel: float = Global.game_data["Mission1:MoonEnterRemainingFuel"]
 	
 	print("Moon (Coordinates): ", SpacecraftEnterDirection)
 	print("Moon (Velocity): ", SpacecraftEnterVelocity)
@@ -19,6 +20,7 @@ func _enter_tree() -> void:
 	PlayerSpacecraft.linear_velocity = SpacecraftEnterVelocity
 	PlayerSpacecraft.angular_velocity = SpacecraftEnterAngularVelocity
 	PlayerSpacecraft.global_rotation = SpacecraftEnterOrientation
+	PlayerSpacecraft.RemainingFuel = SpacecraftEnterRemainingFuel
 
 	PlayerOrbitalTrail.global_position = PlayerSpacecraft.global_position
 
