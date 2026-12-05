@@ -2407,6 +2407,7 @@ shape = SubResource("CircleShape2D_usggw")
 shape = SubResource("CircleShape2D_io2sn")
 
 [node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText")]
+z_index = 10
 position = Vector2(-183, 92)
 mass = 60.0
 gravity_scale = 0.0

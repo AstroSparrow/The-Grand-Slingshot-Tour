@@ -6,7 +6,7 @@ var PlannerInputHoldTimeRecieveBool: bool = false
 var PreviousPoint: int = 0
 @export var PlannerPointsScale: float = 0.04
 var PlannerPointsDict: Dictionary = {}
-var DictFreedBool: bool = false
+var ClearPoints: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,8 +14,19 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(delta: float) -> void:	
+	if (PlannerActiveBool == true and ClearPoints == true): #OH MY GOD?! IT WORKS?! I now just need to make it so that it does that when another planner if spun up
+		for i in range(1, PlannerPoints + 1, 1):
+			print("Clearing Points")
+			if (len(PlannerPointsDict) > 1):
+				print(i, " cleared")
+				PlannerPointsDict["PlannerPointNode%s" % i].queue_free()
+				PlannerPointsDict["PlannerPointNodeText%s" % i].queue_free()
+		PlannerPointsDict = {}
+		PlannerPoints = 0
+
 	PlannerPoints = Global.game_data["CurrentPlannerPoints"]
+	
 	if (PlannerActiveBool == true): #Logic to make the Planner Points to inform the Player when they Fired and in Which Direction and For how Long in the Planner to reach their Desired Goal
 		#print("PlannerDictMade!", PlannerPoints)
 		for i in range(1, PlannerPoints + 1, 1):
@@ -45,21 +56,11 @@ func _process(delta: float) -> void:
 				add_child(PlannerPointsDict["PlannerPointNode%s" % i])
 				PreviousPoint = PlannerPoints
 				PlannerInputHoldTimeRecieveBool = false
-				
-	if (PlannerActiveBool == false and DictFreedBool == false):
-		print(PlannerPointsDict)
-		print(PlannerPoints)
-		PlannerPoints = 0
-		for i in range(1, PlannerPoints + 1, 1):
-			if (len(PlannerPointsDict) > 1):
-				PlannerPointsDict["PlannerPointNode%s" % i].queue_free()
-				PlannerPointsDict["PlannerPointNodeText%s" % i].queue_free()
-		DictFreedBool = true
+				ClearPoints = false
 
 func _on_planner_controller_planner_program_firing_up(delta: float) -> void:
 	PlannerActiveBool = true
-	PlannerPointsDict = {}
-	print("PlannerActiveBool: ", PlannerActiveBool)
+	ClearPoints = true
 
 func _on_spacecraft_planner_point_input_time_entered_global() -> void:
 	PlannerInputHoldTimeRecieveBool = true
