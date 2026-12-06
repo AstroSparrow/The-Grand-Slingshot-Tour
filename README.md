@@ -4,7 +4,7 @@
 
 (The game is an Early Prototype of an Idea my mind cooked up (As also Evident by the Godot Icon as the Spacecraft lol))
 
-### [Click me to Try out the Game yourself! :D](https://the-astronomical-sparrow.itch.io/the-grand-slingshot-tour)
+### [Clickie here to Try out the Game yourself! :D](https://the-astronomical-sparrow.itch.io/the-grand-slingshot-tour)
 
 
 ## Some Game-based Eye-Candy :D
@@ -136,6 +136,19 @@ But that is as far as I am going to reveal rn (Let the Suspense build up a littl
 
 
 
+## Setup Information 
+### (For when someone wanna run the Source code itself! (And see my bad coding habits :/))
+
+1. Download and Install Godot 4.7 from their [Official Website](https://godotengine.org/)
+2. Clone/Download this [Repository](https://github.com/AstroSparrow/The-Grand-Slingshot-Tour)
+3. Open the Godot Project Manager (The First Screen that shows up when you Open Godot)
+4. Click on Import Project, And then Open the Cloned/Downloaded Repo and point Godot to the `project.godot` file in the Root of the Repo
+5. Open the now Imported Project in Godot
+6. Let Godot Import the Assets and the other shtuff
+7. Viola! You now have a working copy of my Project for you to do Anything with! (Please don't Judge the Source Code too much lol, It's badly Implemented and the comments are even more... uhm weird...)
+   
+
+
 ## Notes
 
 - The Project is still Under Development, And its Physics Implementation is an Educational Simplification rather than a Complete N-Body Orbital Simulation.
@@ -167,7 +180,7 @@ All rights to the original musical compositions remain with their respective cre
 
 
 ## License
-This project is licensed under the MIT License (Excluding the Musical Assets used).
+This project is licensed under the MIT License (Excluding the Musical Assets used ofcourse!).
 Suggestions, Ideas, and Feedback are always Welcome and Appreciated! :)
 
 
