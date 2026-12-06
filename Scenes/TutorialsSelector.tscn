@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://crs2kwac413wx"]
+
+[ext_resource type="Script" uid="uid://brun856wp28dn" path="res://Scripts/TutorialsController.gd" id="1_gmpir"]
+[ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="1_p8kuu"]
+[ext_resource type="Texture2D" uid="uid://dp3htb5p4togc" path="res://Assets/Images/Screenshot 2026-12-06 150935.png" id="3_68qhn"]
+[ext_resource type="AudioStream" uid="uid://crl44n4u36hrh" path="res://Assets/SoundEffects/universfield-computer-mouse-click-352734.mp3" id="4_68qhn"]
+
+[node name="TutorialsSelector" type="Control" unique_id=230881664 node_paths=PackedStringArray("ClickSoundEffect")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gmpir")
+ClickSoundEffect = NodePath("ClickSoundEffect")
+
+[node name="CameraControls" type="Button" parent="." unique_id=842591931]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 197.0
+offset_right = 252.0
+offset_bottom = 373.0
+accessibility_name = "CameraTrainingScene"
+theme_override_fonts/font = ExtResource("1_p8kuu")
+theme_override_font_sizes/font_size = 24
+text = "Camera Controls"
+icon = ExtResource("3_68qhn")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Tutorials Selector Text" type="Label" parent="." unique_id=1968165543]
+layout_mode = 0
+offset_top = 41.0
+offset_right = 1156.0
+offset_bottom = 164.0
+theme_override_fonts/font = ExtResource("1_p8kuu")
+theme_override_font_sizes/font_size = 80
+text = "Tutorials Selector"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=397824476]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 565.0
+offset_right = 159.0
+offset_bottom = 632.0
+theme_override_fonts/font = ExtResource("1_p8kuu")
+theme_override_font_sizes/font_size = 20
+text = "Main Menu"
+
+[node name="DevelopmentText" type="Label" parent="." unique_id=1893879599]
+layout_mode = 0
+offset_top = 406.0
+offset_right = 1151.0
+offset_bottom = 511.0
+theme_override_fonts/font = ExtResource("1_p8kuu")
+theme_override_font_sizes/font_size = 30
+text = "My Apologies... But there are currently no Tutorials available
+But there will be soon! (Hopefully)
+I am still Developing the game, So Stay Tuned! :)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickSoundEffect" type="AudioStreamPlayer2D" parent="." unique_id=422661012]
+stream = ExtResource("4_68qhn")
+volume_db = 10.0
+
+[connection signal="pressed" from="CameraControls" to="." method="_on_camera_controls_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="finished" from="ClickSoundEffect" to="." method="_on_click_sound_effect_finished"]

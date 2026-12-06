@@ -1740,17 +1740,6 @@ vertical_alignment = 1
 script = ExtResource("16_rhvkc")
 metadata/_edit_use_anchors_ = true
 
-[node name="TimeWarpText" type="Label" parent="HUD" unique_id=318341984]
-offset_left = 10.714
-offset_top = 1736.0
-offset_right = 4114.285
-offset_bottom = 2036.0018
-theme_override_fonts/font = ExtResource("13_lpovl")
-theme_override_font_sizes/font_size = 80
-text = "Testing"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="PlannerSwitcherController" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText", "PlannerSoundEffectPlayer")]
 anchors_preset = -1
 anchor_top = 0.70500004
@@ -1953,6 +1942,20 @@ theme_override_font_sizes/font_size = 80
 text = "[Cannot Start the Planner at this Moment]"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TimeWarpText" type="RichTextLabel" parent="HUD" unique_id=2126235422]
+offset_top = 1742.8572
+offset_right = 4125.0
+offset_bottom = 2032.1428
+accessibility_name = "TimeWarpRichText"
+accessibility_description = "Time warp in Style! :D"
+theme_override_fonts/normal_font = ExtResource("13_lpovl")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "Testing..."
+horizontal_alignment = 1
+vertical_alignment = 1
+threaded = true
 
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 
