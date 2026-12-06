@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="4_bmvj7"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="5_clnsu"]
 [ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="7_w3w1s"]
+[ext_resource type="AudioStream" uid="uid://braxfs3ajxmgt" path="res://Assets/Music/Northern_Lights-Stellardrone.mp3" id="8_wndgf"]
+[ext_resource type="AudioStream" uid="uid://ciwbdryfrsd8i" path="res://Assets/Music/Breathe_in_the_Light-Stellardrone.mp3" id="9_ummh8"]
+[ext_resource type="AudioStream" uid="uid://dtblx7gec25n0" path="res://Assets/Music/To_The_Great_Beyond-Stellardrone.mp3" id="10_x752u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("2_ummh8")
@@ -2328,5 +2331,14 @@ wait_time = 8.0
 one_shot = true
 autostart = true
 ignore_time_scale = true
+
+[node name="MusicPlayer#1" type="AudioStreamPlayer2D" parent="." unique_id=200414951]
+stream = ExtResource("8_wndgf")
+
+[node name="MusicPlayer#2" type="AudioStreamPlayer2D" parent="." unique_id=2090450757]
+stream = ExtResource("9_ummh8")
+
+[node name="MusicPlayer#3" type="AudioStreamPlayer2D" parent="." unique_id=239930894]
+stream = ExtResource("10_x752u")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

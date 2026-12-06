@@ -13,14 +13,22 @@ var CrashedBool: bool = false
 @export var WinSoundEffect: AudioStreamPlayer2D
 var PlayWinSoundEffect: bool = false
 var VictorySoundEffectAlreadyPlayed: bool = false
+@export var MusicPlayer3: AudioStreamPlayer2D
+var PlayingMusic3: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	MusicPlayer3.play()
+	PlayingMusic3 = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	if (PlayingMusic3 == false):
+		MusicPlayer3.play()
+		PlayingMusic3 = true
+	
 	CannotStartThePlannerText.hide()
 	
 	if (PlayWinSoundEffect == true):
@@ -84,3 +92,7 @@ func _on_planner_controller_exiting_planner(delta: float) -> void:
 
 func _on_moons_surface_body_entered(body: RigidBody2D) -> void: #Seriously?! The 'body' tag was Mentioning a Node2D and not a Rigidbody2D, So it was always saying crashing and thus not using the Win logic........ How did it even get changed anyways? Oof man lmao
 	CrashedBool = true
+
+
+func _on_music_player_3_finished() -> void:
+	PlayingMusic3 = false

@@ -200,7 +200,7 @@ func _process(delta: float) -> void:
 			Global.game_data.erase("Radius")
 			Global.game_data.erase("OrbitalTrails-NumberOfPoints")
 			PlannerPoints = 0
-			get_tree().change_scene_to_file(get_tree().current_scene.scene_file_path)
+			get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
 	else:
 		if (PlannerEnabledBool == false):
 			MainRestartTime.hide()

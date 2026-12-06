@@ -5,6 +5,13 @@ var MissionsButtonBool: bool = false
 var TutorialsButtonBool: bool = false
 
 @export var ClickSoundEffect: AudioStreamPlayer2D
+@export var MusicPlayer1: AudioStreamPlayer2D
+#@export var MusicPlayer2: AudioStreamPlayer2D
+#@export var MusicPlayer3: AudioStreamPlayer2D
+var PlayingMusic1: bool = false
+#var PlayingMusic2: bool = false
+#var PlayingMusic3: bool = false
+
 
 var Colors = [
 	Color.GREEN,
@@ -16,6 +23,8 @@ var Colors = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	PlayingMusic1 = true
+	MusicPlayer1.play()
 	AudioPlayerFinishedBool = false
 	var ColorTween = create_tween().set_loops()
 
@@ -29,6 +38,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	if (PlayingMusic1 == false):
+		MusicPlayer1.play()
+		PlayingMusic1 = true
+	
 	if (MissionsButtonBool == true):
 		if (AudioPlayerFinishedBool == true):
 			MissionsButtonBool = false
@@ -50,3 +64,7 @@ func _on_play_tutorials_button_pressed() -> void:
 
 func _on_click_sound_effect_finished() -> void:
 	AudioPlayerFinishedBool = true
+
+
+func _on_music_player_1_finished() -> void:
+	PlayingMusic1 = false

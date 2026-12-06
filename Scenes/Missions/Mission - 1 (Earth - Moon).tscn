@@ -22,6 +22,9 @@
 [ext_resource type="AudioStream" uid="uid://def0cd3ni0ss6" path="res://Assets/SoundEffects/swordSwoosh_1796484793280.wav" id="20_5ra35"]
 [ext_resource type="AudioStream" uid="uid://bsfbrvv0execd" path="res://Assets/SoundEffects/coin_1796484873320.wav" id="21_vnmmk"]
 [ext_resource type="AudioStream" uid="uid://bjc1ordeonrvk" path="res://Assets/SoundEffects/tommasomotteran-game-over-orchestral-stinger-cartoon-defeat-546515.mp3" id="22_yufq1"]
+[ext_resource type="AudioStream" uid="uid://braxfs3ajxmgt" path="res://Assets/Music/Northern_Lights-Stellardrone.mp3" id="23_g6oum"]
+[ext_resource type="AudioStream" uid="uid://ciwbdryfrsd8i" path="res://Assets/Music/Breathe_in_the_Light-Stellardrone.mp3" id="24_al47c"]
+[ext_resource type="AudioStream" uid="uid://dtblx7gec25n0" path="res://Assets/Music/To_The_Great_Beyond-Stellardrone.mp3" id="25_17htg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("1_a5d4c")
@@ -2408,7 +2411,7 @@ bg_color = Color(1, 0.3396388, 0.30725238, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8a5io"]
 size = Vector2(19436, 19563)
 
-[node name="Mission1(earthMoon)" type="Node2D" unique_id=1023475789]
+[node name="Mission1(Earth-Moon)" type="Node2D" unique_id=1023475789]
 script = ExtResource("1_auoye")
 
 [node name="Skybox" type="Sprite2D" parent="." unique_id=361259139]
@@ -2417,11 +2420,12 @@ position = Vector2(7.6293945e-06, -0.9999924)
 scale = Vector2(20.853518, 20.547852)
 texture = ExtResource("1_l1r18")
 
-[node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005 node_paths=PackedStringArray("Spacecraft")]
+[node name="Earth" type="StaticBody2D" parent="." unique_id=1566442005 node_paths=PackedStringArray("Spacecraft", "MusicPlayer2")]
 scale = Vector2(0.44, 0.44)
 constant_angular_velocity = 6.981317e-05
 script = ExtResource("3_rw50r")
 Spacecraft = NodePath("../Spacecraft")
+MusicPlayer2 = NodePath("../MusicPlayer#2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Earth" unique_id=72213]
 sprite_frames = SubResource("SpriteFrames_x1bbb")
@@ -2814,6 +2818,15 @@ max_distance = 20000.0
 stream = ExtResource("22_yufq1")
 max_distance = 20000.0
 
+[node name="MusicPlayer#1" type="AudioStreamPlayer2D" parent="." unique_id=1352764687]
+stream = ExtResource("23_g6oum")
+
+[node name="MusicPlayer#2" type="AudioStreamPlayer2D" parent="." unique_id=1140219153]
+stream = ExtResource("24_al47c")
+
+[node name="MusicPlayer#3" type="AudioStreamPlayer2D" parent="." unique_id=515698669]
+stream = ExtResource("25_17htg")
+
 [connection signal="body_entered" from="Earth/Moon/MissionScene Switch Area" to="Earth/Moon/MissionScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MissionScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]
 [connection signal="body_entered" from="Earth/Planet\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]
@@ -2832,3 +2845,4 @@ max_distance = 20000.0
 [connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="HUD/PlannerSwitcherController" method="_on_planner_program_firing_up"]
 [connection signal="PlannerProgramFiringUp" from="HUD/PlannerSwitcherController" to="PlannerControllerActual" method="_on_planner_controller_planner_program_firing_up"]
 [connection signal="body_exited" from="PlayerBounds" to="Spacecraft" method="_on_player_bounds_body_exited"]
+[connection signal="finished" from="MusicPlayer#2" to="Earth" method="_on_music_player_2_finished"]
