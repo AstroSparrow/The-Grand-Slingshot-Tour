@@ -2807,7 +2807,7 @@ max_distance = 20000.0
 
 [node name="PlannerSoundEffectPlayer" type="AudioStreamPlayer2D" parent="." unique_id=2139677570]
 stream = ExtResource("21_vnmmk")
-volume_db = 3.714
+volume_db = 1.0
 max_distance = 20000.0
 
 [node name="LoseSoundEffectPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1590479302]

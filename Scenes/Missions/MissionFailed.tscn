@@ -4,6 +4,12 @@
 [ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="1_j7ir0"]
 [ext_resource type="AudioStream" uid="uid://bjc1ordeonrvk" path="res://Assets/SoundEffects/tommasomotteran-game-over-orchestral-stinger-cartoon-defeat-546515.mp3" id="3_pk3yp"]
 
+[sub_resource type="Gradient" id="Gradient_8a5io"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_do7bq"]
+gradient = SubResource("Gradient_8a5io")
+
 [node name="MissionFailed" type="Control" unique_id=656411755]
 layout_mode = 3
 anchors_preset = 15
@@ -12,6 +18,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_flm2h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1398105165]
+position = Vector2(611, 331)
+scale = Vector2(8.714844, 1664.5)
+texture = SubResource("GradientTexture1D_do7bq")
 
 [node name="Out of Bounds Text" type="Label" parent="." unique_id=729240684]
 layout_mode = 0
@@ -23,7 +34,7 @@ theme_override_fonts/font = ExtResource("1_j7ir0")
 theme_override_font_sizes/font_size = 50
 text = "The Spacecraft went out of Bounds...
 
-Please Try again"
+Please Try again..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
