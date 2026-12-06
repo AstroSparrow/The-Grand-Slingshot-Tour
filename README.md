@@ -136,7 +136,7 @@ But that is as far as I am going to reveal rn (Let the Suspense build up a littl
 
 
 
-## Setup Information 
+## Setup Instructions
 ### (For when someone wanna run the Source code itself! (And see my bad coding habits :/))
 
 1. Download and Install Godot 4.7 from their [Official Website](https://godotengine.org/)
