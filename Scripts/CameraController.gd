@@ -90,7 +90,7 @@ func _process(delta: float) -> void:
 	
 	if (CrashedBool == false and Input.is_action_just_pressed("ZoomIntoTheSpacecraft")):
 		ZoomIntoTheSpacecraftBool = not ZoomIntoTheSpacecraftBool
-		
+
 	if (ZoomIntoTheSpacecraftBool == true):
 		$".".enabled = false
 		PlayerFollowerCamera.enabled = true

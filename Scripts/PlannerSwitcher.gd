@@ -16,6 +16,7 @@ var CrashedBool: bool = false
 var CanStartThePlannerBool: bool = true
 @export var PlannerSoundEffectPlayer: AudioStreamPlayer2D
 var PlannerSoundEffectPlayBool: bool = false
+var PlannerSoundEffectPlayedBool: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,7 +33,8 @@ func _process(delta: float) -> void:
 		value += delta * 100
 		if (HoldTime >= 2.0):
 			PlannerOpenHoldSuccessBool = true
-			PlannerSoundEffectPlayBool = true
+			if (PlannerSoundEffectPlayedBool == false):
+				PlannerSoundEffectPlayBool = true
 			if (HoldTime >= 6.0):
 				TextForCuriousPlayers.show()
 				TextForCuriousPlayersActual.show()
@@ -44,6 +46,7 @@ func _process(delta: float) -> void:
 		$".".hide()
 		PlannerProgramFiringUp.emit(delta)
 		PlannerOpenHoldSuccessBool = false
+		PlannerSoundEffectPlayedBool = false
 		
 	elif (Input.is_action_pressed("ExitPlanner") and PlannerOpenBool == true):
 		$".".show()
@@ -54,7 +57,8 @@ func _process(delta: float) -> void:
 		value += delta * 100
 		if (HoldTime2 >= 2.0):
 			PlannerExitHoldSuccessBool = true
-			PlannerSoundEffectPlayBool = true
+			if (PlannerSoundEffectPlayedBool == false):
+				PlannerSoundEffectPlayBool = true
 			if (HoldTime2 >= 6.0):
 				TextForCuriousPlayers.show()
 				TextForCuriousPlayersActual.show()
@@ -67,6 +71,7 @@ func _process(delta: float) -> void:
 		HoldTime2 = 0.0
 		$".".hide()
 		PlannerExitHoldSuccessBool = false
+		PlannerSoundEffectPlayedBool = false
 
 	else:
 		TextForCuriousPlayers.hide()
@@ -90,6 +95,7 @@ func _process(delta: float) -> void:
 		
 	if (PlannerSoundEffectPlayBool == true):
 		PlannerSoundEffectPlayer.play()
+		PlannerSoundEffectPlayedBool = true
 		PlannerSoundEffectPlayBool = false
 
 func _on_planner_program_firing_up(delta: float) -> void:

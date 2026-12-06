@@ -2535,8 +2535,8 @@ autoplay = "default"
 position = Vector2(8, 128)
 
 [node name="PlayerFollower" type="Camera2D" parent="Spacecraft/Spacecraft Skin" unique_id=1696381302]
-enabled = false
 zoom = Vector2(2, 2)
+editor_draw_limits = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spacecraft" unique_id=2088684953]
 shape = SubResource("RectangleShape2D_do7bq")

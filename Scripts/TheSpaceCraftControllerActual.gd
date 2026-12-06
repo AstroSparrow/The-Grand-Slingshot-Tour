@@ -41,6 +41,7 @@ var PlaySoundEffect: bool = false
 var LoseSoundEffectBool: bool = false
 @export var LoseSoundEffect: AudioStreamPlayer2D
 
+
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
 	CurrentSpacecraftPosition = global_position
@@ -181,7 +182,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
 	if (LoseSoundEffectBool == true):
 		LoseSoundEffect.play(0.0)
 		LoseSoundEffectBool = false
@@ -273,8 +273,6 @@ func _on_planner_controller_exiting_planner(delta: float) -> void: #"Theory can 
 	global_position = SpacecraftPlannerExitPosition
 	
 	PlannerEnabledBool = false
-
-
 
 #--------------------Commented Out Code Graveyard (Some may Arise from the Dead later, So beware!)----------------------
 ''' #Variables
