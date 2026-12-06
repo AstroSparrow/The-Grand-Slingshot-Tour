@@ -1,0 +1,33 @@
+The Controls for the Game are as Follows:
+
+
+Main Controls:
+
+Forward Thrust (Spacecraft) : W
+Rotate Left (Spacecraft): A
+Rotate Right (Spacecraft): D
+Show Path Prediction (Spacecraft): P
+Zoom in (Camera): +/=
+Zoom out (Camera): -
+Camera Pan Up (Camera): Keypad 8/Up Arrow
+Camera Pan Left (Camera): Keypad 4/Left Arrow
+Camera Pan Right (Camera): Keypad 6/Right Arrow
+Camera Pan Down (Camera): Keypad 2/Down Arrow
+Open Planner (Planner): Hold Space
+Exit Planner (Planner): Shift+Space
+Retry Mission/Planner: R/Hold R
+
+
+
+Quality of Life Controls:
+
+Stop Rotation (Spacecraft): Hold F
+Time Warp (Speed Up): .
+Time Warp (Slow Down): ,
+Time Warp (Speed Reset): 0
+Follow Spacecraft (Camera): H
+Instant Closeup of the Spacecraft (Camera): J
+Toggle Rotation Lock - Prograde (Spacecraft): Z
+Toggle Rotation Lock - Retrograde (Spacecraft): X
+Toggle Rotation Lock - Radial In (Spacecraft): C
+Toggle Rotation Lock - Radial Out (Spacecraft): V
