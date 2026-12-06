@@ -2610,17 +2610,6 @@ vertical_alignment = 1
 script = ExtResource("14_ybd6h")
 metadata/_edit_use_anchors_ = true
 
-[node name="TimeWarpText" type="Label" parent="HUD" unique_id=318341984]
-offset_left = 10.714
-offset_top = 1736.0
-offset_right = 4114.285
-offset_bottom = 2036.0018
-theme_override_fonts/font = ExtResource("12_hk78n")
-theme_override_font_sizes/font_size = 80
-text = "Testing"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="PlannerSwitcherController" type="ProgressBar" parent="HUD" unique_id=620250598 node_paths=PackedStringArray("TextForCuriousPlayers", "TextForCuriousPlayersActual", "PlannerOpening_ExitingText", "PlannerOpenText", "PlannerOpenAfterCrashText", "PlannerSoundEffectPlayer")]
 anchors_preset = -1
 anchor_top = 0.70500004
@@ -2785,6 +2774,21 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_ovkv0")
 max_value = 30.0
 rounded = true
 show_percentage = false
+
+[node name="TimeWarpText" type="RichTextLabel" parent="HUD" unique_id=735935709]
+offset_left = 3.5714302
+offset_top = 1717.857
+offset_right = 4117.8564
+offset_bottom = 2064.2856
+accessibility_name = "TheNewTimeWarpText"
+accessibility_description = "Animated style!"
+theme_override_fonts/normal_font = ExtResource("12_hk78n")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "Testing..."
+horizontal_alignment = 1
+vertical_alignment = 1
+threaded = true
 
 [node name="PlayerBounds" type="Area2D" parent="." unique_id=2016813951]
 
