@@ -10,6 +10,9 @@ signal CannotStartPlanner()
 signal CanStartPlanner()
 @export var CannotStartThePlannerText: Label
 var CrashedBool: bool = false
+@export var WinSoundEffect: AudioStreamPlayer2D
+var PlayWinSoundEffect: bool = false
+var VictorySoundEffectAlreadyPlayed: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,6 +22,13 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	CannotStartThePlannerText.hide()
+	
+	if (PlayWinSoundEffect == true):
+		print("Playing Victory Sound! :D")
+		WinSoundEffect.play(0.0)
+		PlayWinSoundEffect = false
+		VictorySoundEffectAlreadyPlayed = true
+	
 	if (PlayerEnteredOrbitAreaBool == true and PlannerEnabledBool == false and CrashedBool == false): #Code to check if the Player has Genuinely achieved the orbit or is just trying to fool the game
 		OrbitTimer = OrbitTimer + delta
 		OrbitTimerProgressBar.show()
@@ -37,8 +47,10 @@ func _process(delta: float) -> void:
 			OrbitTimerText.text = "[wave amp=40 connected=0] [rainbow val=1.0 freq=0.04 speed=20] Assessing Orbit... %s [/rainbow][/wave]" % TextTimerNumber
 		elif (OrbitTimer > 19.9):
 			OrbitTimerText.text = "[wave amp=40 connected=0] [rainbow val=1.0 freq=0.04 speed=20] Assessing Orbit... 100%! [/rainbow][/wave]"
+			if (PlayWinSoundEffect == false and VictorySoundEffectAlreadyPlayed == false):
+				PlayWinSoundEffect = true
 		OrbitTimerProgressBar.value = OrbitTimer * 10
-		if (OrbitTimer > 21.0): #The Actual Win Condition!
+		if (OrbitTimer > 22.0): #The Actual Win Condition!
 			Engine.time_scale = 1.0
 			get_tree().change_scene_to_file("res://Scenes/WinScreen.tscn")
 	else:

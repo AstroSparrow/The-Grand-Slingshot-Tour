@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://b67wyp0v46cjq" path="res://Scripts/PlannerSwitcher.gd" id="18_rw50r"]
 [ext_resource type="AudioStream" uid="uid://def0cd3ni0ss6" path="res://Assets/SoundEffects/swordSwoosh_1796484793280.wav" id="20_5ra35"]
 [ext_resource type="AudioStream" uid="uid://bsfbrvv0execd" path="res://Assets/SoundEffects/coin_1796484873320.wav" id="21_vnmmk"]
+[ext_resource type="AudioStream" uid="uid://bjc1ordeonrvk" path="res://Assets/SoundEffects/tommasomotteran-game-over-orchestral-stinger-cartoon-defeat-546515.mp3" id="22_yufq1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("1_a5d4c")
@@ -2476,7 +2477,7 @@ shape = SubResource("CircleShape2D_usggw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Earth" unique_id=871693178]
 shape = SubResource("CircleShape2D_io2sn")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker", "MainRestartTime", "EngineSoundEffectPlayer")]
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("MoonSwitchArea", "PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker", "MainRestartTime", "EngineSoundEffectPlayer", "LoseSoundEffect")]
 z_index = 10
 position = Vector2(-183, 92)
 mass = 60.0
@@ -2493,6 +2494,7 @@ EnginePlume = NodePath("Spacecraft Skin/EnginePlume")
 EnginePlumeMarker = NodePath("Spacecraft Skin/EnginePlumeMarker")
 MainRestartTime = NodePath("../HUD/MainRestartTimer")
 EngineSoundEffectPlayer = NodePath("../EngineSoundEffectPlayer")
+LoseSoundEffect = NodePath("../LoseSoundEffectPlayer")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
 z_index = 1
@@ -2797,12 +2799,16 @@ script = ExtResource("18_ovkv0")
 [node name="EngineSoundEffectPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1698019224]
 stream = ExtResource("20_5ra35")
 volume_db = 4.643
-max_distance = 4096.0
+max_distance = 20000.0
 
 [node name="PlannerSoundEffectPlayer" type="AudioStreamPlayer2D" parent="." unique_id=2139677570]
 stream = ExtResource("21_vnmmk")
 volume_db = 3.714
-max_distance = 4096.0
+max_distance = 20000.0
+
+[node name="LoseSoundEffectPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1590479302]
+stream = ExtResource("22_yufq1")
+max_distance = 20000.0
 
 [connection signal="body_entered" from="Earth/Moon/MissionScene Switch Area" to="Earth/Moon/MissionScene Switch Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Earth/Moon/MissionScene Switch Area" to="Spacecraft" method="_on_moon_scene_switch_area_body_entered"]

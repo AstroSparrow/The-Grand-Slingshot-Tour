@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://co11tn81nbg88" path="res://Scripts/TimeController.gd" id="1_6tslk"]
 [ext_resource type="Texture2D" uid="uid://hkxlt0beie3f" path="res://Assets/Images/Blue_Nebula_02-1024x1024.png" id="2_4jv1u"]
-[ext_resource type="Script" uid="uid://gj14oln4hmk5" path="res://Scenes/Missions/Mission-1_WinCondition.gd" id="5_qsj5c"]
+[ext_resource type="Script" uid="uid://gj14oln4hmk5" path="res://Scripts/Mission-1/Mission-1_WinCondition.gd" id="5_qsj5c"]
 [ext_resource type="Texture2D" uid="uid://bi756eq14qf7w" path="res://Assets/Spritesheets/Moon.png" id="6_xwwe2"]
 [ext_resource type="Script" uid="uid://de8h2p5t3k4l7" path="res://Scripts/Mission-1/OrbitalLines.gd" id="7_o8vlf"]
 [ext_resource type="Script" uid="uid://oecmjemjsxl8" path="res://Scripts/GravityController.gd" id="8_jwyjq"]
@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://bqlv2fqjg00xi" path="res://Scripts/Mission-1/MoonScenePlayerController.gd" id="18_6tslk"]
 [ext_resource type="AudioStream" uid="uid://def0cd3ni0ss6" path="res://Assets/SoundEffects/swordSwoosh_1796484793280.wav" id="19_4jv1u"]
 [ext_resource type="AudioStream" uid="uid://bsfbrvv0execd" path="res://Assets/SoundEffects/coin_1796484873320.wav" id="20_rg8if"]
+[ext_resource type="AudioStream" uid="uid://dan1gy3a10d7m" path="res://Assets/SoundEffects/eaglaxle-gaming-victory-464016.mp3" id="21_2wmis"]
+[ext_resource type="AudioStream" uid="uid://bjc1ordeonrvk" path="res://Assets/SoundEffects/tommasomotteran-game-over-orchestral-stinger-cartoon-defeat-546515.mp3" id="22_reglu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qsj5c"]
 atlas = ExtResource("6_xwwe2")
@@ -1590,11 +1592,12 @@ shape = SubResource("CircleShape2D_usggw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Moon" unique_id=871693178]
 shape = SubResource("CircleShape2D_io2sn")
 
-[node name="MoonFinalOrbit-WinCondition" type="Area2D" parent="Moon" unique_id=131007017 node_paths=PackedStringArray("OrbitTimerProgressBar", "OrbitTimerText", "CannotStartThePlannerText")]
+[node name="MoonFinalOrbit-WinCondition" type="Area2D" parent="Moon" unique_id=131007017 node_paths=PackedStringArray("OrbitTimerProgressBar", "OrbitTimerText", "CannotStartThePlannerText", "WinSoundEffect")]
 script = ExtResource("5_qsj5c")
 OrbitTimerProgressBar = NodePath("../../HUD/MoonOrbitTimer")
 OrbitTimerText = NodePath("../../HUD/MoonOrbitTimer/WinConditionText")
 CannotStartThePlannerText = NodePath("../../HUD/CannotStartPlanner")
+WinSoundEffect = NodePath("../../VictorySoundEffect")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Moon/MoonFinalOrbit-WinCondition" unique_id=268948471]
 shape = SubResource("CircleShape2D_8a5io")
@@ -1605,7 +1608,7 @@ position = Vector2(2.2726707, 2.2727623)
 scale = Vector2(3.6931818, 3.6931818)
 sprite_frames = SubResource("SpriteFrames_do7bq")
 
-[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker", "MainRestartTime", "EngineSoundEffectPlayer")]
+[node name="Spacecraft" type="RigidBody2D" parent="." unique_id=1505250025 node_paths=PackedStringArray("PlayerCrashedText", "RetryText", "ThrustTimeText", "ProgradeRetrogradeText", "EnginePlume", "EnginePlumeMarker", "MainRestartTime", "EngineSoundEffectPlayer", "LoseSoundEffect")]
 z_index = 10
 position = Vector2(-183, 92)
 mass = 60.0
@@ -1621,6 +1624,7 @@ EnginePlume = NodePath("Spacecraft Skin/EnginePlume")
 EnginePlumeMarker = NodePath("Spacecraft Skin/EnginePlumeMarker")
 MainRestartTime = NodePath("../HUD/MainRestartTimer")
 EngineSoundEffectPlayer = NodePath("../EngineSoundEffectPlayer")
+LoseSoundEffect = NodePath("../LoseSoundEffectPlayer")
 
 [node name="Spacecraft Skin" type="Sprite2D" parent="Spacecraft" unique_id=1482497616]
 z_index = 1
@@ -1968,12 +1972,21 @@ PlayerOrbitalTrail = NodePath("../Spacecraft/Spacecraft Skin/OrbitalTrail")
 [node name="EngineSoundEffectPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1934826611]
 stream = ExtResource("19_4jv1u")
 volume_db = 4.643
-max_distance = 4096.0
+max_distance = 20000.0
 
 [node name="PlannerModeSoundEffect" type="AudioStreamPlayer2D" parent="." unique_id=1574113291]
 stream = ExtResource("20_rg8if")
 volume_db = 3.714
-max_distance = 4096.0
+max_distance = 20000.0
+
+[node name="VictorySoundEffect" type="AudioStreamPlayer2D" parent="." unique_id=633629674]
+stream = ExtResource("21_2wmis")
+volume_db = 12.0
+max_distance = 20000.0
+
+[node name="LoseSoundEffectPlayer" type="AudioStreamPlayer2D" parent="." unique_id=2060472043]
+stream = ExtResource("22_reglu")
+max_distance = 20000.0
 
 [connection signal="body_entered" from="Moon/Moon\'s Surface" to="Moon/MoonFinalOrbit-WinCondition" method="_on_moons_surface_body_entered"]
 [connection signal="body_entered" from="Moon/Moon\'s Surface" to="Spacecraft" method="_on_earths_surface_body_entered"]

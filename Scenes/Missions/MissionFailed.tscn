@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5ugpxegx5ogm" path="res://Scripts/Mission-1/RetryScene.gd" id="1_flm2h"]
 [ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="1_j7ir0"]
+[ext_resource type="AudioStream" uid="uid://bjc1ordeonrvk" path="res://Assets/SoundEffects/tommasomotteran-game-over-orchestral-stinger-cartoon-defeat-546515.mp3" id="3_pk3yp"]
 
 [node name="MissionFailed" type="Control" unique_id=656411755]
 layout_mode = 3
@@ -38,3 +39,8 @@ theme_override_font_sizes/font_size = 40
 text = "(Press 'R' to Retry)"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="LoseSoundEffectPlayer" type="AudioStreamPlayer2D" parent="." unique_id=188861117]
+stream = ExtResource("3_pk3yp")
+autoplay = true
+max_distance = 20000.0

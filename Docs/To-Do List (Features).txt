@@ -16,5 +16,6 @@ Add a Win Condition [x]
 Complete Mission-1 from Start to Finish Entirely (Maybe Excluding the Story elements? idk) [x?]
 Fix the Earth-Moon to Moon Fuel Preservation logic not working [x]
 Fix the Timewarp persisting through scene changes [x]
+Add some Sound Effects for the Game [x] (Done for Losing, Engine Fire and PlannerMode, The Victory sound is a bit bugged [Got that sound working tooo!])
 >>> ADD SHORT TUTORIAL SCENES TO MAKE THE PLAYER UNDERSTAND THE CONTROLS
 [Think of more things to Add to the Game]

@@ -38,6 +38,8 @@ var RetryMainHoldTime: float = 0.0
 @export var MainRestartTime: ProgressBar
 @export var EngineSoundEffectPlayer: AudioStreamPlayer2D
 var PlaySoundEffect: bool = false
+var LoseSoundEffectBool: bool = false
+@export var LoseSoundEffect: AudioStreamPlayer2D
 
 #Function for when the Physics Engine Ramps (Fires) up!
 func _physics_process(delta: float) -> void:
@@ -179,6 +181,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	if (LoseSoundEffectBool == true):
+		LoseSoundEffect.play(0.0)
+		LoseSoundEffectBool = false
+	
 	if (Input.is_action_just_pressed("RetryMission") and CrashedBool == true): #To reverse time after the player managed to Nuke a City with a Billion dollar Spacecraft
 		Global.game_data.erase("Radius")
 		Global.game_data.erase("OrbitalTrails-NumberOfPoints")
@@ -232,11 +239,12 @@ func _on_player_bounds_body_exited(body: RigidBody2D) -> void: #If the player tr
 
 #Function called when the Spacecraft Crashes into the Earth
 func _on_earths_surface_body_entered(body: RigidBody2D) -> void: #Warning! Too Low!! Terrain!!! - [The Flight Computer probably]
-	if (PlannerEnabledBool == false):
+	if (PlannerEnabledBool == false and CrashedBool == false):
 		PlayerCrashed.emit()
 		PlayerCrashedText.show()
 		RetryText.show()
 		CrashedBool = true
+		LoseSoundEffectBool = true
 
 #Function called when Entering the Planner Mode
 func _on_planner_controller_planner_program_firing_up(delta: float) -> void: #Engage the NASA Supercomputer based Trajectory Planning, Featuring the best Method ever Invented! Trial-and-Error :D
