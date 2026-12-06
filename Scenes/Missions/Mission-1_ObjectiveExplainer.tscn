@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://c6elxx4w5rcis"]
+
+[ext_resource type="Script" uid="uid://dbq5t1boi3w7h" path="res://Scripts/Mission-1/ObjectiveSceneController.gd" id="1_ntqms"]
+[ext_resource type="FontFile" uid="uid://cd1n0tsrw1e4w" path="res://Assets/ShantellSans-Bold.ttf" id="1_s7wji"]
+
+[node name="Mission1ObjectiveExplainer" type="Control" unique_id=1154552589 node_paths=PackedStringArray("MissionText", "BestOfLuckText", "TransmissionText")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ntqms")
+MissionText = NodePath("MissionObjectiveText")
+BestOfLuckText = NodePath("BestOfLuckText")
+TransmissionText = NodePath("TransmissionText")
+
+[node name="BestOfLuckText" type="RichTextLabel" parent="." unique_id=1837900421]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 467.0
+offset_right = 1158.0
+offset_bottom = 692.0
+accessibility_name = "GoodLuckText"
+theme_override_fonts/normal_font = ExtResource("1_s7wji")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave connected=0] [color=lightblue] Best of Luck! :D [/color] [/wave]
+[color=lightgreen] (Press 'Space' to Proceed) [/color]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissionObjectiveText" type="RichTextLabel" parent="." unique_id=1625163709]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 111.0
+offset_right = 1137.0
+offset_bottom = 519.0
+accessibility_name = "MissionObjectiveText"
+theme_override_fonts/normal_font = ExtResource("1_s7wji")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Hello Operator!
+So for your very first Mission:
+
+You will be granted control of the Spacecraft after out Rockets have Placed it into a Stable Low Earth Orbit
+
+Your Goal is pretty simple!
+You have to Achieve a Stable Orbit around the Moon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TransmissionText" type="RichTextLabel" parent="." unique_id=1979485507]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 18.0
+offset_right = 1156.0
+offset_bottom = 131.0
+accessibility_name = "TransmissionText"
+accessibility_description = "The United Earth Space Council (UESC) Transmission Alert for the Mission-1 Objective"
+theme_override_fonts/normal_font = ExtResource("1_s7wji")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[shake] [color=red] [u][INCOMING URGENT TRANSMISSION]:[/u] [/color]
+   [color=yellow] THE 'UESC' MISSION CONTROL [/color] [/shake]"
+horizontal_alignment = 1
+vertical_alignment = 1
+threaded = true

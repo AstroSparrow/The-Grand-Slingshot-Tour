@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 
 
 func _on_play_mission_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Missions/Mission - 1 (Earth - Moon).tscn")
+	get_tree().change_scene_to_file("res://Scenes/Missions/Mission-1_ObjectiveExplainer.tscn")
 
 
 func _on_play_tutorials_button_pressed() -> void:
