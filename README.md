@@ -28,6 +28,15 @@
     >
 </p>
 
+<p align="center">
+    <img
+        src="https://cdn.hackclub.com/01a264c7-7753-7eb3-8ced-70f0cc14db41/TGST_Planner_GIF.gif"
+        alt="A Showcase of the Planner Feature of the game"
+        title="Showcasing the Planner Feature"
+        width="400"
+    >
+</p>
+
 
 <p align="center">
     <img
@@ -69,7 +78,7 @@ But that is as far as I am going to reveal rn (Let the Suspense build up a littl
 
 ### Main Controls
 
-| Key | Action |
+| Action | Key |
 |------|--------|
 | Forward Thrust (Spacecraft) | W |
 | Rotate Left (Spacecraft) | A |
@@ -88,13 +97,13 @@ But that is as far as I am going to reveal rn (Let the Suspense build up a littl
 
 ## Quality of Life/Auxiliary Controls:
 
-| Key | Action |
+| Action | Key |
 |------|--------|
 | Stop Rotation (Spacecraft) | Hold F |
 | Time Warp (Speed Up) | . |
 | Time Warp (Slow Down) | , |
 | Time Warp (Speed Reset) | 0 |
-| Follow Spacecraft (Camera) | H |
+| Toggle Follow Spacecraft (Camera) | H |
 | Toggle Instant Closeup of the Spacecraft (Camera) | J |
 | Toggle Rotation Lock - Prograde (Spacecraft) | Z |
 | Toggle Rotation Lock - Retrograde (Spacecraft) | X |
@@ -143,7 +152,7 @@ But that is as far as I am going to reveal rn (Let the Suspense build up a littl
 ## Setup Instructions
 ### (For when someone wanna run the Source code itself! (And see my bad coding habits :/))
 
-1. Download and Install Godot 4.7 from their [Official Website](https://godotengine.org/)
+1. Download and Install Godot 4.8 from their [Official Website](https://godotengine.org/)
 2. Clone/Download this [Repository](https://github.com/AstroSparrow/The-Grand-Slingshot-Tour)
 3. Open the Godot Project Manager (The First Screen that shows up when you Open Godot)
 4. Click on Import Project, And then Open the Cloned/Downloaded Repo and point Godot to the `project.godot` file in the Root of the Repo
@@ -200,8 +209,8 @@ Background Nebula Artwork by `Screaming Brain Studios` on itch.io: https://screa
 (Much better than having the Background be just a shade of Grey/Black yk! Thanku :D)
 
 
-### Spacecraft Fire Plume
-The Purple Fire Plume for the Spacecraft by `Devkidd` on itch.io: https://devkidd.itch.io/pixel-fire-asset-pack
+### Spacecraft Engine Plume
+The Purple Engine Plume for the Spacecraft by `Devkidd` on itch.io: https://devkidd.itch.io/pixel-fire-asset-pack
 
 (Thanks for not letting it look like my Spacecraft uses Phantom Force to power itself haha!)
 
