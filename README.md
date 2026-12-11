@@ -18,7 +18,6 @@
     >
 </p>
 
-
 <p align="center">
     <img
         src="https://cdn.hackclub.com/01a24b9b-8d2b-75ab-b707-5914ab388ddf/Screenshot%202026-12-06%20191049.png"
@@ -30,13 +29,12 @@
 
 <p align="center">
     <img
-        src="https://cdn.hackclub.com/01a264c7-7753-7eb3-8ced-70f0cc14db41/TGST_Planner_GIF.gif"
+        src="https://cdn.hackclub.com/01a264ee-15d0-7b96-b284-7f8d33015c63/TGST_Planner.gif"
         alt="A Showcase of the Planner Feature of the game"
         title="Showcasing the Planner Feature"
         width="400"
     >
 </p>
-
 
 <p align="center">
     <img
